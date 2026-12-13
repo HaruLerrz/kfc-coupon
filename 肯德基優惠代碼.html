@@ -1437,6 +1437,10 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 .dex-filter[data-filter="N"],.bt-pick-filter[data-filter="N"]{border-color:#8a8f98}
 .dex-filter[aria-pressed="true"]{color:var(--bg)}
 .bt-pick-filter[aria-pressed="true"]{color:#202124}
+/* 選隊絕版篩選（v2026.12.13-20）：獨立開關，金框金字跟絕版卡金環同一身分，
+   與稀有度、技能篩選可組合；按下金底＋金暈，一眼看出目前只看絕版 */
+.bt-pick-filter[data-extinct-filter="1"]{border-color:#c9a227;color:#ffd95e}
+.bt-pick-filter[data-extinct-filter="1"][aria-pressed="true"]{color:#202124;box-shadow:0 0 12px rgba(245,179,1,.75)}
 /* 抽卡：單抽卡影、卡背光暈、翻開光暈、火花 */
 .draw-card[data-rarity="UR"]{box-shadow:8px 8px 0 #d946ef,0 0 34px rgba(217,70,239,.55),0 0 64px rgba(59,130,246,.45)}
 .draw-card[data-rarity="SSR"]{box-shadow:8px 8px 0 #ea580c,0 0 34px rgba(249,115,22,.55)}
@@ -2329,7 +2333,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-19</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-20</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -2481,7 +2485,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <p class="bt-async-msg" id="btCodeMsg" aria-live="polite"></p>
 </div>
 <div class="bt-pick-tools">
-<div class="bt-pick-filters" id="btPickFilters" role="group" aria-label="依稀有度篩選可選卡片"></div>
+<div class="bt-pick-filters" id="btPickFilters" role="group" aria-label="依稀有度與絕版篩選可選卡片"></div>
 <div class="bt-pick-filters" id="btPickSkillFilters" role="group" aria-label="依技能類型篩選可選卡片"></div>
 <div class="bt-skill-meaning" id="btSkillMeaning" aria-live="polite"></div>
 <label class="bt-pick-sort">排序
@@ -5241,7 +5245,7 @@ var btBtn=document.getElementById('battleBtn'),btOverlay=document.getElementById
 var btSelectEl=document.getElementById('btSelect'),btArenaEl=document.getElementById('btArena');
 var btPickGrid=document.getElementById('btPickGrid'),btSlots=document.getElementById('btSlots');
 var btSelectedCount=document.getElementById('btSelectedCount'),btStartBtn=document.getElementById('btStart');
-var btDiff='easy',btSelected=[],btBorrowed=[],btSpeed=1,btInstant=false,btStep=1,btPickFilter='all',btPickSkillFilter='all';
+var btDiff='easy',btSelected=[],btBorrowed=[],btSpeed=1,btInstant=false,btStep=1,btPickFilter='all',btPickSkillFilter='all',btPickExtinctOnly=false;
 var btTeamRestored=false; /* 上次隊伍只在第一次進選隊時從 localStorage 還原 */
 /* 自動戰鬥：快速演出打完（蓄力→衝刺→傷害數字→必殺閃光→擊倒），
    與「⏭看結果」純跳過並存；自動中可切✋手動接管，也可直接跳過。 */
@@ -5487,22 +5491,34 @@ function btRenderSelect(){
     避免大份量低稀有度卡用戰力把 SSR 埋到捲動框深處；另有稀有度篩選。 */
  var cards=btDexCards();
  var pickScroll=btPickGrid.scrollTop;
+ /* 絕版篩選（v2026.12.13-20）：獨立開關，與稀有度、技能三層 AND 組合
+    （例：絕版＋SSR＋補血＝只看絕版 SSR 補血卡）。每顆 chip 的數字＝在其他兩層
+    目前條件下點下去會看到的張數，不會點了才發現是空的。 */
+ var rarityOk=function(c,f){return f==='all'||c.rarity===f;};
+ var extinctOk=function(c){return !btPickExtinctOnly||c.extinct;};
  var filtersEl=document.getElementById('btPickFilters');
  filtersEl.innerHTML='';
  ['all','UR','SSR','SR','R','N'].forEach(function(f){
-  var n=f==='all'?cards.length:cards.filter(function(c){return c.rarity===f;}).length;
+  var n=cards.filter(function(c){return rarityOk(c,f)&&btCardHasCat(c,btPickSkillFilter)&&extinctOk(c);}).length;
   var fb=document.createElement('button');fb.type='button';fb.className='bt-pick-filter';
   fb.setAttribute('data-filter',f);
   fb.setAttribute('aria-pressed',btPickFilter===f?'true':'false');
   fb.innerHTML=(f==='all'?'全部':f)+'<span class="bt-pick-count">'+n+'</span>';
   filtersEl.appendChild(fb);
  });
- /* 技能類型篩選（與稀有度併用）：筆數以目前稀有度篩選範圍計算 */
- var rarityPool=cards.filter(function(c){return btPickFilter==='all'||c.rarity===btPickFilter;});
+ var extinctN=cards.filter(function(c){return rarityOk(c,btPickFilter)&&btCardHasCat(c,btPickSkillFilter)&&c.extinct;}).length;
+ var eb=document.createElement('button');eb.type='button';eb.className='bt-pick-filter';
+ eb.setAttribute('data-extinct-filter','1');
+ eb.setAttribute('aria-pressed',btPickExtinctOnly?'true':'false');
+ eb.setAttribute('aria-label','只看絕版卡（可與稀有度、技能篩選組合），目前條件下 '+extinctN+' 張');
+ eb.title='只看絕版卡（可與稀有度、技能篩選組合）';
+ eb.innerHTML='🏺絕版<span class="bt-pick-count">'+extinctN+'</span>';
+ filtersEl.appendChild(eb);
+ /* 技能類型篩選（與稀有度、絕版併用）：筆數以目前稀有度＋絕版篩選範圍計算 */
  var skillFiltersEl=document.getElementById('btPickSkillFilters');
  skillFiltersEl.innerHTML='';
  BT_SKILL_CATS.forEach(function(cat){
-  var n=rarityPool.filter(function(c){return btCardHasCat(c,cat.key);}).length;
+  var n=cards.filter(function(c){return rarityOk(c,btPickFilter)&&btCardHasCat(c,cat.key)&&extinctOk(c);}).length;
   var fb=document.createElement('button');fb.type='button';fb.className='bt-pick-filter';
   fb.setAttribute('data-skill-filter',cat.key);
   fb.setAttribute('aria-pressed',btPickSkillFilter===cat.key?'true':'false');
@@ -5520,12 +5536,13 @@ function btRenderSelect(){
  }
  var ssrCount=cards.filter(function(c){return c.rarity==='SSR';}).length;
  var urCount=cards.filter(function(c){return c.rarity==='UR';}).length;
+ var extinctCount=cards.filter(function(c){return c.extinct;}).length;
  document.getElementById('btPickHint').textContent=cards.length?
-  ('圖鑑 '+cards.length+' 種・UR '+urCount+'・SSR '+ssrCount):'圖鑑是空的。';
+  ('圖鑑 '+cards.length+' 種・UR '+urCount+'・SSR '+ssrCount+(extinctCount?'・🏺絕版 '+extinctCount:'')):'圖鑑是空的。';
  var rank={UR:0,SSR:1,SR:2,R:3,N:4};
  document.getElementById('btPickSort').value=btPickSort;
  var shown=cards.filter(function(c){
-   return (btPickFilter==='all'||c.rarity===btPickFilter)&&btCardHasCat(c,btPickSkillFilter);
+   return rarityOk(c,btPickFilter)&&btCardHasCat(c,btPickSkillFilter)&&extinctOk(c);
   })
   .sort(function(a,b){
    if(btPickSort==='cp')return ((b.cp||0)-(a.cp||0))||(rank[a.rarity]-rank[b.rarity]);
@@ -5537,7 +5554,7 @@ function btRenderSelect(){
  btPickGrid.innerHTML='';
  if(!shown.length){
   var em=document.createElement('div');em.className='bt-empty';
-  em.textContent=cards.length?'這個篩選沒有卡。':'圖鑑是空的。';
+  em.textContent=cards.length?(btPickExtinctOnly?'這個組合沒有絕版卡。':'這個篩選沒有卡。'):'圖鑑是空的。';
   btPickGrid.appendChild(em);
   return;
  }
@@ -7608,7 +7625,8 @@ document.getElementById('btDiffs').addEventListener('click',function(e){
 });
 document.getElementById('btPickFilters').addEventListener('click',function(e){
  var btn=e.target.closest?e.target.closest('.bt-pick-filter'):null;if(!btn)return;
- btPickFilter=btn.getAttribute('data-filter');
+ if(btn.getAttribute('data-extinct-filter'))btPickExtinctOnly=!btPickExtinctOnly;
+ else btPickFilter=btn.getAttribute('data-filter');
  btRenderSelect();
  btPickGrid.scrollTop=0;
 });
