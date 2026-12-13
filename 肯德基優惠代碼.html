@@ -552,6 +552,9 @@ tbody tr:hover{background:var(--soft)}
 .price{white-space:nowrap;font-weight:800;color:var(--red);font-size:17px;text-align:right}
 th.price-h{text-align:right}
 .date{white-space:nowrap;color:var(--muted);font-size:14px}
+/* 兌完為止（v2026.12.13-19）：期限未公告，依門市為準，隨時可能絕版 */
+.date-note{display:block;max-width:7.5em;white-space:normal;font-size:12px;font-weight:800;color:var(--red);line-height:1.4;margin-top:2px}
+.date-eve{display:block;width:fit-content;margin-top:4px}
 .code-btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:9px 12px;min-height:44px;font:700 17px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
 .code-btn:active{transform:scale(.97)}.copy-hint{font:600 12px/1 "Noto Sans TC",sans-serif;opacity:.75;letter-spacing:0}
 .code-btn.copied{background:var(--red);color:#fff}
@@ -1598,7 +1601,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <main class="wrap">
 <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="head-row"><h1>肯德基優惠代碼</h1><button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切換夜間模式">🌙 夜間</button></div>
-<p class="sub">共 <span id="subCount">647</span> 筆・2026-12-11</p>
+<p class="sub">共 <span id="subCount">646</span> 筆・2026-12-11</p>
 <div class="play-bar">
 <button class="play-toggle" id="playToggle" type="button" aria-expanded="false" aria-controls="playPanel"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M49 5c9 3 13 12 10 21-3 10-13 15-21 12-8-2-12-10-9-18C32 11 41 2 49 5z" fill="currentColor"/><path d="M33 35 19 49" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="13" cy="49" r="6.5" fill="currentColor"/><circle cx="19" cy="56" r="6.5" fill="currentColor"/></svg></span><span class="play-texts"><span class="play-title">🎲 抽卡・圖鑑・對戰・爬塔</span></span><span class="play-chevron" id="playToggleIcon" aria-hidden="true">▾</span><span class="play-hand" aria-hidden="true">👆</span></button>
 <div class="play-panel" id="playPanel" hidden>
@@ -1636,7 +1639,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="filter-row">
 <span class="filter-label" id="catLabel">想吃什麼</span>
 <div class="chips" id="catChips" role="group" aria-labelledby="catLabel">
-<button class="chip" type="button" data-cat="all" aria-pressed="true">全部<span class="chip-count">647</span></button>
+<button class="chip" type="button" data-cat="all" aria-pressed="true">全部<span class="chip-count">646</span></button>
 <button class="chip chip-fav" type="button" data-cat="kara" aria-pressed="false" title="你最愛的">咔啦雞腿堡<span class="chip-count">143</span></button>
 <button class="chip chip-fav" type="button" data-cat="crispyrice" aria-pressed="false" title="你最愛的">脆雞飯<span class="chip-count">14</span></button>
 <button class="chip chip-fav" type="button" data-cat="bucket" aria-pressed="false" title="你最愛的">桶餐<span class="chip-count">22</span></button>
@@ -1654,7 +1657,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <button class="chip" type="button" data-cond="cp167" aria-pressed="false">含雞CP 1.67以上<span class="chip-count">70</span></button>
 </div>
 </div>
-<p class="count"><span id="count" aria-live="polite">篩出 <b>647</b> / 647 筆</span><button class="budget-open" id="budgetOpen" type="button" aria-expanded="false" aria-controls="budgetPanel">💰 預算組合</button><button class="clear-filters" id="clearFilters" type="button" hidden>✕ 清除篩選</button></p>
+<p class="count"><span id="count" aria-live="polite">篩出 <b>646</b> / 646 筆</span><button class="budget-open" id="budgetOpen" type="button" aria-expanded="false" aria-controls="budgetPanel">💰 預算組合</button><button class="clear-filters" id="clearFilters" type="button" hidden>✕ 清除篩選</button></p>
 <div class="budget-panel" id="budgetPanel" hidden>
 <div class="budget-head">
 <label class="budget-input-wrap">預算<input id="budgetInput" type="number" inputmode="numeric" min="30" max="3000" step="10" value="300" aria-label="預算金額">元</label>
@@ -2081,7 +2084,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <tr data-search="【乾淨世界秋月】青花椒香麻脆雞(辣) x 2、4塊雞塊、小薯 x1、冰無糖綠茶(小) x1 16633 169 元 2027/02/28"><td class="name">【乾淨世界秋月】青花椒香麻脆雞(辣) x 2、4塊雞塊、小薯 x1、冰無糖綠茶(小) x1</td><td class="price">169 元</td><td class="code"><button type="button" class="code-btn" data-code="16633" aria-label="複製優惠代碼 16633">16633<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
 <tr data-search="【goodlife粉絲團】花生熔岩咔啦雞腿堡 × 1 + 原味蛋撻 × 1 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 1 16843 169 元 2027/02/28"><td class="name">【GoodLife粉絲團】花生熔岩咔啦雞腿堡 × 1 + 原味蛋撻 × 1 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 1</td><td class="price">169 元</td><td class="code"><button type="button" class="code-btn" data-code="16843" aria-label="複製優惠代碼 16843">16843<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
 <tr data-search="【桃園公會滿足】咔啦脆雞(辣) x1、上校雞塊8塊、香酥脆薯(大) x1、冰無糖綠茶(小) x1 16773 169 元 2027/03/31"><td class="name">【桃園公會滿足】咔啦脆雞(辣) x1、上校雞塊8塊、香酥脆薯(大) x1、冰無糖綠茶(小) x1</td><td class="price">169 元</td><td class="code"><button type="button" class="code-btn" data-code="16773" aria-label="複製優惠代碼 16773">16773<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
-<tr data-search="【限時限店】咔啦脆雞 × 2 + 香酥脆薯（小）× 1 + 原味蛋撻 × 1 + 百事可樂（小）× 1 40680 169 元 兌完為止"><td class="name">【限時限店】咔啦脆雞 × 2 + 香酥脆薯（小）× 1 + 原味蛋撻 × 1 + 百事可樂（小）× 1</td><td class="price">169 元</td><td class="code"><button type="button" class="code-btn" data-code="40680" aria-label="複製優惠代碼 40680">40680<span class="copy-hint">複製</span></button></td><td class="date">兌完為止</td></tr>
+<tr data-search="【限時限店】咔啦脆雞 × 2 + 香酥脆薯（小）× 1 + 原味蛋撻 × 1 + 百事可樂（小）× 1 40680 169 元 兌完為止 期限未公告 依門市為準 隨時可能絕版"><td class="name">【限時限店】咔啦脆雞 × 2 + 香酥脆薯（小）× 1 + 原味蛋撻 × 1 + 百事可樂（小）× 1</td><td class="price">169 元</td><td class="code"><button type="button" class="code-btn" data-code="40680" aria-label="複製優惠代碼 40680">40680<span class="copy-hint">複製</span></button></td><td class="date">兌完為止<span class="date-note">期限未公告，依門市為準</span><span class="eve-badge date-eve">🏺隨時可能絕版</span></td></tr>
 <tr data-search="【特賣會情報粉絲團】咔啦脆雞 × 1 + 咔啦雞腿堡 × 1 + 香酥脆薯（中）× 1 + 冰無糖紅茶（小）× 1 27360 173 元 2027/05/31"><td class="name">【特賣會情報粉絲團】咔啦脆雞 × 1 + 咔啦雞腿堡 × 1 + 香酥脆薯（中）× 1 + 冰無糖紅茶（小）× 1</td><td class="price">173 元</td><td class="code"><button type="button" class="code-btn" data-code="27360" aria-label="複製優惠代碼 27360">27360<span class="copy-hint">複製</span></button></td><td class="date">2027/05/31</td></tr>
 <tr data-search="【特賣會情報粉絲團】咔啦脆雞 × 1 + 原味脆雞堡（小）× 1 + 香酥脆薯（大）× 1 + 原味蛋撻 × 1 16935 174 元 2027/02/28"><td class="name">【特賣會情報粉絲團】咔啦脆雞 × 1 + 原味脆雞堡（小）× 1 + 香酥脆薯（大）× 1 + 原味蛋撻 × 1</td><td class="price">174 元</td><td class="code"><button type="button" class="code-btn" data-code="16935" aria-label="複製優惠代碼 16935">16935<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
 <tr data-search="【goodlife粉絲團】青花椒香麻脆雞 × 2 + 上校雞塊 × 4 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 1 16893 175 元 2027/03/31"><td class="name">【GoodLife粉絲團】青花椒香麻脆雞 × 2 + 上校雞塊 × 4 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 1</td><td class="price">175 元</td><td class="code"><button type="button" class="code-btn" data-code="16893" aria-label="複製優惠代碼 16893">16893<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
@@ -2167,7 +2170,6 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <tr data-search="【好康讚情室】咔啦脆雞 × 2 + 上校雞塊 × 8 + 雙色轉轉qq球 × 10 + 香酥脆薯（小）× 1 + 玉米濃湯（小）× 1 + 冰無糖綠茶（小）× 1 16926 249 元 2027/03/31"><td class="name">【好康讚情室】咔啦脆雞 × 2 + 上校雞塊 × 8 + 雙色轉轉QQ球 × 10 + 香酥脆薯（小）× 1 + 玉米濃湯（小）× 1 + 冰無糖綠茶（小）× 1</td><td class="price">249 元</td><td class="code"><button type="button" class="code-btn" data-code="16926" aria-label="複製優惠代碼 16926">16926<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
 <tr data-search="【亞東證券饗宴】咔啦脆雞(辣) x 2、咔啦雞腿堡(辣) x1、2入原味蛋撻超極酥、冰無糖綠茶(小) x 2 16542 250 元 2027/02/28"><td class="name">【亞東證券饗宴】咔啦脆雞(辣) x 2、咔啦雞腿堡(辣) x1、2入原味蛋撻超極酥、冰無糖綠茶(小) x 2</td><td class="price">250 元</td><td class="code"><button type="button" class="code-btn" data-code="16542" aria-label="複製優惠代碼 16542">16542<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
 <tr data-search="【精選今日特餐】咔啦脆雞 × 2 + 青花椒咔啦雞腿堡 × 1 + 原味蛋撻 × 1 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2 16902 250 元 2027/03/31"><td class="name">【精選今日特餐】咔啦脆雞 × 2 + 青花椒咔啦雞腿堡 × 1 + 原味蛋撻 × 1 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2</td><td class="price">250 元</td><td class="code"><button type="button" class="code-btn" data-code="16902" aria-label="複製優惠代碼 16902">16902<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
-<tr data-search="【首購】首次線上訂餐滿 250 元現折 50 元 new50 250 元 兌完為止"><td class="name">【首購】首次線上訂餐滿 250 元現折 50 元</td><td class="price">250 元</td><td class="code"><button type="button" class="code-btn" data-code="NEW50" aria-label="複製優惠代碼 NEW50">NEW50<span class="copy-hint">複製</span></button></td><td class="date">兌完為止</td></tr>
 <tr data-search="【揮汗有您】香草紙包雞 × 2 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1 16767 252 元 2027/03/31"><td class="name">【揮汗有您】香草紙包雞 × 2 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1</td><td class="price">252 元</td><td class="code"><button type="button" class="code-btn" data-code="16767" aria-label="複製優惠代碼 16767">16767<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
 <tr data-search="【宇宙級優惠降臨】咔啦脆雞 × 4 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1 16666 253 元 2027/03/31"><td class="name">【宇宙級優惠降臨】咔啦脆雞 × 4 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1</td><td class="price">253 元</td><td class="code"><button type="button" class="code-btn" data-code="16666" aria-label="複製優惠代碼 16666">16666<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
 <tr data-search="【悠遊卡推薦】爆脆無骨雞腿霸(不辣) x 5、雙色轉轉qq球 x1、冰無糖綠茶(小) x1 16272 255 元 2026/12/20"><td class="name">【悠遊卡推薦】爆脆無骨雞腿霸(不辣) x 5、雙色轉轉QQ球 x1、冰無糖綠茶(小) x1</td><td class="price">255 元</td><td class="code"><button type="button" class="code-btn" data-code="16272" aria-label="複製優惠代碼 16272">16272<span class="copy-hint">複製</span></button></td><td class="date">2026/12/20</td></tr>
@@ -2189,11 +2191,11 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <tr data-search="【臺北律師公會】咔啦脆雞 × 5 + 冰無糖綠茶（小）× 2 16678 269 元 2026/12/20"><td class="name">【臺北律師公會】咔啦脆雞 × 5 + 冰無糖綠茶（小）× 2</td><td class="price">269 元</td><td class="code"><button type="button" class="code-btn" data-code="16678" aria-label="複製優惠代碼 16678">16678<span class="copy-hint">複製</span></button></td><td class="date">2026/12/20</td></tr>
 <tr data-search="【sunny吃喝秋月】咔啦脆雞(辣) x 5、冰無糖綠茶(小) x 2 16476 269 元 2027/01/31"><td class="name">【Sunny吃喝秋月】咔啦脆雞(辣) x 5、冰無糖綠茶(小) x 2</td><td class="price">269 元</td><td class="code"><button type="button" class="code-btn" data-code="16476" aria-label="複製優惠代碼 16476">16476<span class="copy-hint">複製</span></button></td><td class="date">2027/01/31</td></tr>
 <tr data-search="【中秋禮盒預購中】原味蛋撻禮盒（6入）× 1 + 雙色轉轉qq球 × 10 + 香酥脆薯（小）× 1 + 1.25l 可樂 × 1 16643 269 元 2027/02/28"><td class="name">【中秋禮盒預購中】原味蛋撻禮盒（6入）× 1 + 雙色轉轉QQ球 × 10 + 香酥脆薯（小）× 1 + 1.25L 可樂 × 1</td><td class="price">269 元</td><td class="code"><button type="button" class="code-btn" data-code="16643" aria-label="複製優惠代碼 16643">16643<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
-<tr data-search="【app專屬】青花椒咔啦雞腿堡 × 1 + 花生熔岩咔啦雞腿堡 × 1 + 上校雞塊 × 4 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2 50508 269 元 兌完為止"><td class="name">【APP專屬】青花椒咔啦雞腿堡 × 1 + 花生熔岩咔啦雞腿堡 × 1 + 上校雞塊 × 4 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2</td><td class="price">269 元</td><td class="code"><button type="button" class="code-btn" data-code="50508" aria-label="複製優惠代碼 50508">50508<span class="copy-hint">複製</span></button></td><td class="date">兌完為止</td></tr>
+<tr data-search="【app專屬】青花椒咔啦雞腿堡 × 1 + 花生熔岩咔啦雞腿堡 × 1 + 上校雞塊 × 4 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2 50508 269 元 兌完為止 期限未公告 依門市為準 隨時可能絕版"><td class="name">【APP專屬】青花椒咔啦雞腿堡 × 1 + 花生熔岩咔啦雞腿堡 × 1 + 上校雞塊 × 4 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2</td><td class="price">269 元</td><td class="code"><button type="button" class="code-btn" data-code="50508" aria-label="複製優惠代碼 50508">50508<span class="copy-hint">複製</span></button></td><td class="date">兌完為止<span class="date-note">期限未公告，依門市為準</span><span class="eve-badge date-eve">🏺隨時可能絕版</span></td></tr>
 <tr data-search="【中秋禮盒預購中】原味蛋撻禮盒（6入）× 1 + 雙色轉轉qq球 × 10 + 原味蛋撻 × 1 + 1.25l 可樂 × 1 16644 273 元 2027/02/28"><td class="name">【中秋禮盒預購中】原味蛋撻禮盒（6入）× 1 + 雙色轉轉QQ球 × 10 + 原味蛋撻 × 1 + 1.25L 可樂 × 1</td><td class="price">273 元</td><td class="code"><button type="button" class="code-btn" data-code="16644" aria-label="複製優惠代碼 16644">16644<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
 <tr data-search="【goodlife粉絲團】蒜香白醬脆雞飯 × 1 + 青花椒香麻脆雞 × 2 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1 16817 278 元 2027/03/31"><td class="name">【GoodLife粉絲團】蒜香白醬脆雞飯 × 1 + 青花椒香麻脆雞 × 2 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1</td><td class="price">278 元</td><td class="code"><button type="button" class="code-btn" data-code="16817" aria-label="複製優惠代碼 16817">16817<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
 <tr data-search="【和泰產險】原味蛋撻禮盒（6入）× 1 + 花生熔岩咔啦雞腿堡 × 1 + 冰無糖紅茶（小）× 1 16538 279 元 2027/02/28"><td class="name">【和泰產險】原味蛋撻禮盒（6入）× 1 + 花生熔岩咔啦雞腿堡 × 1 + 冰無糖紅茶（小）× 1</td><td class="price">279 元</td><td class="code"><button type="button" class="code-btn" data-code="16538" aria-label="複製優惠代碼 16538">16538<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
-<tr data-search="【app專屬】咔啦雞腿堡 × 2 + 上校雞塊 × 4 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 2 50510 279 元 兌完為止"><td class="name">【APP專屬】咔啦雞腿堡 × 2 + 上校雞塊 × 4 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 2</td><td class="price">279 元</td><td class="code"><button type="button" class="code-btn" data-code="50510" aria-label="複製優惠代碼 50510">50510<span class="copy-hint">複製</span></button></td><td class="date">兌完為止</td></tr>
+<tr data-search="【app專屬】咔啦雞腿堡 × 2 + 上校雞塊 × 4 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 2 50510 279 元 兌完為止 期限未公告 依門市為準 隨時可能絕版"><td class="name">【APP專屬】咔啦雞腿堡 × 2 + 上校雞塊 × 4 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 2</td><td class="price">279 元</td><td class="code"><button type="button" class="code-btn" data-code="50510" aria-label="複製優惠代碼 50510">50510<span class="copy-hint">複製</span></button></td><td class="date">兌完為止<span class="date-note">期限未公告，依門市為準</span><span class="eve-badge date-eve">🏺隨時可能絕版</span></td></tr>
 <tr data-search="【雙食狂歡 歡聚開吃】青花椒咔啦雞腿堡 × 1 + 咔啦脆雞 × 2 + 上校雞塊 × 4 + 原味蛋撻 × 1 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2 16855 280 元 2027/02/28"><td class="name">【雙食狂歡 歡聚開吃】青花椒咔啦雞腿堡 × 1 + 咔啦脆雞 × 2 + 上校雞塊 × 4 + 原味蛋撻 × 1 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2</td><td class="price">280 元</td><td class="code"><button type="button" class="code-btn" data-code="16855" aria-label="複製優惠代碼 16855">16855<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
 <tr data-search="【goodlife粉絲團】咔啦脆雞 × 2 + 青花椒香麻脆雞 × 2 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 2 16892 283 元 2027/03/31"><td class="name">【GoodLife粉絲團】咔啦脆雞 × 2 + 青花椒香麻脆雞 × 2 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 2</td><td class="price">283 元</td><td class="code"><button type="button" class="code-btn" data-code="16892" aria-label="複製優惠代碼 16892">16892<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
 <tr data-search="【雙饗茶湯匯】咔啦脆雞 × 4 + 上校雞塊 × 4 + 原味蛋撻 × 1 + 冰無糖紅茶（小）× 1 + 玉米濃湯（小）× 1 16936 285 元 2027/03/31"><td class="name">【雙饗茶湯匯】咔啦脆雞 × 4 + 上校雞塊 × 4 + 原味蛋撻 × 1 + 冰無糖紅茶（小）× 1 + 玉米濃湯（小）× 1</td><td class="price">285 元</td><td class="code"><button type="button" class="code-btn" data-code="16936" aria-label="複製優惠代碼 16936">16936<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
@@ -2209,7 +2211,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <tr data-search="【goodlife粉絲團】咔啦脆雞 × 2 + 咔啦雞腿堡 × 1 + 上校雞塊 × 8 + 雙色轉轉qq球 × 10 + 冰無糖綠茶（小）× 2 16425 289 元 2027/01/31"><td class="name">【GoodLife粉絲團】咔啦脆雞 × 2 + 咔啦雞腿堡 × 1 + 上校雞塊 × 8 + 雙色轉轉QQ球 × 10 + 冰無糖綠茶（小）× 2</td><td class="price">289 元</td><td class="code"><button type="button" class="code-btn" data-code="16425" aria-label="複製優惠代碼 16425">16425<span class="copy-hint">複製</span></button></td><td class="date">2027/01/31</td></tr>
 <tr data-search="【層意滿滿中秋獻給您】原味蛋撻禮盒（6入）× 1 + 雙層咔啦雞腿堡 × 1 + 冰無糖紅茶（小）× 1 16541 289 元 2027/02/28"><td class="name">【層意滿滿中秋獻給您】原味蛋撻禮盒（6入）× 1 + 雙層咔啦雞腿堡 × 1 + 冰無糖紅茶（小）× 1</td><td class="price">289 元</td><td class="code"><button type="button" class="code-btn" data-code="16541" aria-label="複製優惠代碼 16541">16541<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
 <tr data-search="【雙食狂歡 歡聚開吃】咔啦脆雞 × 2 + 青花椒香麻脆雞 × 2 + 上校雞塊 × 4 + 原味蛋撻 × 1 + 冰無糖綠茶（中）× 2 16857 289 元 2027/02/28"><td class="name">【雙食狂歡 歡聚開吃】咔啦脆雞 × 2 + 青花椒香麻脆雞 × 2 + 上校雞塊 × 4 + 原味蛋撻 × 1 + 冰無糖綠茶（中）× 2</td><td class="price">289 元</td><td class="code"><button type="button" class="code-btn" data-code="16857" aria-label="複製優惠代碼 16857">16857<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
-<tr data-search="【app專屬】咔啦脆雞 × 5 + 冰無糖綠茶（小）× 2 50511 289 元 兌完為止"><td class="name">【APP專屬】咔啦脆雞 × 5 + 冰無糖綠茶（小）× 2</td><td class="price">289 元</td><td class="code"><button type="button" class="code-btn" data-code="50511" aria-label="複製優惠代碼 50511">50511<span class="copy-hint">複製</span></button></td><td class="date">兌完為止</td></tr>
+<tr data-search="【app專屬】咔啦脆雞 × 5 + 冰無糖綠茶（小）× 2 50511 289 元 兌完為止 期限未公告 依門市為準 隨時可能絕版"><td class="name">【APP專屬】咔啦脆雞 × 5 + 冰無糖綠茶（小）× 2</td><td class="price">289 元</td><td class="code"><button type="button" class="code-btn" data-code="50511" aria-label="複製優惠代碼 50511">50511<span class="copy-hint">複製</span></button></td><td class="date">兌完為止<span class="date-note">期限未公告，依門市為準</span><span class="eve-badge date-eve">🏺隨時可能絕版</span></td></tr>
 <tr data-search="【特賣會情報粉絲團】原味蛋撻禮盒（6入）× 1 + 雙層咔啦雞腿堡 × 1 + 冰無糖綠茶（小）× 1 16061 290 元 2026/12/20"><td class="name">【特賣會情報粉絲團】原味蛋撻禮盒（6入）× 1 + 雙層咔啦雞腿堡 × 1 + 冰無糖綠茶（小）× 1</td><td class="price">290 元</td><td class="code"><button type="button" class="code-btn" data-code="16061" aria-label="複製優惠代碼 16061">16061<span class="copy-hint">複製</span></button></td><td class="date">2026/12/20</td></tr>
 <tr data-search="【好康讚情室】青花椒香麻脆雞 × 1 + 花生熔岩咔啦雞腿堡 × 1 + 原味蛋撻 × 3 + 香酥脆薯（小）× 1 + 玉米濃湯（小）× 1 + 冰無糖綠茶（小）× 1 16924 290 元 2027/03/31"><td class="name">【好康讚情室】青花椒香麻脆雞 × 1 + 花生熔岩咔啦雞腿堡 × 1 + 原味蛋撻 × 3 + 香酥脆薯（小）× 1 + 玉米濃湯（小）× 1 + 冰無糖綠茶（小）× 1</td><td class="price">290 元</td><td class="code"><button type="button" class="code-btn" data-code="16924" aria-label="複製優惠代碼 16924">16924<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
 <tr data-search="【七夕情人節】韓式脆雞起司飯 × 1 + 香草紙包雞 × 1 + 雞汁風味飯 × 1 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 2 16144 292 元 2026/12/20"><td class="name">【七夕情人節】韓式脆雞起司飯 × 1 + 香草紙包雞 × 1 + 雞汁風味飯 × 1 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 2</td><td class="price">292 元</td><td class="code"><button type="button" class="code-btn" data-code="16144" aria-label="複製優惠代碼 16144">16144<span class="copy-hint">複製</span></button></td><td class="date">2026/12/20</td></tr>
@@ -2227,8 +2229,8 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <tr data-search="【優惠哇哇哇】咔啦脆雞 × 4 + 上校雞塊 × 4 + 雙色轉轉qq球 × 10 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2 16930 299 元 2027/03/31"><td class="name">【優惠哇哇哇】咔啦脆雞 × 4 + 上校雞塊 × 4 + 雙色轉轉QQ球 × 10 + 香酥脆薯（小）× 1 + 冰無糖綠茶（小）× 2</td><td class="price">299 元</td><td class="code"><button type="button" class="code-btn" data-code="16930" aria-label="複製優惠代碼 16930">16930<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
 <tr data-search="【我們在地人】咔啦脆雞 × 5 + 香酥脆薯（小）× 2 16945 299 元 2027/03/31"><td class="name">【我們在地人】咔啦脆雞 × 5 + 香酥脆薯（小）× 2</td><td class="price">299 元</td><td class="code"><button type="button" class="code-btn" data-code="16945" aria-label="複製優惠代碼 16945">16945<span class="copy-hint">複製</span></button></td><td class="date">2027/03/31</td></tr>
 <tr data-search="【goodlife粉絲團】香草紙包雞 × 1 + 咔啦雞腿堡 × 1 + 爆脆無骨雞腿霸 × 2 + 薯餅 × 1 + 冰無糖綠茶（中）× 1 27381 299 元 2027/04/30"><td class="name">【GoodLife粉絲團】香草紙包雞 × 1 + 咔啦雞腿堡 × 1 + 爆脆無骨雞腿霸 × 2 + 薯餅 × 1 + 冰無糖綠茶（中）× 1</td><td class="price">299 元</td><td class="code"><button type="button" class="code-btn" data-code="27381" aria-label="複製優惠代碼 27381">27381<span class="copy-hint">複製</span></button></td><td class="date">2027/04/30</td></tr>
-<tr data-search="【app專屬】咔啦脆雞 × 2 + 咔啦雞腿堡 × 1 + 上校雞塊 × 8 + 百事可樂（小）× 2 50509 299 元 兌完為止"><td class="name">【APP專屬】咔啦脆雞 × 2 + 咔啦雞腿堡 × 1 + 上校雞塊 × 8 + 百事可樂（小）× 2</td><td class="price">299 元</td><td class="code"><button type="button" class="code-btn" data-code="50509" aria-label="複製優惠代碼 50509">50509<span class="copy-hint">複製</span></button></td><td class="date">兌完為止</td></tr>
-<tr data-search="【限時限店】爆脆無骨雞腿霸 × 5 + 沾醬 × 2 + 冰無糖綠茶（中）× 2 50537 299 元 兌完為止"><td class="name">【限時限店】爆脆無骨雞腿霸 × 5 + 沾醬 × 2 + 冰無糖綠茶（中）× 2</td><td class="price">299 元</td><td class="code"><button type="button" class="code-btn" data-code="50537" aria-label="複製優惠代碼 50537">50537<span class="copy-hint">複製</span></button></td><td class="date">兌完為止</td></tr>
+<tr data-search="【app專屬】咔啦脆雞 × 2 + 咔啦雞腿堡 × 1 + 上校雞塊 × 8 + 百事可樂（小）× 2 50509 299 元 兌完為止 期限未公告 依門市為準 隨時可能絕版"><td class="name">【APP專屬】咔啦脆雞 × 2 + 咔啦雞腿堡 × 1 + 上校雞塊 × 8 + 百事可樂（小）× 2</td><td class="price">299 元</td><td class="code"><button type="button" class="code-btn" data-code="50509" aria-label="複製優惠代碼 50509">50509<span class="copy-hint">複製</span></button></td><td class="date">兌完為止<span class="date-note">期限未公告，依門市為準</span><span class="eve-badge date-eve">🏺隨時可能絕版</span></td></tr>
+<tr data-search="【限時限店】爆脆無骨雞腿霸 × 5 + 沾醬 × 2 + 冰無糖綠茶（中）× 2 50537 299 元 兌完為止 期限未公告 依門市為準 隨時可能絕版"><td class="name">【限時限店】爆脆無骨雞腿霸 × 5 + 沾醬 × 2 + 冰無糖綠茶（中）× 2</td><td class="price">299 元</td><td class="code"><button type="button" class="code-btn" data-code="50537" aria-label="複製優惠代碼 50537">50537<span class="copy-hint">複製</span></button></td><td class="date">兌完為止<span class="date-note">期限未公告，依門市為準</span><span class="eve-badge date-eve">🏺隨時可能絕版</span></td></tr>
 <tr data-search="【goodlife粉絲團】原味蛋撻禮盒（6入）× 1 + 青花椒香麻脆雞 × 2 + 玉米濃湯（小）× 1 16060 300 元 2026/12/20"><td class="name">【GoodLife粉絲團】原味蛋撻禮盒（6入）× 1 + 青花椒香麻脆雞 × 2 + 玉米濃湯（小）× 1</td><td class="price">300 元</td><td class="code"><button type="button" class="code-btn" data-code="16060" aria-label="複製優惠代碼 16060">16060<span class="copy-hint">複製</span></button></td><td class="date">2026/12/20</td></tr>
 <tr data-search="【goodlife粉絲團】咔啦脆雞 × 2 + 香草紙包雞 × 1 + 上校雞塊 × 8 + 原味蛋撻 × 2 16725 300 元 2026/12/29"><td class="name">【GoodLife粉絲團】咔啦脆雞 × 2 + 香草紙包雞 × 1 + 上校雞塊 × 8 + 原味蛋撻 × 2</td><td class="price">300 元</td><td class="code"><button type="button" class="code-btn" data-code="16725" aria-label="複製優惠代碼 16725">16725<span class="copy-hint">複製</span></button></td><td class="date">2026/12/29</td></tr>
 <tr data-search="【goodlife粉絲團】咔啦脆雞 × 4 + 香草紙包雞 × 1 16726 300 元 2026/12/29"><td class="name">【GoodLife粉絲團】咔啦脆雞 × 4 + 香草紙包雞 × 1</td><td class="price">300 元</td><td class="code"><button type="button" class="code-btn" data-code="16726" aria-label="複製優惠代碼 16726">16726<span class="copy-hint">複製</span></button></td><td class="date">2026/12/29</td></tr>
@@ -2281,7 +2283,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <tr data-search="【12/15起】末日無骨雞腿霸 × 6 + 原味蛋撻 × 6 + 煙燻綠醬 × 1 50569 399 元 2027/01/04"><td class="name">【12/15起】末日無骨雞腿霸 × 6 + 原味蛋撻 × 6 + 煙燻綠醬 × 1</td><td class="price">399 元</td><td class="code"><button type="button" class="code-btn" data-code="50569" aria-label="複製優惠代碼 50569">50569<span class="copy-hint">複製</span></button></td><td class="date">2027/01/04</td></tr>
 <tr data-search="【2026店長推薦】分享拼盤 × 1（上校雞塊 × 8 + 香酥脆薯（大）× 3 + 雙色轉轉qq球 × 10）+ 原味蛋撻禮盒（6入）× 1 16443 399 元 2027/01/31"><td class="name">【2026店長推薦】分享拼盤 × 1（上校雞塊 × 8 + 香酥脆薯（大）× 3 + 雙色轉轉QQ球 × 10）+ 原味蛋撻禮盒（6入）× 1</td><td class="price">399 元</td><td class="code"><button type="button" class="code-btn" data-code="16443" aria-label="複製優惠代碼 16443">16443<span class="copy-hint">複製</span></button></td><td class="date">2027/01/31</td></tr>
 <tr data-search="【sunny吃喝遊樂粉絲團】咔啦脆雞 × 4 + 上校雞塊 × 20 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1 16837 399 元 2027/02/28"><td class="name">【Sunny吃喝遊樂粉絲團】咔啦脆雞 × 4 + 上校雞塊 × 20 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1</td><td class="price">399 元</td><td class="code"><button type="button" class="code-btn" data-code="16837" aria-label="複製優惠代碼 16837">16837<span class="copy-hint">複製</span></button></td><td class="date">2027/02/28</td></tr>
-<tr data-search="【限時限店】咔啦脆雞 × 6 + 原味蛋撻 × 6 50476 399 元 兌完為止"><td class="name">【限時限店】咔啦脆雞 × 6 + 原味蛋撻 × 6</td><td class="price">399 元</td><td class="code"><button type="button" class="code-btn" data-code="50476" aria-label="複製優惠代碼 50476">50476<span class="copy-hint">複製</span></button></td><td class="date">兌完為止</td></tr>
+<tr data-search="【限時限店】咔啦脆雞 × 6 + 原味蛋撻 × 6 50476 399 元 兌完為止 期限未公告 依門市為準 隨時可能絕版"><td class="name">【限時限店】咔啦脆雞 × 6 + 原味蛋撻 × 6</td><td class="price">399 元</td><td class="code"><button type="button" class="code-btn" data-code="50476" aria-label="複製優惠代碼 50476">50476<span class="copy-hint">複製</span></button></td><td class="date">兌完為止<span class="date-note">期限未公告，依門市為準</span><span class="eve-badge date-eve">🏺隨時可能絕版</span></td></tr>
 <tr data-search="【全球人壽】5 塊雞（桶）× 1 + 原味蛋撻禮盒（6入）× 1 + 1.25l 可樂 × 1 16108 425 元 2026/12/20"><td class="name">【全球人壽】5 塊雞（桶）× 1 + 原味蛋撻禮盒（6入）× 1 + 1.25L 可樂 × 1</td><td class="price">425 元</td><td class="code"><button type="button" class="code-btn" data-code="16108" aria-label="複製優惠代碼 16108">16108<span class="copy-hint">複製</span></button></td><td class="date">2026/12/20</td></tr>
 <tr data-search="【特賣會情報粉絲團】香草紙包雞 × 3 + 原味蛋撻禮盒（6入）× 1 16307 427 元 2027/01/31"><td class="name">【特賣會情報粉絲團】香草紙包雞 × 3 + 原味蛋撻禮盒（6入）× 1</td><td class="price">427 元</td><td class="code"><button type="button" class="code-btn" data-code="16307" aria-label="複製優惠代碼 16307">16307<span class="copy-hint">複製</span></button></td><td class="date">2027/01/31</td></tr>
 <tr data-search="【goodlife粉絲團】香草紙包雞 × 1 + 青花椒咔啦脆雞 × 3 + 咔啦脆雞 × 2 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1 27383 429 元 2027/04/30"><td class="name">【GoodLife粉絲團】香草紙包雞 × 1 + 青花椒咔啦脆雞 × 3 + 咔啦脆雞 × 2 + 原味蛋撻 × 2 + 冰無糖綠茶（小）× 1</td><td class="price">429 元</td><td class="code"><button type="button" class="code-btn" data-code="27383" aria-label="複製優惠代碼 27383">27383<span class="copy-hint">複製</span></button></td><td class="date">2027/04/30</td></tr>
@@ -2326,8 +2328,8 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="empty" id="empty">找不到符合的優惠。</div>
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
-<p class="foot">2026-12-11 快照。「兌完為止」＝未標截止日；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-18</p>
+<p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-19</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -2404,7 +2406,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <p class="dex-backup-msg" id="dexBackupMsg" aria-live="polite"></p>
 </div>
 <div class="dex-info" id="dexInfo" hidden>
-<p><b>絕版</b>：✨不滅 1 血存活（每場一次）＋油溫 ×2，不能複製。<b>絕版前夕</b>：到期前 3 天未收集，權重 ×10。</p>
+<p><b>絕版</b>：✨不滅 1 血存活（每場一次）＋油溫 ×2，不能複製。<b>絕版前夕</b>：到期前 3 天未收集，權重 ×10；「兌完為止」期限未公告，依門市為準，未收集同樣權重 ×10，標「隨時可能絕版」。</p>
 <p><b>機率</b> UR 0.5%／SSR 2.5%／SR 12%／R 35%／N 50%，十連保底 SR。<b>稀有度</b> CP：UR ≥2.10、SSR ≥1.83、SR ≥1.67、R ≥1.40。</p>
 <p><b>含雞 CP</b>＝每 100 元雞單位：脆雞／紙包雞／雞腿霸／桶雞 1、堡／飯／燒餅 0.7、雙層堡 1.4、粥 0.5、雞塊 0.15。</p>
 <div class="dex-stats" id="dexStats"></div>
@@ -2618,6 +2620,8 @@ function chickenUnits(name){
 }
 function rarityOf(cp){return cp>=2.10?'UR':(cp>=1.83?'SSR':(cp>=1.67?'SR':(cp>=1.40?'R':'N')));}
 function cpText(it){return it.units>0?('含雞 CP '+it.cp.toFixed(2)):'含雞 CP 無雞';}
+/* 兌完為止的顯示文字；內部 dateText 仍存「兌完為止」，圖鑑存檔與備份格式不變 */
+function dateLabel(dateText){return dateText==='兌完為止'?'兌完為止・期限未公告，依門市為準':dateText;}
 /* 過期隱藏（v2026.12.13-15）：有效期限早於今天＝已過期（到期當天仍可用，
    例：今天 12/13 就不顯示 12/12 到期的）；「兌完為止」dateVal=Infinity 永不過期。
    主列表、搜尋/篩選計數、抽卡池（單抽/十連/借用/油鍋）、預算組合、圖鑑現行進度
@@ -2625,7 +2629,8 @@ function cpText(it){return it.units>0?('含雞 CP '+it.cp.toFixed(2)):'含雞 CP
    以載入當下日期為準（與快到期條件相同），跨午夜重新整理即更新。 */
 var todayStart=new Date();todayStart.setHours(0,0,0,0);todayStart=todayStart.getTime();
 var items=rows.map(function(r){
- var dateText=r.querySelector('.date').textContent.trim();
+ var dateRaw=r.querySelector('.date').textContent.trim();
+ var dateText=dateRaw.indexOf('兌完為止')===0?'兌完為止':dateRaw; /* 日期欄含「期限未公告」標示，只取開頭判定 */
  var dateVal=dateText==='兌完為止'?Infinity:Date.parse(dateText.replace(/\//g,'-')+'T00:00:00');
  var name=r.querySelector('.name').textContent;
  var price=parseInt(r.querySelector('.price').textContent,10);
@@ -2638,6 +2643,7 @@ var items=rows.map(function(r){
   code:r.querySelector('.code-btn').getAttribute('data-code'),
   dateText:dateText,
   dateVal:dateVal,
+  noDeadline:dateText==='兌完為止',
   expired:isFinite(dateVal)&&dateVal<todayStart,
   units:units,
   cp:cp,
@@ -3144,7 +3150,7 @@ function renderCombos(budget,randomness,noise){
    nm.textContent=it.name.replace(/【[^】]*】/g,'').trim();
    nm.title=it.name;
    var meta=document.createElement('div');meta.className='combo-item-meta';
-   meta.textContent='$'+it.price+'・'+(it.units>0?('雞量 '+fmtUnits(it.units)+'・CP '+it.cp.toFixed(2)):'無雞')+'・至 '+it.dateText;
+   meta.textContent='$'+it.price+'・'+(it.units>0?('雞量 '+fmtUnits(it.units)+'・CP '+it.cp.toFixed(2)):'無雞')+(it.noDeadline?'・期限未公告，依門市為準':'・至 '+it.dateText);
    main.appendChild(nm);main.appendChild(meta);
    var btn=document.createElement('button');
    btn.type='button';btn.className='code-btn';btn.setAttribute('data-code',it.code);
@@ -3562,32 +3568,38 @@ function rollRarity(){
 }
 /* ===== 絕版前夕：到期前 3 天內（含當天）、圖鑑還沒有的卡，同稀有度池權重 ×10。
    已收集的不加權；抽到進圖鑑後加權自動消失。dateVal 為到期日 00:00，
-   以「今天 00:00」算剩餘天數：0＝今天到期，3＝3 天後到期，負數＝已過期不加權。 ===== */
+   以「今天 00:00」算剩餘天數：0＝今天到期，3＝3 天後到期，負數＝已過期不加權。
+   「兌完為止」（期限未公告，依門市為準）沒有到期日可觸發前夕，改為未收集時
+   常駐前夕：同樣權重 ×10，標「隨時可能絕版」；來源消失被刪的當下直接絕版。
+   更新規格（v2026.12.13-19 起，排程同步）：非純數字代碼不收（店頭無法輸入，
+   如已移除的 NEW50）；兌完為止保留上述標示與加權，更新時複查來源是否還在，
+   不在就刪。 ===== */
 function daysLeft(it){
  if(!isFinite(it.dateVal))return Infinity;
  var now=new Date();
  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
  return Math.round((it.dateVal-today)/86400000);
 }
-function isEve(it){var d=daysLeft(it);return d>=0&&d<=3&&!dex[it.code];}
+function isEve(it){if(dex[it.code])return false;if(it.noDeadline)return true;var d=daysLeft(it);return d>=0&&d<=3;}
 function eveCards(){
  return activeItems.filter(isEve).sort(function(a,b){
   return (daysLeft(a)-daysLeft(b))||(RARITY_ORDER.indexOf(a.rarity)-RARITY_ORDER.indexOf(b.rarity));
  });
 }
-function eveDaysText(it){var d=daysLeft(it);return d===0?'今天到期':'剩 '+d+' 天';}
+function eveDaysText(it){if(it.noDeadline)return '隨時可能絕版';var d=daysLeft(it);return d===0?'今天到期':'剩 '+d+' 天';}
+function eveBadgeText(it){return it.noDeadline?'🏺隨時可能絕版':'🏺絕版前夕';}
 function renderEveBanner(el){
  if(!el)return;
  var list=eveCards();
  if(!list.length){el.hidden=true;el.innerHTML='';return;}
  el.innerHTML='';
  var head=document.createElement('div');head.className='eve-head';
- head.innerHTML='🏺 絕版前夕 ×'+list.length+' <small>到期前 3 天・圖鑑還沒有・同池權重 ×10</small>';
+ head.innerHTML='🏺 絕版前夕 ×'+list.length+' <small>到期前 3 天或期限未公告・圖鑑還沒有・同池權重 ×10</small>';
  el.appendChild(head);
  var chips=document.createElement('div');chips.className='eve-chips';
  list.forEach(function(it){
   var chip=document.createElement('span');chip.className='eve-chip rar-'+it.rarity.toLowerCase();
-  chip.title=it.code+' '+it.name+'・有效期限 '+it.dateText;
+  chip.title=it.code+' '+it.name+'・有效期限 '+dateLabel(it.dateText);
   var badge=document.createElement('span');badge.className='rarity-badge';badge.textContent=it.rarity;
   var nm=document.createElement('span');nm.className='eve-name';nm.textContent=it.name;
   var days=document.createElement('span');days.className='eve-days';days.textContent=eveDaysText(it);
@@ -3630,14 +3642,14 @@ function renderDraw(it,info){
  drawCp.textContent=cpText(it);
  drawName.textContent=it.name;
  drawPrice.textContent=it.price+' 元';
- drawDate.textContent='有效期限 '+it.dateText;
+ drawDate.textContent='有效期限 '+dateLabel(it.dateText);
  drawCode.setAttribute('data-code',it.code);
  drawCode.setAttribute('aria-label','複製優惠代碼 '+it.code);
  drawCodeText.textContent=it.code;
  drawCode.classList.remove('copied');
  drawCode.querySelector('.copy-hint').textContent='複製';
  drawNew.innerHTML=info&&info.isNew?'<span class="new-badge">NEW</span>':(info&&info.count>1?'<span class="dup-badge">已抽到 ×'+info.count+'</span>':'');
- drawEve.innerHTML=singleEveFlag?'<span class="eve-badge">🏺絕版前夕</span>':'';
+ drawEve.innerHTML=singleEveFlag?'<span class="eve-badge">'+eveBadgeText(it)+'</span>':'';
  var sparks=singleBack.querySelectorAll('.spark');
  Array.prototype.forEach.call(sparks,function(el){el.parentNode.removeChild(el);});
  addSparks(singleBack,it.rarity);
@@ -3701,7 +3713,7 @@ function flipSingle(){
  singleHint.innerHTML=(singleInfo.isNew?'<span class="new-badge">NEW</span> ':'')+
   (singleInfo.isNew?'第一次抽到，已收入圖鑑！':'已收入圖鑑（第 '+singleInfo.count+' 次抽到）')+
   (singleInfo.saved?'':'　⚠️ 收藏無法保存，重新整理後可能消失')+
-  (singleEveFlag?'　🏺 絕版前夕卡，趕在絕版前收到了！':'');
+  (singleEveFlag?(singleItem.noDeadline?'　🏺 隨時可能絕版的卡，趕在消失前收到了！':'　🏺 絕版前夕卡，趕在絕版前收到了！'):'');
  renderEveBanner(singleEveEl);
 }
 function drawAgainFlow(){
@@ -3782,7 +3794,7 @@ function renderTenResults(){
   var main=document.createElement('div');main.className='ten-result-main';
   var nm=document.createElement('div');nm.className='ten-result-name';nm.textContent=it.name;
   var meta=document.createElement('div');meta.className='ten-result-meta';
-  meta.textContent=it.price+' 元・'+cpText(it)+'・有效期限 '+it.dateText+(c.info&&c.info.isNew?'・NEW':'')+(c.eve?'・🏺絕版前夕':'');
+  meta.textContent=it.price+' 元・'+cpText(it)+'・有效期限 '+dateLabel(it.dateText)+(c.info&&c.info.isNew?'・NEW':'')+(c.eve?'・'+eveBadgeText(it):'');
   main.appendChild(nm);main.appendChild(meta);
   var btn=document.createElement('button');btn.type='button';btn.className='code-btn';
   btn.setAttribute('data-code',it.code);
@@ -3834,7 +3846,7 @@ function flipCard(card,followScroll,fast){
  }
  ensureAudio();
  card.el.classList.add('flipped');
- card.el.setAttribute('aria-label',card.item.rarity+(card.eve?' 絕版前夕卡':'')+' '+card.item.name);
+ card.el.setAttribute('aria-label',card.item.rarity+(card.eve?(card.item.noDeadline?' 隨時可能絕版卡':' 絕版前夕卡'):'')+' '+card.item.name);
  sfxFlip();
  var rarity=card.item.rarity;
  setTimeout(function(){
@@ -3889,13 +3901,13 @@ function renderTen(picked,infos,deferDeal,eveFlags){
   top.appendChild(left);top.appendChild(cp);
   var nm=document.createElement('div');nm.className='gacha-name';nm.textContent=it.name;nm.title=it.name;
   var pr=document.createElement('div');pr.className='gacha-price';pr.textContent=it.price+' 元';
-  var dt=document.createElement('div');dt.className='gacha-date';dt.textContent='有效期限 '+it.dateText;
+  var dt=document.createElement('div');dt.className='gacha-date';dt.textContent='有效期限 '+dateLabel(it.dateText);
   var btn=document.createElement('button');btn.type='button';btn.className='code-btn';
   btn.setAttribute('data-code',it.code);
   btn.setAttribute('aria-label','複製優惠代碼 '+it.code);
   btn.innerHTML=escHtml(it.code)+'<span class="copy-hint">複製</span>';
   front.appendChild(top);
-  if(eve){var eb=document.createElement('span');eb.className='eve-badge';eb.textContent='🏺絕版前夕';front.appendChild(eb);}
+  if(eve){var eb=document.createElement('span');eb.className='eve-badge';eb.textContent=eveBadgeText(it);front.appendChild(eb);}
   front.appendChild(nm);front.appendChild(pr);front.appendChild(dt);front.appendChild(btn);
   inner.appendChild(back);inner.appendChild(front);el.appendChild(inner);
   var burstEl=document.createElement('div');burstEl.className='burst';burstEl.setAttribute('aria-hidden','true');
@@ -4076,7 +4088,7 @@ function renderDex(){
   var nm=document.createElement('div');nm.className='dex-name';nm.textContent=e.name;nm.title=e.name;
   var pr=document.createElement('div');pr.className='dex-price';pr.textContent=e.price+' 元';
   var meta=document.createElement('div');meta.className='dex-meta';
-  meta.textContent='有效期限 '+e.dateText+'　首次抽到 '+String(e.firstAt||'').replace(/-/g,'/')+'　抽到 ×'+(e.count||1);
+  meta.textContent='有效期限 '+dateLabel(e.dateText)+'　首次抽到 '+String(e.firstAt||'').replace(/-/g,'/')+'　抽到 ×'+(e.count||1);
   if(expired){
    var fx=document.createElement('div');fx.className='dex-meta';
    fx.textContent='✨不滅（每場一次 1 血存活）・🌡️出招油溫×2';
