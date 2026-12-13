@@ -1575,6 +1575,13 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 .bt-role-tag{display:inline-flex;align-items:center;gap:3px;background:rgba(255,247,237,.12);border:1.5px solid rgba(255,217,94,.65);color:#fff7ed;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:900;line-height:1.45}
 .bt-role-tag.bt-oil-buff{background:linear-gradient(120deg,#ff5a1f,#f5b301);border-color:#ffd95e;color:#2a1200}
 .bt-role-tag.bt-oil-new{background:#22c55e;border-color:#86efac;color:#052e12}
+
+/* ===== 面板關閉 × 固定在面板內（v2026.12.13-14）：原本絕對定位在可捲動面板裡，
+   桌面版面板一捲動 × 就被捲出上緣只剩尖角、點不到。改 sticky 貼齊面板上緣，
+   捲到哪都完整露出；負 margin 抵銷佔位，版面高度不變。深色圓底讓它壓在內容上也看得清、點得到。 ===== */
+.ten-panel>.close-x,.dex-panel>.close-x,.bt-panel>.close-x,.ach-panel>.close-x,.skill-panel>.close-x{position:sticky;top:8px;z-index:60;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:-12px 0 -32px auto;align-self:flex-end;background:rgba(24,14,14,.82);color:#fff;border:1.5px solid rgba(255,247,237,.6);border-radius:50%;font-size:24px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+.ten-panel>.close-x:hover,.dex-panel>.close-x:hover,.bt-panel>.close-x:hover,.ach-panel>.close-x:hover,.skill-panel>.close-x:hover{background:rgba(179,0,33,.92)}
+@media(max-width:640px){.ten-panel>.close-x,.dex-panel>.close-x,.bt-panel>.close-x,.ach-panel>.close-x,.skill-panel>.close-x{margin-top:-8px}}
 </style>
 </head>
 <body>
@@ -2310,7 +2317,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照。「兌完為止」＝未標截止日；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-13</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-14</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
