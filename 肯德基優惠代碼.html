@@ -1582,6 +1582,16 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 .ten-panel>.close-x,.dex-panel>.close-x,.bt-panel>.close-x,.ach-panel>.close-x,.skill-panel>.close-x{position:sticky;top:8px;z-index:60;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:-12px 0 -32px auto;align-self:flex-end;background:rgba(24,14,14,.82);color:#fff;border:1.5px solid rgba(255,247,237,.6);border-radius:50%;font-size:24px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
 .ten-panel>.close-x:hover,.dex-panel>.close-x:hover,.bt-panel>.close-x:hover,.ach-panel>.close-x:hover,.skill-panel>.close-x:hover{background:rgba(179,0,33,.92)}
 @media(max-width:640px){.ten-panel>.close-x,.dex-panel>.close-x,.bt-panel>.close-x,.ach-panel>.close-x,.skill-panel>.close-x{margin-top:-8px}}
+
+/* ===== 翻卡後卡背殘留修正（v2026.12.13-17）：Firefox 下卡背的
+   backface-visibility 只藏住卡背底，中央雞腿徽章（z-index 圖層）
+   會穿透到正面遮住文字。翻轉過半（卡片側對畫面）就把整面卡背
+   visibility:hidden，徽章、火花、底紋一起消失，正面乾淨；
+   單抽洗牌翻回時同樣過半才讓卡背再出現。 ===== */
+.gacha-back{transition:visibility 0s linear .28s}
+.single-back{transition:visibility 0s linear .34s}
+.gacha-card.flipped .gacha-back,.single-card.flipped .single-back{visibility:hidden}
+.gacha-back .emblem,.single-back .emblem,.gacha-back .spark,.single-back .spark{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 </style>
 </head>
 <body>
@@ -2317,7 +2327,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照。「兌完為止」＝未標截止日；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-16</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-17</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
