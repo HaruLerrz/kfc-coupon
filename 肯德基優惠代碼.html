@@ -1588,7 +1588,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <main class="wrap">
 <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="head-row"><h1>肯德基優惠代碼</h1><button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切換夜間模式">🌙 夜間</button></div>
-<p class="sub">共 647 筆・2026-12-11</p>
+<p class="sub">共 <span id="subCount">647</span> 筆・2026-12-11</p>
 <div class="play-bar">
 <button class="play-toggle" id="playToggle" type="button" aria-expanded="false" aria-controls="playPanel"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M49 5c9 3 13 12 10 21-3 10-13 15-21 12-8-2-12-10-9-18C32 11 41 2 49 5z" fill="currentColor"/><path d="M33 35 19 49" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="13" cy="49" r="6.5" fill="currentColor"/><circle cx="19" cy="56" r="6.5" fill="currentColor"/></svg></span><span class="play-texts"><span class="play-title">🎲 抽卡・圖鑑・對戰・爬塔</span></span><span class="play-chevron" id="playToggleIcon" aria-hidden="true">▾</span><span class="play-hand" aria-hidden="true">👆</span></button>
 <div class="play-panel" id="playPanel" hidden>
@@ -2608,8 +2608,15 @@ function chickenUnits(name){
 }
 function rarityOf(cp){return cp>=2.10?'UR':(cp>=1.83?'SSR':(cp>=1.67?'SR':(cp>=1.40?'R':'N')));}
 function cpText(it){return it.units>0?('含雞 CP '+it.cp.toFixed(2)):'含雞 CP 無雞';}
+/* 過期隱藏（v2026.12.13-15）：有效期限早於今天＝已過期（到期當天仍可用，
+   例：今天 12/13 就不顯示 12/12 到期的）；「兌完為止」dateVal=Infinity 永不過期。
+   主列表、搜尋/篩選計數、抽卡池（單抽/十連/借用/油鍋）、預算組合、圖鑑現行進度
+   一律只用 activeItems；items 全量保留，圖鑑絕版判定與已收集的絕版卡不受影響。
+   以載入當下日期為準（與快到期條件相同），跨午夜重新整理即更新。 */
+var todayStart=new Date();todayStart.setHours(0,0,0,0);todayStart=todayStart.getTime();
 var items=rows.map(function(r){
  var dateText=r.querySelector('.date').textContent.trim();
+ var dateVal=dateText==='兌完為止'?Infinity:Date.parse(dateText.replace(/\//g,'-')+'T00:00:00');
  var name=r.querySelector('.name').textContent;
  var price=parseInt(r.querySelector('.price').textContent,10);
  var units=chickenUnits(name);
@@ -2620,7 +2627,8 @@ var items=rows.map(function(r){
   price:price,
   code:r.querySelector('.code-btn').getAttribute('data-code'),
   dateText:dateText,
-  dateVal:dateText==='兌完為止'?Infinity:Date.parse(dateText.replace(/\//g,'-')+'T00:00:00'),
+  dateVal:dateVal,
+  expired:isFinite(dateVal)&&dateVal<todayStart,
   units:units,
   cp:cp,
   rarity:rarityOf(cp),
@@ -2636,7 +2644,10 @@ var items=rows.map(function(r){
 /* 清單分段渲染：先掛 60 列，捲近底部自動續載（或按「顯示更多」）。
    647 列全常駐 DOM 時，搜尋/展開都要重算幾千個節點，手機上必頓；
    資料都在 items 陣列裡，沒掛上 DOM 的列不影響搜尋、抽卡、圖鑑。 */
-var orderedItems=items.slice(),matchedItems=items.slice(),renderedCount=0,listReady=false,lastShownCount=-1,lastMoreText='';
+var activeItems=items.filter(function(it){return !it.expired;});
+total=activeItems.length; /* 篩選計數分母＝未過期筆數 */
+var subCount=document.getElementById('subCount');if(subCount)subCount.textContent=total;
+var orderedItems=activeItems.slice(),matchedItems=activeItems.slice(),renderedCount=0,listReady=false,lastShownCount=-1,lastMoreText='';
 var CHUNK=60;
 var moreWrap=document.getElementById('moreWrap'),moreBtn=document.getElementById('moreBtn');
 /* 含雞 CP 徽章（名稱下方小字，稀有度色點）：列第一次掛上 DOM 才建 */
@@ -2694,7 +2705,7 @@ if(window.IntersectionObserver&&moreWrap){
 function cmpDate(a,b){return a.dateVal===b.dateVal?0:(a.dateVal<b.dateVal?-1:1);}
 function cmpCode(a,b){return a.code===b.code?0:(a.code<b.code?-1:1);}
 function sortRows(mode){
- var sorted=items.slice();
+ var sorted=activeItems.slice();
  sorted.sort(function(a,b){
   if(mode==='price-desc')return (b.price-a.price)||cmpDate(a,b)||cmpCode(a,b);
   if(mode==='date-asc')return cmpDate(a,b)||(a.price-b.price)||cmpCode(a,b);
@@ -2763,13 +2774,13 @@ function updateChipCounts(key){
  /* 筆數＝現在點下去會篩出的筆數（已含搜尋字與另一層篩選） */
  catChipBtns.forEach(function(b){
   var cat=b.getAttribute('data-cat'),n=0;
-  items.forEach(function(it){if(catOk(it,cat)&&condsOk(it)&&searchOk(it,key))n++;});
+  activeItems.forEach(function(it){if(catOk(it,cat)&&condsOk(it)&&searchOk(it,key))n++;});
   var el=b._countEl||(b._countEl=b.querySelector('.chip-count'));
   if(el.textContent!=n)el.textContent=n; /* 數字沒變就不寫 DOM，避免無謂重排 */
  });
  condChipBtns.forEach(function(b){
   var cond=b.getAttribute('data-cond'),n=0;
-  items.forEach(function(it){if(catOk(it,activeCat)&&condsOk(it,cond)&&searchOk(it,key))n++;});
+  activeItems.forEach(function(it){if(catOk(it,activeCat)&&condsOk(it,cond)&&searchOk(it,key))n++;});
   var el=b._countEl||(b._countEl=b.querySelector('.chip-count'));
   if(el.textContent!=n)el.textContent=n;
  });
@@ -2978,9 +2989,8 @@ function comboScore(combo,budget){
  return {score:score,total:total,units:units};
 }
 function findCombos(budget,randomness,noise){
- var now=new Date();now.setHours(0,0,0,0);
- var pool=items.filter(function(it){
-  return it.price>0&&it.price<=budget&&(it.dateVal===Infinity||it.dateVal>=now.getTime());
+ var pool=activeItems.filter(function(it){
+  return it.price>0&&it.price<=budget;
  });
  if(!pool.length)return [];
  pool.forEach(function(it){if(!it._kinds)it._kinds=comboKinds(it.name);});
@@ -3461,7 +3471,7 @@ function daysLeft(it){
 }
 function isEve(it){var d=daysLeft(it);return d>=0&&d<=3&&!dex[it.code];}
 function eveCards(){
- return items.filter(isEve).sort(function(a,b){
+ return activeItems.filter(isEve).sort(function(a,b){
   return (daysLeft(a)-daysLeft(b))||(RARITY_ORDER.indexOf(a.rarity)-RARITY_ORDER.indexOf(b.rarity));
  });
 }
@@ -3491,7 +3501,7 @@ function pickFromRarity(rarity,exclude){
  var start=RARITY_ORDER.indexOf(rarity);
  for(var k=0;k<RARITY_ORDER.length;k++){
   var rar=RARITY_ORDER[(start+k)%RARITY_ORDER.length];
-  var pool=items.filter(function(it){return it.rarity===rar&&!(exclude&&exclude[it.code]);});
+  var pool=activeItems.filter(function(it){return it.rarity===rar&&!(exclude&&exclude[it.code]);});
   if(pool.length){
    /* 絕版前夕卡權重 10，其餘 1（同池內加權，不改稀有度機率） */
    var total=0,weights=pool.map(function(it){var w=isEve(it)?10:1;total+=w;return w;});
@@ -3500,7 +3510,7 @@ function pickFromRarity(rarity,exclude){
    return pool[pool.length-1];
   }
  }
- return items[Math.floor(Math.random()*items.length)];
+ return activeItems[Math.floor(Math.random()*activeItems.length)];
 }
 function pickGacha(exclude){return pickFromRarity(rollRarity(),exclude);}
 updateDexBtn();
@@ -3903,13 +3913,13 @@ dexInfoBtn.addEventListener('click',function(){setDexInfo(dexInfo.hidden,true);}
 function renderDex(){
  var entries=dexEntries();
  var poolTotals={UR:0,SSR:0,SR:0,R:0,N:0};
- items.forEach(function(it){poolTotals[it.rarity]++;});
+ activeItems.forEach(function(it){poolTotals[it.rarity]++;});
  /* 現行＝還在目前清單裡且期限未過；絕版（不在清單或已過期）另外計，不進分子 */
  var current=entries.filter(function(e){return !isExtinctEntry(e);});
  var extinctCount=entries.length-current.length;
- var pct=items.length?Math.min(100,Math.round(current.length/items.length*1000)/10):0;
+ var pct=activeItems.length?Math.min(100,Math.round(current.length/activeItems.length*1000)/10):0;
  dexProgressBar.style.width=pct+'%';
- dexProgressText.textContent='已收集 '+current.length+' / '+items.length+'（'+pct+'%）・絕版 '+extinctCount+' 張';
+ dexProgressText.textContent='已收集 '+current.length+' / '+activeItems.length+'（'+pct+'%）・絕版 '+extinctCount+' 張';
  dexStats.innerHTML='';
  RARITY_ORDER.forEach(function(rar){
   var got=current.filter(function(e){return e.rarity===rar;}).length;
@@ -7229,8 +7239,8 @@ function twOilPool(){
  var used={};
  btPlayer.forEach(function(c){used[c.code]=true;});
  var drawn=(tw&&tw.oilDrawn)||[];
- var pool=items.filter(function(it){return !used[it.code]&&drawn.indexOf(it.code)<0;});
- return pool.length?pool:items.filter(function(it){return !used[it.code];});
+ var pool=activeItems.filter(function(it){return !used[it.code]&&drawn.indexOf(it.code)<0;});
+ return pool.length?pool:activeItems.filter(function(it){return !used[it.code];});
 }
 function twOilHasNewSrUp(){
  return twOilPool().some(function(it){
