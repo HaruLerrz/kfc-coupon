@@ -2333,7 +2333,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-25</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-26</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -4075,7 +4075,7 @@ function renderDex(){
   card.setAttribute('aria-label','看技能：'+(e.rarity||'N')+' '+e.name);
   card.title='點卡看技能';
   if(expired){
-   var stamp=document.createElement('span');stamp.className='dex-stamp';stamp.textContent='已失效・絕版';
+   var stamp=document.createElement('span');stamp.className='dex-stamp';stamp.textContent='絕版';
    card.appendChild(stamp);
   }
   var top=document.createElement('div');top.className='gacha-top';
@@ -4103,8 +4103,8 @@ function renderDex(){
   var hint=document.createElement('span');hint.className='copy-hint';
   if(expired){
    btn.disabled=true;
-   btn.setAttribute('aria-label','代碼 '+e.code+' 已失效，無法複製');
-   hint.textContent='已失效';
+   btn.setAttribute('aria-label','代碼 '+e.code+' 已絕版，無法複製');
+   hint.textContent='絕版';
   }else{
    btn.setAttribute('aria-label','複製優惠代碼 '+e.code);
    hint.textContent='複製';
