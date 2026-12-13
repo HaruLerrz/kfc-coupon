@@ -19,6 +19,7 @@
 | 直接查優惠、玩抽卡與爬塔 | [Muse 線上分享版](https://muse.ai/s/ken-de-ji-you-hui-dai-ma-xdk7c9xs5xyxvx0r/v8u6_A8xAA7OpoMuFvpx63rZD6aeou_d18nUMSkGzHY) |
 | 下載單一 HTML 離線使用 | [肯德基優惠代碼.html](肯德基優惠代碼.html)（在 GitHub 取得原始檔） |
 | 了解開發與歷史 | [版本歷史](docs/HISTORY.md) · [v1–v50 創作演進](docs/EVOLUTION.md) |
+| 查詢卡片攻擊、血量與 CP 的公式 | [卡片數值與戰鬥公式](docs/GAME_MECHANICS.md) |
 | 查詢最初的資料來源 | [歷史資料索引](data/README.md) |
 | 了解接手與備份規則 | [維護與交接](docs/MAINTENANCE.md) · [品質檢查](docs/QUALITY.md) |
 
@@ -31,7 +32,7 @@
 | 名稱、代碼、價格搜尋 | 抽卡、十連抽與稀有度 |
 | 金額、期限及 CP 排序 | 圖鑑、絕版收藏與成就 |
 | 多條件篩選、預算組合 | NPC、異步對戰與 ATB |
-| 複製優惠代碼 | 爬塔、事件、技能與增益 |
+| 複製優惠代碼 | 爬塔、事件、技能與增益（[數值詳解](docs/GAME_MECHANICS.md)） |
 | 手機／桌機介面、深淺主題 | 瀏覽器本機進度與備份 |
 
 以 **HTML、CSS、原生 JavaScript** 製作，保留單檔 HTML 的使用方式；玩家的遊戲進度保存在自己的瀏覽器。
@@ -52,6 +53,7 @@ kfc-coupon/
 ├── README.md
 ├── 肯德基優惠代碼.html              # 最新已接受的單檔程式
 ├── docs/
+│   ├── GAME_MECHANICS.md           # CP、卡片數值及戰鬥公式
 │   ├── HISTORY.md                  # 固定 Git commit 版號索引
 │   ├── EVOLUTION.md                # v1～v50 的重建紀錄
 │   ├── MAINTENANCE.md              # Muse／GitHub 交接規範
