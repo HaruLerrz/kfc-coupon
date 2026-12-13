@@ -4,7 +4,7 @@
 
 ## 目前封存
 
-**發布版號：`v2026.12.13-25`** · [完整離線 HTML](../肯德基優惠代碼.html) · [Git commit](https://github.com/HaruLerrz/kfc-coupon/commit/5e8509b62c4c9193f35c9c32d94c29b558487728)
+**發布版號：`v2026.12.13-26`** · [完整離線 HTML](../肯德基優惠代碼.html) · [Git commit](https://github.com/HaruLerrz/kfc-coupon/commit/36f9e0b4d2c2dce91497d46c3a0037391459ce4a)
 
 > **正式識別以 Git commit SHA 為準。** HTML 頁尾發布版號是給讀者的名稱；Muse Artifact 編號僅表示來源。這兩種人類可讀編號均不保證能唯一識別內容。實際上，Artifact v57 和 v58 的頁尾都寫著 `v2026.12.13-16`，兩份 HTML 內容不同。
 
@@ -29,6 +29,7 @@
 | `v2026.12.13-23` | v65 | 異步對戰代碼區只在一般對戰模式顯示 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/62ad5b3884f99b79f39475f51f78c9b8cb2e4858/肯德基優惠代碼.html) · [62ad5b3](https://github.com/HaruLerrz/kfc-coupon/commit/62ad5b3884f99b79f39475f51f78c9b8cb2e4858) |
 | `v2026.12.13-24` | v66（**未發布**） | 備份匯入曾放寬為任意 3～8 位英數代碼；**有接納假代碼風險，僅供歷史查核** | [歷史 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/4f24dd611c2c431db31cc5de1fd9c69abaec8747/肯德基優惠代碼.html) · [4f24dd6](https://github.com/HaruLerrz/kfc-coupon/commit/4f24dd611c2c431db31cc5de1fd9c69abaec8747) |
 | `v2026.12.13-25` | v67（**已發布**） | 備份匯入僅允許純數字代碼或 `NEW50` 白名單；保留合法舊收藏隊伍 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/5e8509b62c4c9193f35c9c32d94c29b558487728/肯德基優惠代碼.html) · [5e8509b](https://github.com/HaruLerrz/kfc-coupon/commit/5e8509b62c4c9193f35c9c32d94c29b558487728) |
+| `v2026.12.13-26` | **未確認** | 圖鑑絕版卡狀態文字簡化（「已失效・絕版」→「絕版」），同步調整已到期代碼提示；未修改其他邏輯 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/36f9e0b4d2c2dce91497d46c3a0037391459ce4a/肯德基優惠代碼.html) · [36f9e0b](https://github.com/HaruLerrz/kfc-coupon/commit/36f9e0b4d2c2dce91497d46c3a0037391459ce4a) |
 
 *上表皆有實體 HTML 與對應 Git commit。v51～v60 的 Git 提交是取得原始快照後補建；v61／v62 由 Muse 交付的實體 HTML 接續；`v2026.12.13-21` 最初由單獨上傳 HTML 保存，後以 Muse v65 返修包確認對應 Artifact v63；v64、v65 分別使用該包實體快照建立獨立提交。v66、v67 亦由 Muse 另交付的 HTML 快照建立獨立提交，未改寫舊提交。*
 
