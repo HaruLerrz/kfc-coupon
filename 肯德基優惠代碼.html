@@ -2296,7 +2296,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照。「兌完為止」＝未標截止日；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-10</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-11</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -7114,7 +7114,7 @@ function twEvent(){
  /* 事件層一樣：有卡倒下就多一個復活選項排第一個，沒人倒下就不出現 */
  var revive=twReviveChoice(function(){tw.floor++;twStartFloor();});
  var choices=[
-  {scopeText:'抽卡・再選換掉哪一角',label:'🍗 油鍋事件：免費抽一張卡',desc:oilNew?'保底圖鑑未擁有・換入滿血，或不換':'圖鑑已全收集・保底高稀有度強卡，換入滿血或不換',fn:twOilEvent},
+  {scopeText:'抽卡・再選換掉哪一角',label:'🍗 油鍋事件：免費抽一張卡',desc:oilNew?'保底圖鑑未擁有・抽到即入圖鑑・換入滿血，或不換':'圖鑑已全收集・保底高稀有度強卡・抽到即入圖鑑，換入滿血或不換',fn:twOilEvent},
   merchant,
   {cls:'bt-reward-skip',confirm:true,scopeText:'不拿獎勵・隊伍不變',label:'⏭ 跳過事件',fn:function(){tw.floor++;twStartFloor();}}
  ];
@@ -7150,9 +7150,14 @@ function twOilPick(){
 function twOilEvent(){
  var pick=twOilPick();
  var it=pick.item;
- var card=btMakeCard(it,true);
+ /* 抽到當下就入圖鑑（v2026.12.13-11）：未擁有新增、已擁有計數 +1，
+    換不換人都算；recordDraw 一併更新圖鑑按鈕數字與成就。 */
+ var rec=recordDraw(it);
+ var card=btMakeCard(it,false,true); /* 已入圖鑑＝自有卡，不掛借用標籤 */
+ card.owned=rec.count;card.count=rec.count;
  card.hp=card.maxHp;
  sfxReveal(it.rarity);
+ btLog('📖 '+btShortName(it.name)+(rec.isNew?' 首次入手，已入圖鑑！':' 已入圖鑑（第 '+rec.count+' 次）。'));
  var opts=btPlayer.map(function(c,i){
   return {target:c,label:'換掉：'+btShortName(c.name)+'（'+c.rarity+'・血 '+Math.max(0,c.hp)+'/'+c.maxHp+'）',
    desc:'攻 '+c.atk,
@@ -7166,7 +7171,7 @@ function twOilEvent(){
    }};
  });
  opts.push({scopeText:'隊伍不變',label:'不換，繼續爬',fn:function(){tw.floor++;twStartFloor();}});
- twShowChoices('🍗 油鍋抽到 '+it.rarity+'！','新卡：'+(pick.isNew?'圖鑑未擁有・':'高稀有度保底・')+btShortName(it.name)+'（'+it.rarity+'・攻 '+card.atk+'・血 '+card.maxHp+'）要換掉誰？',opts);
+ twShowChoices('🍗 油鍋抽到 '+it.rarity+'！','新卡：'+(rec.isNew?'圖鑑未擁有・已入圖鑑！・':'高稀有度保底・已入圖鑑（第 '+rec.count+' 次）・')+btShortName(it.name)+'（'+it.rarity+'・攻 '+card.atk+'・血 '+card.maxHp+'）要換掉誰？',opts);
 }
 function btBackToSelect(){
  btAsync=null;btRestoreRandom();
