@@ -2296,7 +2296,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照。「兌完為止」＝未標截止日；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-11</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-12</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -3112,6 +3112,16 @@ function storeSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
 function storeDel(k){try{window.localStorage.removeItem(k);}catch(e){}}
 function loadDex(){try{var d=JSON.parse(storeGet(DEX_KEY)||'{}');return (d&&typeof d==='object')?d:{};}catch(e){return {};}}
 var dex=loadDex();
+/* 即時同步圖鑑（v2026.12.13-12）：判定未擁有前先把存檔併回記憶體，
+   另一分頁／匯入剛寫入的收藏也算數。用合併不用覆蓋：存檔寫入失敗時
+   記憶體裡剛抽到的卡不會被空存檔洗掉，油鍋不會重抽同一張未擁有。 */
+function syncDexFromStore(){
+ var stored=loadDex();
+ Object.keys(stored).forEach(function(k){
+  if(!dex[k])dex[k]=stored[k];
+  else if((stored[k].count||1)>(dex[k].count||1))dex[k].count=stored[k].count;
+ });
+}
 var dexBtn=document.getElementById('dexBtn'),dexCountEl=document.getElementById('dexCount');
 /* 圖鑑 CP/稀有度不信任存檔舊值：一律用名稱＋金額依現行含雞算法重算，
    紙包雞/脆雞飯等修正後，已收集的卡（含絕版）自動同步，不用重抽。 */
@@ -6870,7 +6880,7 @@ function btStartBattle(){
  }
  btRestoreRandom();
  if(btMode==='tower'){
-  tw={floor:1,atkBonus:1,atkStacks:0,merchantStacks:0,spdStacks:0,hpStacks:0,active:true};
+  tw={floor:1,atkBonus:1,atkStacks:0,merchantStacks:0,spdStacks:0,hpStacks:0,oilDrawn:[],active:true};
   if(btTicketChoice&&bossRec.tickets>0){ /* 開局增益券：選一消耗 1 張 */
    bossRec.tickets--;bossSave();
    if(btTicketChoice==='atk')tw.atkBonus=1.10;
@@ -7110,6 +7120,7 @@ function twEvent(){
     twApplyMerchantAtk();btRenderArena();
     btLog('🥧 蛋撻商人成交 ×'+tw.merchantStacks+'/'+TW_MERCHANT_STACK_MAX+'：攻擊 +20%。');
     tw.floor++;twStartFloor();}};
+ syncDexFromStore(); /* 事件說明與實際抽卡共用同一份即時圖鑑判定 */
  var oilNew=twOilPool().some(function(it){return !dex[it.code];});
  /* 事件層一樣：有卡倒下就多一個復活選項排第一個，沒人倒下就不出現 */
  var revive=twReviveChoice(function(){tw.floor++;twStartFloor();});
@@ -7126,13 +7137,19 @@ function twEvent(){
 /* 油鍋保底：優先抽圖鑑沒有的卡；圖鑑全收集（沒有未擁有）時，
    改保底高稀有度強卡。兩種都是先取該池最高稀有度那一階，
    絕版前夕卡在同階優先，再從該階戰力前三名隨機抽一張，
-   不會抽到隊上已有的代碼。 */
+   不會抽到隊上已有的代碼。
+   同局防重複（v2026.12.13-12）：全清單只有 5 張 UR，隊上 4 張時
+   池裡只剩 1 張 UR，不換入就會每層油鍋都抽同一張。本局油鍋抽過的
+   代碼整局排除（池子抽空才放行），下一抽自動往下一張未擁有／強卡走。 */
 function twOilPool(){
  var used={};
  btPlayer.forEach(function(c){used[c.code]=true;});
- return items.filter(function(it){return !used[it.code];});
+ var drawn=(tw&&tw.oilDrawn)||[];
+ var pool=items.filter(function(it){return !used[it.code]&&drawn.indexOf(it.code)<0;});
+ return pool.length?pool:items.filter(function(it){return !used[it.code];});
 }
 function twOilPick(){
+ syncDexFromStore(); /* 未擁有判定即時讀圖鑑，與圖鑑本體同步 */
  var pool=twOilPool();
  var unowned=pool.filter(function(it){return !dex[it.code];});
  var src=unowned.length?unowned:pool;
@@ -7153,11 +7170,12 @@ function twOilEvent(){
  /* 抽到當下就入圖鑑（v2026.12.13-11）：未擁有新增、已擁有計數 +1，
     換不換人都算；recordDraw 一併更新圖鑑按鈕數字與成就。 */
  var rec=recordDraw(it);
+ if(tw){tw.oilDrawn=tw.oilDrawn||[];if(tw.oilDrawn.indexOf(it.code)<0)tw.oilDrawn.push(it.code);}
  var card=btMakeCard(it,false,true); /* 已入圖鑑＝自有卡，不掛借用標籤 */
  card.owned=rec.count;card.count=rec.count;
  card.hp=card.maxHp;
  sfxReveal(it.rarity);
- btLog('📖 '+btShortName(it.name)+(rec.isNew?' 首次入手，已入圖鑑！':' 已入圖鑑（第 '+rec.count+' 次）。'));
+ btLog('📖 '+btShortName(it.name)+'（代碼 '+it.code+'）'+(rec.isNew?' 首次入手，已入圖鑑！':' 已入圖鑑（第 '+rec.count+' 次）。'));
  var opts=btPlayer.map(function(c,i){
   return {target:c,label:'換掉：'+btShortName(c.name)+'（'+c.rarity+'・血 '+Math.max(0,c.hp)+'/'+c.maxHp+'）',
    desc:'攻 '+c.atk,
@@ -7171,7 +7189,7 @@ function twOilEvent(){
    }};
  });
  opts.push({scopeText:'隊伍不變',label:'不換，繼續爬',fn:function(){tw.floor++;twStartFloor();}});
- twShowChoices('🍗 油鍋抽到 '+it.rarity+'！','新卡：'+(rec.isNew?'圖鑑未擁有・已入圖鑑！・':'高稀有度保底・已入圖鑑（第 '+rec.count+' 次）・')+btShortName(it.name)+'（'+it.rarity+'・攻 '+card.atk+'・血 '+card.maxHp+'）要換掉誰？',opts);
+ twShowChoices('🍗 油鍋抽到 '+it.rarity+'！','新卡：'+(rec.isNew?'圖鑑未擁有・已入圖鑑！・':'高稀有度保底・已入圖鑑（第 '+rec.count+' 次）・')+btShortName(it.name)+'（'+it.rarity+'・代碼 '+it.code+'・攻 '+card.atk+'・血 '+card.maxHp+'）要換掉誰？',opts);
 }
 function btBackToSelect(){
  btAsync=null;btRestoreRandom();
