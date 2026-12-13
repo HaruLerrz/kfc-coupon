@@ -2317,7 +2317,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照。「兌完為止」＝未標截止日；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-15</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-16</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -7159,7 +7159,7 @@ function twEvent(){
  /* 事件層一樣：有卡倒下就多一個復活選項排第一個，沒人倒下就不出現 */
  var revive=twReviveChoice(function(){tw.floor++;twStartFloor();});
  var choices=[
-  {scopeText:'抽卡・再選換掉哪一角',label:'🍗 油鍋事件：免費抽一張卡',desc:oilNew?'保底未擁有 SR 以上・抽到即入圖鑑・換入滿血，或不換':'SR 以上已全齊・保底 SSR／UR 強卡＋本局隨機增益（攻血／速度／護盾／集油／補血招）・抽到即入圖鑑，換入滿血或不換',fn:twOilEvent},
+  {scopeText:'抽卡・再選換掉哪一角',label:'🍗 油鍋事件：免費抽一張卡',desc:oilNew?'保底未擁有 SR 以上・抽到即入圖鑑・換入滿血，或不換':'SR 以上已全齊・保底 SSR／UR 強卡＋本局隨機增益（攻血／速度／護盾／集油／補血招／續航招）・抽到即入圖鑑，換入滿血或不換',fn:twOilEvent},
   merchant,
   {cls:'bt-reward-skip',confirm:true,scopeText:'不拿獎勵・隊伍不變',label:'⏭ 跳過事件',fn:function(){tw.floor++;twStartFloor();}}
  ];
@@ -7171,14 +7171,14 @@ function twEvent(){
 /* 油鍋保底（v2026.12.13-13，選項 3）：未擁有保底只到 SR 為止——
    還有未擁有的 UR／SSR／SR 時，抽其中最高稀有度那一階；
    SR 以上全齊後不再往 R／N 掉，改抽 SSR／UR 強卡池，
-   換入附本局隨機增益（五選一，只限這一局爬塔，見 TW_OIL_BUFFS），
+   換入附本局隨機增益（六選一，只限這一局爬塔，見 TW_OIL_BUFFS），
    圖鑑越滿油鍋獎勵不縮水。兩種都是絕版前夕卡同階優先，
    再從該階戰力前三名隨機抽一張，不抽隊上已有的代碼。
    同局防重複（v2026.12.13-12）：全清單只有 5 張 UR，隊上 4 張時
    池裡只剩 1 張 UR，不換入就會每層油鍋都抽同一張。本局油鍋抽過的
    代碼整局排除（池子抽空才放行），下一抽自動往下一張未擁有／強卡走。 */
 var TW_OIL_BUFF=1.3; /* 強卡池本局增益・攻血型：攻血 +30% */
-/* 油鍋本局隨機增益（v2026.12.13-15）：強卡池抽到的卡隨機帶一種，換入才生效，
+/* 油鍋本局隨機增益（v2026.12.13-15，-16 加第六種續航招）：強卡池抽到的卡隨機帶一種，換入才生效，
    強度以「形同越一階」為準（SSR 帶增益能跟 UR 拚）。全部只限這一局爬塔：
    增益掛在卡物件上，跨層不重置、倒下不清除、復活保留；新一局重新組卡自然消失。
    1. power 攻血 +30%（數值直接算進 atk／maxHp，跨層再乘全隊 atkBonus）
@@ -7187,20 +7187,27 @@ var TW_OIL_BUFF=1.3; /* 強卡池本局增益・攻血型：攻血 +30% */
    4. oil 油溫貢獻 ×2（btOilMult，含集油多段每段）
    5. heal 額外補血招（只給技能不到 3 招且原本沒補血招的卡，不破 3 招上限、
       不重複定位；走既有補血選目標／AI／冷卻流程，補自己或隊友都可以）
-   滿 3 招或已有補血招的卡，heal 不進隨機池，改抽其他四種。 */
+   6. sustain 額外續航招（自補 30%＋護盾，只給技能不到 3 招且原本沒續航招的卡，
+      不破 3 招上限、不重複定位；走既有續航預覽／AI／冷卻流程，只能補自己站場）
+   補血救隊友、續航救自己，兩招並存不互斥。滿 3 招的卡兩招都不進隨機池；
+   已有其中一招只排除那一招，另一招照樣可抽。符合資格的種類等機率。 */
 var TW_OIL_BUFFS={
  power:{icon:'🔥',tag:'🔥 本局攻血 +30%',chip:'🍗攻血+30%',name:'攻血強化',desc:'攻擊與最大血量 +30%（已算進卡面數值）'},
  speed:{icon:'🐇',tag:'🐇 本局速度 +5',chip:'🍗速度+5',name:'速度強化',desc:'速度 +5，ATB 跑條大幅加快'},
  shield:{icon:'🛡️',tag:'🛡️ 本局每層開場護盾',chip:'🍗開場護盾',name:'護盾強化',desc:'每層開場自帶護盾（下次受傷減半），復活後也重新上盾'},
  oil:{icon:'🌡️',tag:'🌡️ 本局油溫貢獻 ×2',chip:'🍗油溫×2',name:'集油強化',desc:'出招油溫貢獻 ×2（攻擊 +50、輔助 +80，集油多段每段也 ×2）'},
- heal:{icon:'🥧',tag:'🥧 本局額外補血招',chip:'🍗補血招',name:'補給強化',desc:'多一招「油鍋補給」：回復指定隊友 35% 血量（自己也可以）'}
+ heal:{icon:'🥧',tag:'🥧 本局額外補血招',chip:'🍗補血招',name:'補給強化',desc:'多一招「油鍋補給」：回復指定隊友 35% 血量（自己也可以）'},
+ sustain:{icon:'🍚',tag:'🍚 本局額外續航招',chip:'🍗續航招',name:'續航強化',desc:'多一招「油鍋續航」：回復自身 30% 血量＋護盾'}
 };
 function twOilBuffInfo(c){return (c&&c.oilBuff&&TW_OIL_BUFFS[c.oilBuff])||null;}
 function twOilBuffTag(c){var i=twOilBuffInfo(c);return i?i.tag:'';}
 function twRollOilBuff(card){
  var keys=['power','speed','shield','oil'];
- if((card.skills||[]).length<3&&!(card.skills||[]).some(function(sk){return sk.type==='heal';}))keys.push('heal');
- return keys[Math.floor(Math.random()*keys.length)];
+ if((card.skills||[]).length<3){
+  if(!(card.skills||[]).some(function(sk){return sk.type==='heal';}))keys.push('heal');
+  if(!(card.skills||[]).some(function(sk){return sk.type==='sustain';}))keys.push('sustain');
+ }
+ return keys[Math.floor(Math.random()*keys.length)]; /* 符合資格的種類等機率 */
 }
 function twApplyOilBuff(card,key){
  card.oilBuff=key;
@@ -7212,6 +7219,9 @@ function twApplyOilBuff(card,key){
  }else if(key==='heal'){
   card.skills.push({key:'oilheal',role:'heal',icon:'🥧',label:'補血',name:'油鍋補給',type:'heal',
    mult:1,hits:1,breakDef:false,oilPerHit:0,source:'油鍋本局增益',desc:'回復目標 35% 血量',cool:0});
+ }else if(key==='sustain'){
+  card.skills.push({key:'oilsustain',role:'sustain',icon:'🍚',label:'續航',name:'油鍋續航',type:'sustain',
+   mult:1,hits:1,breakDef:false,oilPerHit:0,source:'油鍋本局增益',desc:'回復自身 30% 血量＋護盾',cool:0});
  }
  /* shield／oil 只掛旗標：護盾在 twStartFloor 與復活時上，油溫在 btOilMult 結算 */
 }
