@@ -1,0 +1,11 @@
+# 暫存測試與本機檔案
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/
+.tmp/
+.tmp-*/
+# 專案封存檔由交付流程管理，不提交到版本庫
+*.tar.gz
+*.bundle
