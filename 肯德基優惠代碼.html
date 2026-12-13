@@ -1561,6 +1561,20 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 .bt-reward-btns .bt-skip-confirm button.bt-skip-yes:hover{border-color:#ffb3c1}
 .bt-reward-btns .bt-skip-confirm button:focus-visible{box-shadow:none;outline:2px solid rgba(255,217,94,.7);outline-offset:2px}
 .bt-reward-btns .bt-skip-confirm button:disabled{opacity:.45;cursor:default}
+
+/* ===== 油鍋新卡面板（v2026.12.13-13）：新卡資訊只在上方出現一次，
+   技能定位標籤＋攻血戰力一眼看懂，整塊可點開技能詳情；
+   換掉選項只寫被換卡自己的資料＋定位，不再重複新卡。 ===== */
+.bt-oil-newcard{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:#fff7ed;background:linear-gradient(150deg,rgba(245,179,1,.20),rgba(51,39,42,.95) 55%);border:2px solid #f5b301;border-radius:16px;padding:13px 15px;margin:0 0 13px;cursor:pointer;box-shadow:0 0 20px rgba(245,179,1,.35)}
+.bt-oil-newcard:hover,.bt-oil-newcard:focus-visible{border-color:#ffd95e;box-shadow:0 0 28px rgba(245,179,1,.65);outline:none}
+.bt-oil-newcard-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bt-oil-newcard-name{font-size:19px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.bt-oil-newcard-hint{margin-left:auto;font-size:12.5px;font-weight:800;color:#ffd95e;white-space:nowrap}
+.bt-oil-newcard-stats{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:7px;font-size:15px;font-weight:900;color:#ffe9c9}
+.bt-role-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.bt-role-tag{display:inline-flex;align-items:center;gap:3px;background:rgba(255,247,237,.12);border:1.5px solid rgba(255,217,94,.65);color:#fff7ed;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:900;line-height:1.45}
+.bt-role-tag.bt-oil-buff{background:linear-gradient(120deg,#ff5a1f,#f5b301);border-color:#ffd95e;color:#2a1200}
+.bt-role-tag.bt-oil-new{background:#22c55e;border-color:#86efac;color:#052e12}
 </style>
 </head>
 <body>
@@ -2296,7 +2310,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照。「兌完為止」＝未標截止日；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-12</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-13</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -4908,6 +4922,7 @@ function openSkillDetail(c,battleSide,battleIdx){
  if(btIsTank(c)){var tt=document.createElement('span');tt.className='bt-tag bt-tag-tank';tt.textContent='🛡️坦克・嘲諷';top.appendChild(document.createTextNode(' '));top.appendChild(tt);}
  if(c.extinct){var et=document.createElement('span');et.className='bt-tag extinct';et.textContent='🏺絕版';top.appendChild(document.createTextNode(' '));top.appendChild(et);}
  if(c.borrowed){var bt2=document.createElement('span');bt2.className='bt-tag';bt2.textContent='借用';top.appendChild(document.createTextNode(' '));top.appendChild(bt2);}
+ if(c.oilBuff){var ob=document.createElement('span');ob.className='bt-tag';ob.textContent='🔥本局攻血+30%';top.appendChild(document.createTextNode(' '));top.appendChild(ob);}
  if(battleSide==='player'&&battleIdx!=null){var pc=document.createElement('span');pc.className='bt-pos-chip';pc.style.setProperty('--pos',btPosMeta(battleIdx).color);pc.innerHTML=btMiniCornerHtml(battleIdx)+(battleIdx+1)+'號'+btPosMeta(battleIdx).name+'角';top.appendChild(document.createTextNode(' '));top.appendChild(pc);}
  box.appendChild(top);
  var title=document.createElement('p');title.className='skill-title';title.textContent=c.name;
@@ -4944,6 +4959,10 @@ function openSkillDetail(c,battleSide,battleIdx){
  });
  if(c.extinct){
   row('🏺','絕版效果','', '✨不滅：1 血存活（每場一次）・🌡️油溫 ×2','skill-extinct');
+ }
+ if(c.oilBuff){
+  var teamBonus=(typeof tw!=='undefined'&&tw&&tw.active&&tw.atkBonus>1)?'・換入後再吃全隊攻擊 +'+Math.round((tw.atkBonus-1)*100)+'%':'';
+  row('🔥','油鍋本局增益','','攻擊與最大血量 +30%（已算進上方數值），只限這一局爬塔'+teamBonus,'skill-extinct');
  }
  skillOverlay.classList.add('open');
  skillPanel.focus();
@@ -5534,7 +5553,7 @@ function btCardEl(c,side,idx){
  if(choosingAlly&&c.hp>0)el.classList.add(isCandidate?'support-candidate':'support-ineligible');
  if(choosingAlly)el.setAttribute('aria-disabled',isCandidate?'false':'true');
  var canFin=btCanFinisher(c,btTeamOf(side));
- el.setAttribute('aria-label',(side==='player'?((idx+1)+'號'+btPosMeta(idx).name+'角・代碼 '+c.code+'・'):'')+c.rarity+(isTaunting?' 坦克，嘲諷中（持續到自己下次行動），攻擊必須先選嘲諷坦克（多隻時任選一隻）':(isTank?' 坦克，嘲諷未啟動':''))+(c.extinct?' 絕版卡，出招油溫兩倍，'+((c.undying&&c.hp>0)?'不滅可用，被打倒以 1 血存活':'不滅已用'):'')+' 血量 '+c.hp+'/'+c.maxHp+' 攻擊 '+btBuffAtk(c)+(btBuffStacks(c)?'（增益 '+btBuffStacks(c)+' 層）':'')+(canFin?'，油溫滿時可放必殺':'')+' 品項 '+c.items+' 技能 '+c.skills.length+' 速度'+btSpeedLabel(c)+' ATB '+Math.round(c.atb)+'%'+(ready?'，可行動':'')+(isPreviewTarget?'，已選為技能目標':(isCandidate?'，點選改為技能目標':(choosingAlly&&c.hp>0?(btPreviewKind==='heal'?'，已滿血不可選':'，增益已滿層不可選'):'')))+' '+c.name);
+ el.setAttribute('aria-label',(side==='player'?((idx+1)+'號'+btPosMeta(idx).name+'角・代碼 '+c.code+'・'):'')+c.rarity+(isTaunting?' 坦克，嘲諷中（持續到自己下次行動），攻擊必須先選嘲諷坦克（多隻時任選一隻）':(isTank?' 坦克，嘲諷未啟動':''))+(c.extinct?' 絕版卡，出招油溫兩倍，'+((c.undying&&c.hp>0)?'不滅可用，被打倒以 1 血存活':'不滅已用'):'')+(c.oilBuff?' 油鍋本局增益攻血加 30%':'')+' 血量 '+c.hp+'/'+c.maxHp+' 攻擊 '+btBuffAtk(c)+(btBuffStacks(c)?'（增益 '+btBuffStacks(c)+' 層）':'')+(canFin?'，油溫滿時可放必殺':'')+' 品項 '+c.items+' 技能 '+c.skills.length+' 速度'+btSpeedLabel(c)+' ATB '+Math.round(c.atb)+'%'+(ready?'，可行動':'')+(isPreviewTarget?'，已選為技能目標':(isCandidate?'，點選改為技能目標':(choosingAlly&&c.hp>0?(btPreviewKind==='heal'?'，已滿血不可選':'，增益已滿層不可選'):'')))+' '+c.name);
  if(side==='player')el.appendChild(btCornerEl(idx));
  /* 卡面只留必要資訊：名稱／狀態／血量／ATB。稀有度、攻擊、代碼、品項、
     技能在點卡詳情覆層（openSkillDetail 戰鬥版）。 */
@@ -5548,6 +5567,7 @@ function btCardEl(c,side,idx){
  if(btBuffStacks(c))statusHtml+='<span class="st-buff" title="增益 '+btBuffStacks(c)+' 層：攻擊 +'+Math.round(btBuffStacks(c)*BT_BUFF_PER*100)+'%，下次攻擊消耗">⬆️×'+btBuffStacks(c)+'</span>';
  if(c.shield)statusHtml+='<span class="st-shield" title="🛡️護盾：擋一次，下次受傷減半後消失">🛡️護盾</span>';
  if(c.defDown)statusHtml+='<span class="st-defdown" title="🔻降防：受傷 +30%，持續到自己行動 '+c.defDownActions+' 次">🔻降防'+c.defDownActions+'次</span>';
+ if(c.oilBuff)statusHtml+='<span class="st-buff" title="🍗油鍋本局增益：攻血 +30%，只限這一局爬塔">🍗+30%</span>';
  if(finisherReady)statusHtml+='<span class="st-finisher">🔥必殺×2</span>';
  status.innerHTML=statusHtml;
  var bar=document.createElement('span');bar.className='bt-hpbar'+(c.hp/c.maxHp<=0.3?' low':'');
@@ -6961,6 +6981,7 @@ function twStartFloor(){
 }
 function twShowChoices(title,sub,options){
  var box=document.getElementById('btReward'),btns=document.getElementById('btRewardBtns');
+ var stale=box.querySelector('.bt-oil-newcard');if(stale)stale.remove(); /* 油鍋新卡面板不留在其他獎勵畫面 */
  document.getElementById('btRewardTitle').textContent=title;
  document.getElementById('btRewardSub').textContent=sub;
  btns.innerHTML='';
@@ -7121,11 +7142,11 @@ function twEvent(){
     btLog('🥧 蛋撻商人成交 ×'+tw.merchantStacks+'/'+TW_MERCHANT_STACK_MAX+'：攻擊 +20%。');
     tw.floor++;twStartFloor();}};
  syncDexFromStore(); /* 事件說明與實際抽卡共用同一份即時圖鑑判定 */
- var oilNew=twOilPool().some(function(it){return !dex[it.code];});
+ var oilNew=twOilHasNewSrUp();
  /* 事件層一樣：有卡倒下就多一個復活選項排第一個，沒人倒下就不出現 */
  var revive=twReviveChoice(function(){tw.floor++;twStartFloor();});
  var choices=[
-  {scopeText:'抽卡・再選換掉哪一角',label:'🍗 油鍋事件：免費抽一張卡',desc:oilNew?'保底圖鑑未擁有・抽到即入圖鑑・換入滿血，或不換':'圖鑑已全收集・保底高稀有度強卡・抽到即入圖鑑，換入滿血或不換',fn:twOilEvent},
+  {scopeText:'抽卡・再選換掉哪一角',label:'🍗 油鍋事件：免費抽一張卡',desc:oilNew?'保底未擁有 SR 以上・抽到即入圖鑑・換入滿血，或不換':'SR 以上已全齊・保底 SSR／UR 強卡＋本局攻血 +30%・抽到即入圖鑑，換入滿血或不換',fn:twOilEvent},
   merchant,
   {cls:'bt-reward-skip',confirm:true,scopeText:'不拿獎勵・隊伍不變',label:'⏭ 跳過事件',fn:function(){tw.floor++;twStartFloor();}}
  ];
@@ -7134,13 +7155,16 @@ function twEvent(){
   revive?'💖 有隊員倒下・選一個':'選一個',
   choices);
 }
-/* 油鍋保底：優先抽圖鑑沒有的卡；圖鑑全收集（沒有未擁有）時，
-   改保底高稀有度強卡。兩種都是先取該池最高稀有度那一階，
-   絕版前夕卡在同階優先，再從該階戰力前三名隨機抽一張，
-   不會抽到隊上已有的代碼。
+/* 油鍋保底（v2026.12.13-13，選項 3）：未擁有保底只到 SR 為止——
+   還有未擁有的 UR／SSR／SR 時，抽其中最高稀有度那一階；
+   SR 以上全齊後不再往 R／N 掉，改抽 SSR／UR 強卡池，
+   換入附本局增益（攻血 +30%，只限這一局爬塔），
+   圖鑑越滿油鍋獎勵不縮水。兩種都是絕版前夕卡同階優先，
+   再從該階戰力前三名隨機抽一張，不抽隊上已有的代碼。
    同局防重複（v2026.12.13-12）：全清單只有 5 張 UR，隊上 4 張時
    池裡只剩 1 張 UR，不換入就會每層油鍋都抽同一張。本局油鍋抽過的
    代碼整局排除（池子抽空才放行），下一抽自動往下一張未擁有／強卡走。 */
+var TW_OIL_BUFF=1.3; /* 強卡池本局增益：攻血 +30% */
 function twOilPool(){
  var used={};
  btPlayer.forEach(function(c){used[c.code]=true;});
@@ -7148,11 +7172,20 @@ function twOilPool(){
  var pool=items.filter(function(it){return !used[it.code]&&drawn.indexOf(it.code)<0;});
  return pool.length?pool:items.filter(function(it){return !used[it.code];});
 }
+function twOilHasNewSrUp(){
+ return twOilPool().some(function(it){
+  return !dex[it.code]&&['UR','SSR','SR'].indexOf(it.rarity)>=0;
+ });
+}
 function twOilPick(){
  syncDexFromStore(); /* 未擁有判定即時讀圖鑑，與圖鑑本體同步 */
  var pool=twOilPool();
- var unowned=pool.filter(function(it){return !dex[it.code];});
- var src=unowned.length?unowned:pool;
+ var unownedSrUp=pool.filter(function(it){
+  return !dex[it.code]&&['UR','SSR','SR'].indexOf(it.rarity)>=0;
+ });
+ var strong=pool.filter(function(it){return it.rarity==='UR'||it.rarity==='SSR';});
+ var buff=!unownedSrUp.length; /* SR 以上全齊才進強卡池＋本局增益 */
+ var src=unownedSrUp.length?unownedSrUp:(strong.length?strong:pool);
  var tier=[];
  for(var i=0;i<RARITY_ORDER.length;i++){
   tier=src.filter(function(it){return it.rarity===RARITY_ORDER[i];});
@@ -7162,7 +7195,12 @@ function twOilPick(){
  if(eve.length)tier=eve;
  var top=tier.map(function(it){return {it:it,power:btPower(btMakeCard(it,true))};})
   .sort(function(a,b){return b.power-a.power;}).slice(0,3);
- return {item:top[Math.floor(Math.random()*top.length)].it,isNew:unowned.length>0};
+ var item=top[Math.floor(Math.random()*top.length)].it;
+ return {item:item,isNew:!dex[item.code],buff:buff};
+}
+/* 技能定位標籤文字：同卡定位不重複（技能生成已去重），圖示＋定位名 */
+function twRoleTagsText(c){
+ return (c.skills||[]).map(function(sk){return sk.icon+sk.label;}).join('／');
 }
 function twOilEvent(){
  var pick=twOilPick();
@@ -7173,23 +7211,61 @@ function twOilEvent(){
  if(tw){tw.oilDrawn=tw.oilDrawn||[];if(tw.oilDrawn.indexOf(it.code)<0)tw.oilDrawn.push(it.code);}
  var card=btMakeCard(it,false,true); /* 已入圖鑑＝自有卡，不掛借用標籤 */
  card.owned=rec.count;card.count=rec.count;
+ if(pick.buff){
+  /* 本局增益直接算進卡面數值：換入後 baseAtk＝增益後攻擊，
+     跨層 twStartFloor 再乘全隊 atkBonus，不會被重置吃掉；
+     maxHp 本來就跨層保留。新一局重新選隊組卡，增益自然消失。 */
+  card.oilBuff=true;
+  card.atk=Math.round(card.atk*TW_OIL_BUFF);
+  card.maxHp=Math.round(card.maxHp*TW_OIL_BUFF);
+ }
  card.hp=card.maxHp;
  sfxReveal(it.rarity);
- btLog('📖 '+btShortName(it.name)+'（代碼 '+it.code+'）'+(rec.isNew?' 首次入手，已入圖鑑！':' 已入圖鑑（第 '+rec.count+' 次）。'));
+ btLog('📖 '+btShortName(it.name)+'（代碼 '+it.code+'）'+(rec.isNew?' 首次入手，已入圖鑑！':' 已入圖鑑（第 '+rec.count+' 次）。')+(pick.buff?' 🔥 本局攻血 +30%。':''));
+ /* 面板顯示換入後實際上場攻擊（含全隊攻擊加成），跟隊上卡的攻同基準比較 */
+ var effAtk=Math.round(card.atk*((tw&&tw.atkBonus)||1));
+ var effPower=effAtk*3+card.maxHp;
  var opts=btPlayer.map(function(c,i){
   return {target:c,label:'換掉：'+btShortName(c.name)+'（'+c.rarity+'・血 '+Math.max(0,c.hp)+'/'+c.maxHp+'）',
-   desc:'攻 '+c.atk,
+   desc:'攻 '+c.atk+'・戰力 '+(c.atk*3+c.maxHp)+'・'+twRoleTagsText(c),
    fn:function(){
     card.baseAtk=card.atk;
     card.spd+=(tw.spdStacks||0)*2; /* 速度獎勵是全隊的，新卡也吃得到 */
     btPlayer[i]=card;
     btRenderArena();
-    btLog('🍗 換入新卡 '+btPosText(card)+' '+btShortName(it.name)+'。');
+    btLog('🍗 換入新卡 '+btPosText(card)+' '+btShortName(it.name)+(card.oilBuff?'（🔥本局攻血 +30%）':'')+'。');
     tw.floor++;twStartFloor();
    }};
  });
  opts.push({scopeText:'隊伍不變',label:'不換，繼續爬',fn:function(){tw.floor++;twStartFloor();}});
- twShowChoices('🍗 油鍋抽到 '+it.rarity+'！','新卡：'+(rec.isNew?'圖鑑未擁有・已入圖鑑！・':'高稀有度保底・已入圖鑑（第 '+rec.count+' 次）・')+btShortName(it.name)+'（'+it.rarity+'・代碼 '+it.code+'・攻 '+card.atk+'・血 '+card.maxHp+'）要換掉誰？',opts);
+ twShowChoices('🍗 油鍋抽到 '+it.rarity+'！',
+  (rec.isNew?'圖鑑未擁有・已入圖鑑！':(pick.buff?'強卡保底・已入圖鑑（第 '+rec.count+' 次）':'已入圖鑑（第 '+rec.count+' 次）'))+'・要換掉誰？',
+  opts);
+ /* 新卡面板：只在上方出現一次，點開看技能詳情（openSkillDetail） */
+ var box=document.getElementById('btReward'),btns=document.getElementById('btRewardBtns');
+ var panel=document.createElement('button');
+ panel.type='button';panel.className='bt-oil-newcard';
+ panel.setAttribute('aria-label','看新卡詳情：'+it.rarity+' '+it.name+'，攻 '+effAtk+'，血 '+card.maxHp+'，戰力 '+effPower+'，技能定位 '+twRoleTagsText(card)+(pick.buff?'，本局攻血加成 30%':''));
+ var top=document.createElement('span');top.className='bt-oil-newcard-top';
+ var badge=document.createElement('span');badge.className='rarity-badge rar-'+it.rarity.toLowerCase();badge.textContent=it.rarity;
+ var nm=document.createElement('span');nm.className='bt-oil-newcard-name';nm.textContent=btShortName(it.name);
+ var hint=document.createElement('span');hint.className='bt-oil-newcard-hint';hint.textContent='ℹ️ 點卡看詳情';
+ top.appendChild(badge);top.appendChild(nm);top.appendChild(hint);
+ var stats=document.createElement('span');stats.className='bt-oil-newcard-stats';
+ stats.textContent='⚔️攻 '+effAtk+((tw&&tw.atkBonus>1)?'（含全隊+'+Math.round((tw.atkBonus-1)*100)+'%）':'')+'　❤️血 '+card.maxHp+'　💪戰力 '+effPower+'　'+btSpeedLabel(card)+'　🧺'+card.items+'品項　代碼 '+it.code;
+ var tags=document.createElement('span');tags.className='bt-role-tags';
+ if(rec.isNew){
+  var nt=document.createElement('span');nt.className='bt-role-tag bt-oil-new';nt.textContent='✨ 圖鑑未擁有';tags.appendChild(nt);
+ }
+ if(pick.buff){
+  var bt3=document.createElement('span');bt3.className='bt-role-tag bt-oil-buff';bt3.textContent='🔥 本局攻血 +30%';tags.appendChild(bt3);
+ }
+ (card.skills||[]).forEach(function(sk){
+  var tg=document.createElement('span');tg.className='bt-role-tag';tg.textContent=sk.icon+' '+sk.label;tags.appendChild(tg);
+ });
+ panel.appendChild(top);panel.appendChild(stats);panel.appendChild(tags);
+ panel.addEventListener('click',function(){openSkillDetail(card);});
+ box.insertBefore(panel,btns);
 }
 function btBackToSelect(){
  btAsync=null;btRestoreRandom();
