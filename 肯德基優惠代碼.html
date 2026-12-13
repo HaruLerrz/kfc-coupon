@@ -2333,7 +2333,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-23</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-24</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -4240,7 +4240,10 @@ function sanitizeBackupData(data){
     var e=dexIn[k];
     if(!e||typeof e!=='object')return;
     var code=String(e.code||k);
-    if(!/^\d{3,8}$/.test(code))return;
+    /* 絕版舊卡保留（v2026.12.13-24）：圖鑑備份是玩家已收藏紀錄，NEW50 這類
+       非純數字絕版代碼放寬為英數字；含符號的無效代碼照樣丟棄。
+       來源清單收集非純數字代碼的規則不變，這裡只救已收藏的卡。 */
+    if(!/^[A-Za-z0-9]{3,8}$/.test(code))return;
     var dateText=cleanStr(e.dateText,20);
     if(dateText!=='兌完為止'&&!/^\d{4}\/\d{2}\/\d{2}$/.test(dateText))dateText='兌完為止';
     var cleanName=cleanStr(e.name,200)||code;
@@ -4312,7 +4315,9 @@ function sanitizeBackupData(data){
    teamIn.slice(0,5).forEach(function(e){
     if(!e||typeof e!=='object')return;
     var code=String(e.code||'');
-    if(!/^\d{3,8}$/.test(code))return;
+    /* 同組隊載入（v2026.12.13-22/-24）：自選卡在備份圖鑑裡實際存在就保留
+       （含絕版 NEW50）；借用卡不在圖鑑，維持純數字格式；圖鑑沒有的非純數字代碼丟棄。 */
+    if(!/^\d{3,8}$/.test(code)&&!(dexOut&&dexOut[code]&&!e.borrowed))return;
     teamOut.push({code:code,borrowed:e.borrowed?1:0,name:cleanStr(e.name,200),price:Math.round(cleanNum(e.price,0,100000))});
    });
   }
@@ -4328,7 +4333,8 @@ function sanitizeBackupData(data){
     slot.slice(0,5).forEach(function(e){
      if(!e||typeof e!=='object')return;
      var code=String(e.code||'');
-     if(!/^\d{3,8}$/.test(code))return;
+     /* 同上：自選卡以備份圖鑑存在為準（v2026.12.13-24），絕版 NEW50 保留 */
+     if(!/^\d{3,8}$/.test(code)&&!(dexOut&&dexOut[code]&&!e.borrowed))return;
      arr.push({code:code,borrowed:e.borrowed?1:0,name:cleanStr(e.name,200),price:Math.round(cleanNum(e.price,0,100000))});
     });
     slotsOut[idx]=arr;
