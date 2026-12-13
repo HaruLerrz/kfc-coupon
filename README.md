@@ -2,11 +2,11 @@
 
 # 🍗 肯德基優惠代碼
 
-**台灣優惠查詢 × 抽卡收藏 × 牌組對戰 × Roguelite 爬塔**
+**優惠查詢 × 抽卡收藏 × 卡牌對戰 × Roguelite 爬塔**
 
-從一張價格排序表開始，逐漸長成可以玩的優惠券網頁。
+從一份台灣肯德基優惠清單，逐漸長成可以玩的網頁小遊戲。
 
-[🎮 **線上遊玩（Muse）**](https://muse.ai/s/ken-de-ji-you-hui-dai-ma-xdk7c9xs5xyxvx0r/v8u6_A8xAA7OpoMuFvpx63rZD6aeou_d18nUMSkGzHY) · [📦 取得單檔 HTML](肯德基優惠代碼.html) · [🕘 查看版本歷史](versions/README.md)
+**[🎮 Muse 線上遊玩](https://muse.ai/s/ken-de-ji-you-hui-dai-ma-xdk7c9xs5xyxvx0r/v8u6_A8xAA7OpoMuFvpx63rZD6aeou_d18nUMSkGzHY)** · [📦 離線完整 HTML](肯德基優惠代碼.html) · [🕘 版本歷史](docs/HISTORY.md)
 
 </div>
 
@@ -14,57 +14,57 @@
 
 ## 快速入口
 
-| 你的目的 | 前往 |
+| 想做的事 | 前往 |
 | :--- | :--- |
-| **打開就玩、直接找優惠** | [Muse 線上分享版](https://muse.ai/s/ken-de-ji-you-hui-dai-ma-xdk7c9xs5xyxvx0r/v8u6_A8xAA7OpoMuFvpx63rZD6aeou_d18nUMSkGzHY) |
-| **保存離線可用的程式** | [完整 HTML](肯德基優惠代碼.html)（在 GitHub 下載原始檔，用瀏覽器開啟） |
-| **看每次改了什麼** | [v51–v60 版本索引](versions/README.md) · [v1–v50 演進重建](versions/演進紀錄_v1-v50重建.md) |
-| **查最初的優惠來源** | [歷史優惠資料索引](data/README.md) |
-| **協作、備份、驗收** | [維護與交接](MAINTENANCE.md) · [品質與回歸測試](docs/QUALITY.md) |
+| 直接查優惠、玩抽卡與爬塔 | [Muse 線上分享版](https://muse.ai/s/ken-de-ji-you-hui-dai-ma-xdk7c9xs5xyxvx0r/v8u6_A8xAA7OpoMuFvpx63rZD6aeou_d18nUMSkGzHY) |
+| 下載單一 HTML 離線使用 | [肯德基優惠代碼.html](肯德基優惠代碼.html)（在 GitHub 取得原始檔） |
+| 了解開發與歷史 | [版本歷史](docs/HISTORY.md) · [v1–v50 創作演進](docs/EVOLUTION.md) |
+| 查詢最初的資料來源 | [歷史資料索引](data/README.md) |
+| 了解接手與備份規則 | [維護與交接](docs/MAINTENANCE.md) · [品質檢查](docs/QUALITY.md) |
 
-> **注意**：Muse 線上分享版與 GitHub 封存版的更新時間可能不同；上方分享連結由作者提供，本次未能獨立檢查線上頁面的最新狀態。目前此庫的完整程式封存自 **Muse artifact v60**。
+> Muse 分享頁面與 GitHub 版由不同流程維護，更新時間可能不同。**GitHub 根目錄目前封存的是 Muse Artifact v60**。線上分享連結為作者提供，與此處封存版不保證同步。
 
-## 這個網頁能做什麼？
+## 主要功能
 
-| 查優惠 | 玩遊戲 |
+| 找優惠 | 玩一下 |
 | :--- | :--- |
-| 搜尋名稱、代碼與金額 | 單抽、十連抽、稀有度演出 |
-| 價格、期限、含雞 CP 排序 | 圖鑑、絕版收藏、成就 |
-| 品項與條件組合篩選 | NPC、異步對戰與 ATB |
-| 預算內的組合推薦 | 爬塔、事件、技能與增益 |
-| 一鍵複製代碼 | 本機存檔與備份匯入／匯出 |
+| 名稱、代碼、價格搜尋 | 抽卡、十連抽與稀有度 |
+| 金額、期限及 CP 排序 | 圖鑑、絕版收藏與成就 |
+| 多條件篩選、預算組合 | NPC、異步對戰與 ATB |
+| 複製優惠代碼 | 爬塔、事件、技能與增益 |
+| 手機／桌機介面、深淺主題 | 瀏覽器本機進度與備份 |
 
-使用 **HTML、CSS、原生 JavaScript** 製作，交付格式維持單檔。收藏與遊戲進度存在玩家自己的瀏覽器內。
+以 **HTML、CSS、原生 JavaScript** 製作，保留單檔 HTML 的使用方式；玩家的遊戲進度保存在自己的瀏覽器。
 
-## 歷史保存狀態
+## 版本保存原則
 
-| 範圍 | 證據 |
-| :--- | :--- |
-| **2026-12-11 起點** | [原始網頁](versions/肯德基優惠代碼_原始_2026-12-11.html)與[資料檔](data/README.md) |
-| **Muse v1–v50** | [依對話與記憶重建的演進紀錄](versions/演進紀錄_v1-v50重建.md)；逐版 HTML 已無法取得 |
-| **Muse v51–v60** | [十份實際 HTML 快照](versions/README.md)；Git 提交由事後保存實體內容補建 |
-| **後續** | Muse 每逢五版交付最近十版 Git 備份，由管理者驗證並接續 |
+- **最初的網頁**：2026-12-11 的[純價格排序版](archive/肯德基優惠代碼_原始_2026-12-11.html)，以及[肯德基／必勝客的原始資料](data/README.md)。
+- **v1～v50**：原始逐版 HTML 已無法取得，保留[依對話與記憶重建的演進紀錄](docs/EVOLUTION.md)。
+- **v51～v60**：取得過完整的十份 HTML；[每版皆可透過固定 Git commit 開啟及還原](docs/HISTORY.md)。
+- **後續版本**：Muse 每五版交付最近十版 Git 備份；我們確認差異後接續 Git 歷史。詳細見[交接流程](docs/MAINTENANCE.md)。
 
-**Muse artifact 版號**（如 v60）與**頁尾發布版號**（如 v2026.12.13-18）不同，請勿混用。
+**Muse Artifact 編號**（如 v60）與**網頁頁尾的發布版號**（如 `v2026.12.13-18`）是兩種不同資訊。以實際原始碼及交付證據為準。
 
-## 專案地圖
+## 專案結構
 
 ```text
-.
-├── 肯德基優惠代碼.html     目前封存的離線完整版本
-├── README.md              作品入口
-├── MAINTENANCE.md         Git 與交接規範
-├── docs/QUALITY.md        測試與模組化規劃
+kfc-coupon/
+├── README.md
+├── 肯德基優惠代碼.html              # 最新已接受的單檔程式
+├── docs/
+│   ├── HISTORY.md                  # 固定 Git commit 版號索引
+│   ├── EVOLUTION.md                # v1～v50 的重建紀錄
+│   ├── MAINTENANCE.md              # Muse／GitHub 交接規範
+│   └── QUALITY.md                  # 回歸測試與規劃
 ├── data/
-│   ├── README.md          原始資料索引
-│   └── 2026-12-11/        肯德基／必勝客優惠資料
-└── versions/
-    ├── README.md          版本索引
-    ├── 演進紀錄_v1-v50重建.md
-    ├── 肯德基優惠代碼_原始_2026-12-11.html
-    └── 肯德基優惠代碼_v51.html … v60.html
+│   ├── README.md                   # 來源索引
+│   └── 2026-12-11/                 # 初期優惠資料
+└── archive/
+    └── 肯德基優惠代碼_原始_2026-12-11.html  # 起點網頁
 ```
+
+[**查看歷史版本列表與原始碼還原方式 →**](docs/HISTORY.md)
 
 ---
 
-<sub>個人非官方作品，與肯德基、必勝客品牌無合作關係。優惠條件及使用期限以官方與門市現場公告為準。</sub>
+<sub>個人非官方作品，未與肯德基或必勝客合作。優惠代碼可能到期或提早兌完，實際使用以官方公告與門市條件為準。</sub>

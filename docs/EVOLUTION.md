@@ -1,6 +1,6 @@
 # 肯德基優惠代碼頁面演進紀錄（v1–v50 重建）
 
-[← 版本索引](README.md) · [專案首頁](../README.md) · [維護方式](../MAINTENANCE.md)
+[← 版本索引](HISTORY.md) · [專案首頁](../README.md) · [維護方式](MAINTENANCE.md)
 
 > **這是重建紀錄，不是原始檔案。**
 >
