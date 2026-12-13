@@ -2333,7 +2333,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-20</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-21</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -2412,7 +2412,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="dex-info" id="dexInfo" hidden>
 <p><b>絕版</b>：✨不滅 1 血存活（每場一次）＋油溫 ×2，不能複製。<b>絕版前夕</b>：到期前 3 天未收集，權重 ×10；「兌完為止」期限未公告，依門市為準，未收集同樣權重 ×10，標「隨時可能絕版」。</p>
 <p><b>機率</b> UR 0.5%／SSR 2.5%／SR 12%／R 35%／N 50%，十連保底 SR。<b>稀有度</b> CP：UR ≥2.10、SSR ≥1.83、SR ≥1.67、R ≥1.40。</p>
-<p><b>含雞 CP</b>＝每 100 元雞單位：脆雞／紙包雞／雞腿霸／桶雞 1、堡／飯／燒餅 0.7、雙層堡 1.4、粥 0.5、雞塊 0.15。</p>
+<p><b>含雞 CP（Chicken Power）</b>＝每 100 元雞單位：脆雞／紙包雞／雞腿霸／桶雞 1、堡／飯／燒餅 0.7、雙層堡 1.4、粥 0.5、雞塊 0.15。</p>
 <div class="dex-stats" id="dexStats"></div>
 </div>
 <div class="dex-filters" id="dexFilters" role="group" aria-label="依稀有度篩選圖鑑">
@@ -2984,7 +2984,7 @@ function copyFromButton(btn){
 }
 tbody.addEventListener('click',function(e){
  if(e.target.closest&&e.target.closest('.cp-badge')){
-  showToast('🍗 CP＝每 100 元雞單位，越高越划算',2600);return;
+  showToast('🍗 CP（Chicken Power）＝每 100 元雞單位，越高越划算',2600);return;
  }
  var btn=e.target.closest?e.target.closest('.code-btn'):null;if(!btn)return;
  copyFromButton(btn);
