@@ -2,7 +2,7 @@
 
 [← 專案首頁](../README.md) · [版本歷史](HISTORY.md) · [品質檢查](QUALITY.md) · [維護規範](MAINTENANCE.md)
 
-> **核對基準**：HTML 頁尾 `v2026.12.13-21`，對應 [程式提交 `7729992`](https://github.com/HaruLerrz/kfc-coupon/commit/77299929f985aa245ba5553e3dce3666091e6766)。已確認至 `v2026.12.13-23`（[程式提交 `62ad5b3`](https://github.com/HaruLerrz/kfc-coupon/commit/62ad5b3884f99b79f39475f51f78c9b8cb2e4858)）期間只修改組隊舊卡載入與異步對戰區顯示，未修改本頁描述的數值計算公式。  
+> **核對基準**：HTML 頁尾 `v2026.12.13-21`，對應 [程式提交 `7729992`](https://github.com/HaruLerrz/kfc-coupon/commit/77299929f985aa245ba5553e3dce3666091e6766)。已比對至 `v2026.12.13-25`（[程式提交 `5e8509b`](https://github.com/HaruLerrz/kfc-coupon/commit/5e8509b62c4c9193f35c9c32d94c29b558487728)），後續 v64～v67 的差異集中於舊收藏隊伍載入、異步對戰介面與備份匯入白名單，未修改本頁描述的數值計算公式。  
 > **文件狀態**：依 Muse 2026-12-13 提供的解說整理，並與該版本 HTML 的計算函式交叉核對。計算範例已使用原函式執行檢查；此文件不是遊戲實際對戰平衡測試。後續版本若修改公式，應同步更新本頁。
 
 ## 1. 一張卡如何誕生？
