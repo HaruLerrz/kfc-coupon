@@ -2333,7 +2333,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-22</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-23</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -5392,8 +5392,12 @@ function btRemoveOne(list,card){
  return list;
 }
 
-/* 選隊面板模式區：每日魔王按鈕、本場詞綴（開戰前顯示）、爬塔增益券選擇 */
+/* 選隊面板模式區：每日魔王按鈕、本場詞綴（開戰前顯示）、爬塔增益券選擇。
+   異步對戰代碼區只在對戰模式顯示（v2026.12.13-23）：爬塔／魔王共用選隊畫面，
+   貼代碼開打會變成打朋友隊伍、不進塔不打魔王，放錯模式只會誤導；隱藏不清空，
+   切回對戰模式貼上的代碼還在。 */
 function btRenderModeExtras(){
+ document.getElementById('btAsync').hidden=btMode!=='battle';
  var bossBtn=document.getElementById('btBossBtn');
  var spec=bossToday();
  bossBtn.hidden=btMode==='tower';
