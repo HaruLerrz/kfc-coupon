@@ -2333,7 +2333,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-21</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-22</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -5328,8 +5328,11 @@ function btLoadSavedTeam(slot){
  arr.slice(0,5).forEach(function(e){
   if(!e||typeof e!=='object')return;
   var code=String(e.code||'');
-  if(!/^\d{3,8}$/.test(code))return;
+  /* 自選卡以圖鑑存在與否為準（v2026.12.13-22）：絕版 NEW50 這類非純數字舊卡
+     還在圖鑑就保留上場，不再被代碼格式檢查丟掉；圖鑑沒有的代碼照樣丟棄。
+     借用卡不在圖鑑，維持原本 3–8 位純數字格式檢查。 */
   if(e.borrowed){
+   if(!/^\d{3,8}$/.test(code))return;
    var name=cleanStr(e.name,200),price=Math.round(cleanNum(e.price,0,100000));
    if(!name&&itemByCode[code]){name=itemByCode[code].name;price=itemByCode[code].price;}
    if(!name)return;
