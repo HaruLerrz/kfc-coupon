@@ -1561,44 +1561,13 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 .bt-reward-btns .bt-skip-confirm button.bt-skip-yes:hover{border-color:#ffb3c1}
 .bt-reward-btns .bt-skip-confirm button:focus-visible{box-shadow:none;outline:2px solid rgba(255,217,94,.7);outline-offset:2px}
 .bt-reward-btns .bt-skip-confirm button:disabled{opacity:.45;cursor:default}
-
-/* ===== 油鍋新卡面板（v2026.12.13-13）：新卡資訊只在上方出現一次，
-   技能定位標籤＋攻血戰力一眼看懂，整塊可點開技能詳情；
-   換掉選項只寫被換卡自己的資料＋定位，不再重複新卡。 ===== */
-.bt-oil-newcard{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:#fff7ed;background:linear-gradient(150deg,rgba(245,179,1,.20),rgba(51,39,42,.95) 55%);border:2px solid #f5b301;border-radius:16px;padding:13px 15px;margin:0 0 13px;cursor:pointer;box-shadow:0 0 20px rgba(245,179,1,.35)}
-.bt-oil-newcard:hover,.bt-oil-newcard:focus-visible{border-color:#ffd95e;box-shadow:0 0 28px rgba(245,179,1,.65);outline:none}
-.bt-oil-newcard-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bt-oil-newcard-name{font-size:19px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
-.bt-oil-newcard-hint{margin-left:auto;font-size:12.5px;font-weight:800;color:#ffd95e;white-space:nowrap}
-.bt-oil-newcard-stats{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:7px;font-size:15px;font-weight:900;color:#ffe9c9}
-.bt-role-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.bt-role-tag{display:inline-flex;align-items:center;gap:3px;background:rgba(255,247,237,.12);border:1.5px solid rgba(255,217,94,.65);color:#fff7ed;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:900;line-height:1.45}
-.bt-role-tag.bt-oil-buff{background:linear-gradient(120deg,#ff5a1f,#f5b301);border-color:#ffd95e;color:#2a1200}
-.bt-role-tag.bt-oil-new{background:#22c55e;border-color:#86efac;color:#052e12}
-
-/* ===== 面板關閉 × 固定在面板內（v2026.12.13-14）：原本絕對定位在可捲動面板裡，
-   桌面版面板一捲動 × 就被捲出上緣只剩尖角、點不到。改 sticky 貼齊面板上緣，
-   捲到哪都完整露出；負 margin 抵銷佔位，版面高度不變。深色圓底讓它壓在內容上也看得清、點得到。 ===== */
-.ten-panel>.close-x,.dex-panel>.close-x,.bt-panel>.close-x,.ach-panel>.close-x,.skill-panel>.close-x{position:sticky;top:8px;z-index:60;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:-12px 0 -32px auto;align-self:flex-end;background:rgba(24,14,14,.82);color:#fff;border:1.5px solid rgba(255,247,237,.6);border-radius:50%;font-size:24px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
-.ten-panel>.close-x:hover,.dex-panel>.close-x:hover,.bt-panel>.close-x:hover,.ach-panel>.close-x:hover,.skill-panel>.close-x:hover{background:rgba(179,0,33,.92)}
-@media(max-width:640px){.ten-panel>.close-x,.dex-panel>.close-x,.bt-panel>.close-x,.ach-panel>.close-x,.skill-panel>.close-x{margin-top:-8px}}
-
-/* ===== 翻卡後卡背殘留修正（v2026.12.13-17）：Firefox 下卡背的
-   backface-visibility 只藏住卡背底，中央雞腿徽章（z-index 圖層）
-   會穿透到正面遮住文字。翻轉過半（卡片側對畫面）就把整面卡背
-   visibility:hidden，徽章、火花、底紋一起消失，正面乾淨；
-   單抽洗牌翻回時同樣過半才讓卡背再出現。 ===== */
-.gacha-back{transition:visibility 0s linear .28s}
-.single-back{transition:visibility 0s linear .34s}
-.gacha-card.flipped .gacha-back,.single-card.flipped .single-back{visibility:hidden}
-.gacha-back .emblem,.single-back .emblem,.gacha-back .spark,.single-back .spark{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 </style>
 </head>
 <body>
 <main class="wrap">
 <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="head-row"><h1>肯德基優惠代碼</h1><button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切換夜間模式">🌙 夜間</button></div>
-<p class="sub">共 <span id="subCount">647</span> 筆・2026-12-11</p>
+<p class="sub">共 647 筆・2026-12-11</p>
 <div class="play-bar">
 <button class="play-toggle" id="playToggle" type="button" aria-expanded="false" aria-controls="playPanel"><span class="play-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M49 5c9 3 13 12 10 21-3 10-13 15-21 12-8-2-12-10-9-18C32 11 41 2 49 5z" fill="currentColor"/><path d="M33 35 19 49" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="13" cy="49" r="6.5" fill="currentColor"/><circle cx="19" cy="56" r="6.5" fill="currentColor"/></svg></span><span class="play-texts"><span class="play-title">🎲 抽卡・圖鑑・對戰・爬塔</span></span><span class="play-chevron" id="playToggleIcon" aria-hidden="true">▾</span><span class="play-hand" aria-hidden="true">👆</span></button>
 <div class="play-panel" id="playPanel" hidden>
@@ -2327,7 +2296,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照。「兌完為止」＝未標截止日；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-18</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-10</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -2583,7 +2552,7 @@ renderThemeBtn();
 themeBtn.addEventListener('click',function(){
  var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
  document.documentElement.setAttribute('data-theme',next);
- storeSet('kfc-theme-v1',next); /* 偏好：失敗不提示，cookie 備援＋本次主題照常套用 */
+ try{window.localStorage.setItem('kfc-theme-v1',next);}catch(e){}
  try{document.cookie='kfc-theme='+next+';max-age=31536000;path=/;SameSite=Lax';}catch(e){}
  renderThemeBtn();
 });
@@ -2618,15 +2587,8 @@ function chickenUnits(name){
 }
 function rarityOf(cp){return cp>=2.10?'UR':(cp>=1.83?'SSR':(cp>=1.67?'SR':(cp>=1.40?'R':'N')));}
 function cpText(it){return it.units>0?('含雞 CP '+it.cp.toFixed(2)):'含雞 CP 無雞';}
-/* 過期隱藏（v2026.12.13-15）：有效期限早於今天＝已過期（到期當天仍可用，
-   例：今天 12/13 就不顯示 12/12 到期的）；「兌完為止」dateVal=Infinity 永不過期。
-   主列表、搜尋/篩選計數、抽卡池（單抽/十連/借用/油鍋）、預算組合、圖鑑現行進度
-   一律只用 activeItems；items 全量保留，圖鑑絕版判定與已收集的絕版卡不受影響。
-   以載入當下日期為準（與快到期條件相同），跨午夜重新整理即更新。 */
-var todayStart=new Date();todayStart.setHours(0,0,0,0);todayStart=todayStart.getTime();
 var items=rows.map(function(r){
  var dateText=r.querySelector('.date').textContent.trim();
- var dateVal=dateText==='兌完為止'?Infinity:Date.parse(dateText.replace(/\//g,'-')+'T00:00:00');
  var name=r.querySelector('.name').textContent;
  var price=parseInt(r.querySelector('.price').textContent,10);
  var units=chickenUnits(name);
@@ -2637,8 +2599,7 @@ var items=rows.map(function(r){
   price:price,
   code:r.querySelector('.code-btn').getAttribute('data-code'),
   dateText:dateText,
-  dateVal:dateVal,
-  expired:isFinite(dateVal)&&dateVal<todayStart,
+  dateVal:dateText==='兌完為止'?Infinity:Date.parse(dateText.replace(/\//g,'-')+'T00:00:00'),
   units:units,
   cp:cp,
   rarity:rarityOf(cp),
@@ -2654,10 +2615,7 @@ var items=rows.map(function(r){
 /* 清單分段渲染：先掛 60 列，捲近底部自動續載（或按「顯示更多」）。
    647 列全常駐 DOM 時，搜尋/展開都要重算幾千個節點，手機上必頓；
    資料都在 items 陣列裡，沒掛上 DOM 的列不影響搜尋、抽卡、圖鑑。 */
-var activeItems=items.filter(function(it){return !it.expired;});
-total=activeItems.length; /* 篩選計數分母＝未過期筆數 */
-var subCount=document.getElementById('subCount');if(subCount)subCount.textContent=total;
-var orderedItems=activeItems.slice(),matchedItems=activeItems.slice(),renderedCount=0,listReady=false,lastShownCount=-1,lastMoreText='';
+var orderedItems=items.slice(),matchedItems=items.slice(),renderedCount=0,listReady=false,lastShownCount=-1,lastMoreText='';
 var CHUNK=60;
 var moreWrap=document.getElementById('moreWrap'),moreBtn=document.getElementById('moreBtn');
 /* 含雞 CP 徽章（名稱下方小字，稀有度色點）：列第一次掛上 DOM 才建 */
@@ -2715,7 +2673,7 @@ if(window.IntersectionObserver&&moreWrap){
 function cmpDate(a,b){return a.dateVal===b.dateVal?0:(a.dateVal<b.dateVal?-1:1);}
 function cmpCode(a,b){return a.code===b.code?0:(a.code<b.code?-1:1);}
 function sortRows(mode){
- var sorted=activeItems.slice();
+ var sorted=items.slice();
  sorted.sort(function(a,b){
   if(mode==='price-desc')return (b.price-a.price)||cmpDate(a,b)||cmpCode(a,b);
   if(mode==='date-asc')return cmpDate(a,b)||(a.price-b.price)||cmpCode(a,b);
@@ -2730,7 +2688,7 @@ function sortRows(mode){
 var SORT_KEY='kfc-sort-v1';
 sortSel.addEventListener('change',function(){
  sortRows(sortSel.value);
- storeSet(SORT_KEY,sortSel.value); /* 偏好：失敗不提示，本次排序照常套用 */
+ try{window.localStorage.setItem(SORT_KEY,sortSel.value);}catch(e){}
 });
 (function restoreSort(){
  var saved=null;
@@ -2784,13 +2742,13 @@ function updateChipCounts(key){
  /* 筆數＝現在點下去會篩出的筆數（已含搜尋字與另一層篩選） */
  catChipBtns.forEach(function(b){
   var cat=b.getAttribute('data-cat'),n=0;
-  activeItems.forEach(function(it){if(catOk(it,cat)&&condsOk(it)&&searchOk(it,key))n++;});
+  items.forEach(function(it){if(catOk(it,cat)&&condsOk(it)&&searchOk(it,key))n++;});
   var el=b._countEl||(b._countEl=b.querySelector('.chip-count'));
   if(el.textContent!=n)el.textContent=n; /* 數字沒變就不寫 DOM，避免無謂重排 */
  });
  condChipBtns.forEach(function(b){
   var cond=b.getAttribute('data-cond'),n=0;
-  activeItems.forEach(function(it){if(catOk(it,activeCat)&&condsOk(it,cond)&&searchOk(it,key))n++;});
+  items.forEach(function(it){if(catOk(it,activeCat)&&condsOk(it,cond)&&searchOk(it,key))n++;});
   var el=b._countEl||(b._countEl=b.querySelector('.chip-count'));
   if(el.textContent!=n)el.textContent=n;
  });
@@ -2851,7 +2809,7 @@ var playSeenKnown=false;
 function markPlaySeen(){
  if(playSeenKnown)return;playSeenKnown=true; /* 之後每次點都不再同步寫 localStorage 拖慢展開 */
  playToggle.classList.remove('first-visit');
- storeSet('kfc-play-seen-v1','1'); /* 偏好：失敗不提示 */
+ try{window.localStorage.setItem('kfc-play-seen-v1','1');}catch(e){}
 }
 (function firstVisitPulse(){
  var seen=null;
@@ -2919,58 +2877,11 @@ function showToast(msg,ms){toastText.textContent=msg;toast.classList.add('show')
 /* 成就通知：頂部小條、pointer-events:none 不擋操作，自動消失（不走底部 toast） */
 var achToast=document.getElementById('achToast'),achToastTimer=null;
 function showAchToast(msg){achToast.textContent=msg;achToast.classList.add('show');clearTimeout(achToastTimer);achToastTimer=setTimeout(function(){achToast.classList.remove('show');},3600);}
-/* 複製可靠性（定向返修）：統一入口，回傳 Promise<boolean> 表示「真的複製成功」。
-   Clipboard API 必須等 Promise 成功完成；被拒絕或不存在時走 execCommand 備援，
-   且備援必須回傳 true 才算成功（回傳 false 或丟例外都算失敗，不誤報）。
-   呼叫端只能在 Promise 解析為 true 後顯示成功、計入複製成就。 */
-function copyTextToClipboard(text){
- return new Promise(function(resolve){
-  var settled=false;
-  function settle(ok){if(!settled){settled=true;resolve(!!ok);}}
-  function fallback(){
-   var ta=document.createElement('textarea');
-   ta.value=text;ta.setAttribute('readonly','');
-   ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
-   document.body.appendChild(ta);
-   var ok=false;
-   try{
-    ta.select();
-    try{ta.setSelectionRange(0,ta.value.length);}catch(e){}
-    ok=document.execCommand('copy')===true;
-   }catch(e){ok=false;}
-   if(ta.parentNode)ta.parentNode.removeChild(ta);
-   settle(ok);
-  }
-  if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
-   var p=null;
-   try{p=navigator.clipboard.writeText(text);}catch(e){fallback();return;}
-   if(p&&typeof p.then==='function')p.then(function(){settle(true);},function(){fallback();});
-   else fallback();
-  }else fallback();
- });
-}
 function copyFromButton(btn){
- var code=btn.getAttribute('data-code');if(!code)return Promise.resolve(false);
- return copyTextToClipboard(code).then(function(ok){
-  var hint=btn.querySelector('.copy-hint');
-  if(btn._copyTimer)clearTimeout(btn._copyTimer);
-  if(ok){
-   var achSaved=achStat('copies'); /* 成就只在真的複製成功後計入 */
-   btn.classList.add('copied');
-   if(hint)hint.textContent='已複製';
-   if(achSaved)showToast('已複製代碼 '+code);
-   else showToast('已複製代碼 '+code+'（成就進度無法保存）',4200);
-  }else{
-   btn.classList.remove('copied');
-   if(hint)hint.textContent='手動複製';
-   showToast('⚠️ 複製失敗，代碼是 '+code+'，請手動複製',5200);
-  }
-  btn._copyTimer=setTimeout(function(){
-   btn.classList.remove('copied');
-   if(hint)hint.textContent='複製';
-  },ok?1800:3200);
-  return ok;
- });
+ var code=btn.getAttribute('data-code');if(!code)return;
+ function done(){achStat('copies');var hint=btn.querySelector('.copy-hint');var old=hint.textContent;btn.classList.add('copied');hint.textContent='已複製';showToast('已複製代碼 '+code);setTimeout(function(){btn.classList.remove('copied');hint.textContent=old;},1800);}
+ function fallback(){var ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(err){showToast('代碼是 '+code+'，請手動複製');}document.body.removeChild(ta);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(function(){fallback();});}else{fallback();}
 }
 tbody.addEventListener('click',function(e){
  if(e.target.closest&&e.target.closest('.cp-badge')){
@@ -3046,8 +2957,9 @@ function comboScore(combo,budget){
  return {score:score,total:total,units:units};
 }
 function findCombos(budget,randomness,noise){
- var pool=activeItems.filter(function(it){
-  return it.price>0&&it.price<=budget;
+ var now=new Date();now.setHours(0,0,0,0);
+ var pool=items.filter(function(it){
+  return it.price>0&&it.price<=budget&&(it.dateVal===Infinity||it.dateVal>=now.getTime());
  });
  if(!pool.length)return [];
  pool.forEach(function(it){if(!it._kinds)it._kinds=comboKinds(it.name);});
@@ -3196,63 +3108,10 @@ budgetResults.addEventListener('click',function(e){
 /* ===== 收藏圖鑑（localStorage，只存這台裝置） ===== */
 var DEX_KEY='kfc-gacha-dex-v1',MUTE_KEY='kfc-gacha-muted-v1',BT_TEAM_KEY='kfc-bt-team-v1';
 function storeGet(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
-/* 儲存可靠性（定向返修）：storeSet/storeDel 回傳 boolean，寫入後一律讀回核對
-   （setItem 沒丟例外不代表真的存進去；讀回值不符或讀取失敗都算失敗）。
-   重要資料（收藏／成就／隊伍／爬塔／徽章／魔王）失敗時集中提示，同鍵 20 秒內
-   不重複跳，同一瞬間多種失敗合併成一條，避免十連抽、逐層爬塔洗版 toast。
-   quiet=true 時不跳提示，由呼叫端自行告知（備份匯入用）。偏好類不提示。 */
-var STORE_IMPORTANT_LABELS={
- 'kfc-gacha-dex-v1':'收藏','kfc-achievements-v1':'成就',
- 'kfc-bt-team-v1':'隊伍','kfc-bt-teams-v1':'隊伍',
- 'kfc-tower-v1':'爬塔紀錄','kfc-battle-badges-v1':'對戰徽章',
- 'kfc-daily-boss-v1':'每日魔王紀錄'
-};
-var storeWarnAt={},storeWarnBatch={at:0,labels:[]};
-function warnStoreFail(k){
- var label=STORE_IMPORTANT_LABELS[k];if(!label)return;
- var now=Date.now();
- if(now-(storeWarnAt[k]||0)<20000)return;
- storeWarnAt[k]=now;
- if(now-storeWarnBatch.at>1500)storeWarnBatch={at:now,labels:[]};
- if(storeWarnBatch.labels.indexOf(label)<0)storeWarnBatch.labels.push(label);
- showToast('⚠️ '+storeWarnBatch.labels.join('、')+'無法保存，重新整理後可能消失（空間不足或瀏覽器拒絕寫入）',5200);
-}
-function storeSet(k,v,quiet){
- var ok=false;
- try{
-  window.localStorage.setItem(k,v);
-  ok=window.localStorage.getItem(k)===String(v); /* 讀回核對 */
- }catch(e){ok=false;}
- if(!ok&&!quiet)warnStoreFail(k);
- return ok;
-}
-function storeDel(k,quiet){
- var ok=false;
- try{
-  window.localStorage.removeItem(k);
-  ok=window.localStorage.getItem(k)===null; /* 讀回核對：確實刪掉 */
- }catch(e){ok=false;}
- if(!ok&&!quiet)warnStoreFail(k);
- return ok;
-}
-/* 嚴格讀取：區分「鍵不存在（value=null）」與「讀取被拒絕（ok=false）」，
-   備份匯入備份原始狀態時用，讀不到就不准覆寫。 */
-function storeGetStrict(k){
- try{return {ok:true,value:window.localStorage.getItem(k)};}
- catch(e){return {ok:false,value:null};}
-}
+function storeSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
+function storeDel(k){try{window.localStorage.removeItem(k);}catch(e){}}
 function loadDex(){try{var d=JSON.parse(storeGet(DEX_KEY)||'{}');return (d&&typeof d==='object')?d:{};}catch(e){return {};}}
 var dex=loadDex();
-/* 即時同步圖鑑（v2026.12.13-12）：判定未擁有前先把存檔併回記憶體，
-   另一分頁／匯入剛寫入的收藏也算數。用合併不用覆蓋：存檔寫入失敗時
-   記憶體裡剛抽到的卡不會被空存檔洗掉，油鍋不會重抽同一張未擁有。 */
-function syncDexFromStore(){
- var stored=loadDex();
- Object.keys(stored).forEach(function(k){
-  if(!dex[k])dex[k]=stored[k];
-  else if((stored[k].count||1)>(dex[k].count||1))dex[k].count=stored[k].count;
- });
-}
 var dexBtn=document.getElementById('dexBtn'),dexCountEl=document.getElementById('dexCount');
 /* 圖鑑 CP/稀有度不信任存檔舊值：一律用名稱＋金額依現行含雞算法重算，
    紙包雞/脆雞飯等修正後，已收集的卡（含絕版）自動同步，不用重抽。 */
@@ -3274,11 +3133,11 @@ function recordDraw(it){
   dex[it.code].name=it.name;dex[it.code].price=it.price;dex[it.code].dateText=it.dateText;
   dex[it.code].units=it.units;dex[it.code].cp=it.cp;dex[it.code].rarity=it.rarity;
  }
- var dexSaved=storeSet(DEX_KEY,JSON.stringify(dex)); /* 失敗時集中提示，卡先留在記憶體 */
+ storeSet(DEX_KEY,JSON.stringify(dex));
  updateDexBtn();
  if(it.rarity==='UR')achStat('gotUr');
  achCheck(false);
- return {isNew:isNew,count:dex[it.code].count,saved:dexSaved};
+ return {isNew:isNew,count:dex[it.code].count};
 }
 function entryExpired(e){
  if(!e.dateText||e.dateText==='兌完為止')return false;
@@ -3571,7 +3430,7 @@ function daysLeft(it){
 }
 function isEve(it){var d=daysLeft(it);return d>=0&&d<=3&&!dex[it.code];}
 function eveCards(){
- return activeItems.filter(isEve).sort(function(a,b){
+ return items.filter(isEve).sort(function(a,b){
   return (daysLeft(a)-daysLeft(b))||(RARITY_ORDER.indexOf(a.rarity)-RARITY_ORDER.indexOf(b.rarity));
  });
 }
@@ -3601,7 +3460,7 @@ function pickFromRarity(rarity,exclude){
  var start=RARITY_ORDER.indexOf(rarity);
  for(var k=0;k<RARITY_ORDER.length;k++){
   var rar=RARITY_ORDER[(start+k)%RARITY_ORDER.length];
-  var pool=activeItems.filter(function(it){return it.rarity===rar&&!(exclude&&exclude[it.code]);});
+  var pool=items.filter(function(it){return it.rarity===rar&&!(exclude&&exclude[it.code]);});
   if(pool.length){
    /* 絕版前夕卡權重 10，其餘 1（同池內加權，不改稀有度機率） */
    var total=0,weights=pool.map(function(it){var w=isEve(it)?10:1;total+=w;return w;});
@@ -3610,7 +3469,7 @@ function pickFromRarity(rarity,exclude){
    return pool[pool.length-1];
   }
  }
- return activeItems[Math.floor(Math.random()*activeItems.length)];
+ return items[Math.floor(Math.random()*items.length)];
 }
 function pickGacha(exclude){return pickFromRarity(rollRarity(),exclude);}
 updateDexBtn();
@@ -3700,7 +3559,6 @@ function flipSingle(){
  },reduceMotion()?0:300));
  singleHint.innerHTML=(singleInfo.isNew?'<span class="new-badge">NEW</span> ':'')+
   (singleInfo.isNew?'第一次抽到，已收入圖鑑！':'已收入圖鑑（第 '+singleInfo.count+' 次抽到）')+
-  (singleInfo.saved?'':'　⚠️ 收藏無法保存，重新整理後可能消失')+
   (singleEveFlag?'　🏺 絕版前夕卡，趕在絕版前收到了！':'');
  renderEveBanner(singleEveEl);
 }
@@ -3806,18 +3664,16 @@ function updateTenSummary(){
   tenSummary.textContent='已翻開 '+flipped+' / '+tenCards.length+' 張';
   return;
  }
- var counts={UR:0,SSR:0,SR:0,R:0,N:0},best=null,newCount=0,eveCount=0,unsaved=false;
+ var counts={UR:0,SSR:0,SR:0,R:0,N:0},best=null,newCount=0,eveCount=0;
  tenCards.forEach(function(c){
   counts[c.item.rarity]++;
   if(c.info&&c.info.isNew)newCount++;
-  if(c.info&&!c.info.saved)unsaved=true;
   if(c.eve)eveCount++;
   if(!best||c.item.cp>best.cp)best=c.item;
  });
  tenSummary.innerHTML='本抽：'+(counts.UR?'UR × '+counts.UR+'、':'')+'SSR × '+counts.SSR+'、SR × '+counts.SR+'、R × '+counts.R+'、N × '+counts.N+
   '　🍗 最高含雞 CP '+best.cp.toFixed(2)+'（代碼 '+best.code+'）'+
   (newCount?'　NEW × '+newCount+' 已收入圖鑑':'　都收入圖鑑了')+
-  (unsaved?'　⚠️ 收藏無法保存，重新整理後可能消失':'')+
   (eveCount?'　<span class="eve-hit">🏺 絕版前夕 × '+eveCount+' 趕上了！</span>':'')+
   (tenPity?'　<span class="pity">保底觸發！</span>':'');
  renderEveBanner(tenEveEl); /* 全翻完才刷新橫幅，收到的前夕卡從名單消失 */
@@ -4016,13 +3872,13 @@ dexInfoBtn.addEventListener('click',function(){setDexInfo(dexInfo.hidden,true);}
 function renderDex(){
  var entries=dexEntries();
  var poolTotals={UR:0,SSR:0,SR:0,R:0,N:0};
- activeItems.forEach(function(it){poolTotals[it.rarity]++;});
+ items.forEach(function(it){poolTotals[it.rarity]++;});
  /* 現行＝還在目前清單裡且期限未過；絕版（不在清單或已過期）另外計，不進分子 */
  var current=entries.filter(function(e){return !isExtinctEntry(e);});
  var extinctCount=entries.length-current.length;
- var pct=activeItems.length?Math.min(100,Math.round(current.length/activeItems.length*1000)/10):0;
+ var pct=items.length?Math.min(100,Math.round(current.length/items.length*1000)/10):0;
  dexProgressBar.style.width=pct+'%';
- dexProgressText.textContent='已收集 '+current.length+' / '+activeItems.length+'（'+pct+'%）・絕版 '+extinctCount+' 張';
+ dexProgressText.textContent='已收集 '+current.length+' / '+items.length+'（'+pct+'%）・絕版 '+extinctCount+' 張';
  dexStats.innerHTML='';
  RARITY_ORDER.forEach(function(rar){
   var got=current.filter(function(e){return e.rarity===rar;}).length;
@@ -4155,13 +4011,8 @@ dexClearBtn.addEventListener('click',function(){
  clearTimeout(dexClearTimer);
  dexClearArmed=false;
  dexClearBtn.textContent='清空收藏';dexClearBtn.classList.remove('confirm');
- if(!storeDel(DEX_KEY)){
-  /* 刪除失敗：存檔還在，記憶體回復成存檔內容，不假裝已清空 */
-  dex=loadDex();updateDexBtn();renderDex();
-  showToast('⚠️ 收藏清空失敗，原收藏仍保留（空間不足或瀏覽器拒絕寫入）',5200);
-  return;
- }
  dex={};
+ storeDel(DEX_KEY);
  updateDexBtn();
  renderDex();
  showToast('收藏已清空');
@@ -4380,69 +4231,14 @@ function disarmImport(){
  dexImportBtn.textContent='⬆️ 匯入備份';
  dexImportBtn.classList.remove('confirm');
 }
-/* 匯入可靠性（定向返修）：先嚴格讀取並保留全部原始值（讀不到就取消、不覆寫），
-   再逐鍵寫入／刪除並讀回核對；任一失敗就停止，依相反順序盡可能恢復原始狀態，
-   最後逐鍵核對是否真的恢復。回傳 {ok} 或 {ok:false,stage,restored}，
-   呼叫端據此告知，失敗時不顯示成功、不自動重新整理。備份格式與校驗不變。
-   寫入順序：先寫入（大值優先，容量不足時最可能第一步就失敗、尚未動到其他鍵）、
-   後刪除（刪除先行會先毀掉原始值，回復時還要再寫回）。未變動的鍵跳過不寫。 */
-function applyBackupImport(data){
- var original={},i,k,r;
- for(i=0;i<BACKUP_KEYS.length;i++){
-  k=BACKUP_KEYS[i];r=storeGetStrict(k);
-  if(!r.ok)return {ok:false,stage:'read',restored:true};
-  original[k]=r.value;
- }
- function targetOf(key){
-  return Object.prototype.hasOwnProperty.call(data,key)?data[key]:null;
- }
- var changes=[];
- BACKUP_KEYS.forEach(function(key){
-  if(original[key]!==targetOf(key))changes.push({k:key,target:targetOf(key),original:original[key]});
- });
- changes.sort(function(a,b){
-  var ad=a.target===null?1:0,bd=b.target===null?1:0;
-  if(ad!==bd)return ad-bd;
-  return (b.target?b.target.length:0)-(a.target?a.target.length:0);
- });
- function verifyAll(expectedOf){
-  for(var j=0;j<BACKUP_KEYS.length;j++){
-   var key=BACKUP_KEYS[j],rr=storeGetStrict(key);
-   if(!rr.ok||rr.value!==expectedOf(key))return false;
-  }
-  return true;
- }
- function rollback(touched,failedKey){
-  for(var j=touched.length-1;j>=0;j--){
-   var c=touched[j];
-   if(c.original===null)storeDel(c.k,true);
-   else storeSet(c.k,c.original,true);
-  }
-  var restored=verifyAll(function(key){return original[key];});
-  return {ok:false,stage:'write',failedKey:failedKey,restored:restored};
- }
- var touched=[];
- for(i=0;i<changes.length;i++){
-  var c=changes[i];
-  touched.push(c); /* 失敗的那鍵也納入回復：寫入可能已部分生效 */
-  var ok=c.target===null?storeDel(c.k,true):storeSet(c.k,c.target,true);
-  if(!ok)return rollback(touched,c.k);
- }
- if(!verifyAll(targetOf))return rollback(touched,null);
- return {ok:true};
-}
 dexImportBtn.addEventListener('click',function(){
  if(pendingImport){
   var data=pendingImport;
   disarmImport();
-  var res=applyBackupImport(data);
-  if(!res.ok){
-   /* 失敗：不顯示成功、不重新整理，記憶體狀態維持匯入前 */
-   if(res.stage==='read')backupMsg('⚠️ 匯入已取消：讀不到目前的儲存資料，為保護原資料未做任何覆寫。','err');
-   else if(res.restored)backupMsg('⚠️ 匯入失敗（空間不足或瀏覽器拒絕寫入），已恢復原本資料，未匯入。','err');
-   else backupMsg('⚠️ 匯入失敗，且部分資料無法恢復，可能已部分寫入。請保留這份備份檔，清出空間後重新匯入；重新整理前可先匯出目前資料留底。','err');
-   return;
-  }
+  BACKUP_KEYS.forEach(function(k){
+   if(Object.prototype.hasOwnProperty.call(data,k))storeSet(k,data[k]);
+   else storeDel(k);
+  });
   dex=loadDex();updateDexBtn();renderDex();
   if(typeof twLoad==='function'){twRec=twLoad();renderTowerEntry();}
   if(typeof btLoadBadges==='function')btBadges=btLoadBadges();
@@ -4548,7 +4344,7 @@ function bossLoad(){
  }catch(e){return {cleared:{},totalWins:0,tickets:0};}
 }
 var bossRec=bossLoad();
-function bossSave(){return storeSet(BOSS_KEY,JSON.stringify(bossRec));}
+function bossSave(){storeSet(BOSS_KEY,JSON.stringify(bossRec));}
 function bossRng(dateStr){
  var h=2166136261;
  for(var i=0;i<dateStr.length;i++){h^=dateStr.charCodeAt(i);h=Math.imul(h,16777619);}
@@ -4592,14 +4388,14 @@ var BT_TICKET_OPTS=[
 var TW_KEY='kfc-tower-v1';
 function twLoad(){try{var t=JSON.parse(storeGet(TW_KEY)||'{}');return {best:t.best||0,runs:t.runs||0,f10:!!t.f10,f20:!!t.f20};}catch(e){return {best:0,runs:0,f10:false,f20:false};}}
 var twRec=twLoad();
-function twSave(){var ok=storeSet(TW_KEY,JSON.stringify(twRec));renderTowerEntry();return ok;}
+function twSave(){storeSet(TW_KEY,JSON.stringify(twRec));renderTowerEntry();}
 /* 最高層數即時更新：進到一層（或通過一層）就寫入，不用等全滅結算；
    一直贏、半途離開，紀錄都已經在。局數在開局時就計。 */
 function twRecordFloor(f){
  if(f>twRec.best){twRec.best=f;setTimeout(function(){achCheck(false);},0);}
  if(f>=10)twRec.f10=true;
  if(f>=20)twRec.f20=true;
- return twSave(); /* 失敗時集中提示（同鍵節流，逐層不洗版） */
+ twSave();
 }
 function renderTowerEntry(){
  var el=document.getElementById('towerBest');
@@ -4647,13 +4443,11 @@ function btCanFinisher(c,team){
  var top=alive.slice().sort(function(a,b){return b.atk-a.atk;})[0];
  return top===c;
 }
-/* 油溫貢獻倍率：🏺絕版 ×2、🍗油鍋集油增益 ×2，兩者可疊（強卡 forceCurrent 非絕版，實際只吃一種） */
-function btOilMult(c){return ((c&&c.extinct)?2:1)*((c&&c.oilBuff==='oil')?2:1);}
 function btGainOil(side,c,isSupportSkill,extra){
  /* 全隊出招都集油溫：攻擊 +25、輔助 +40（UR／SSR 也集，5 UR 隊照樣漲）；
-    🏺絕版收藏卡／🍗油鍋集油增益出招油溫貢獻 ×2（攻擊 +50、輔助 +80）。
-    extra＝🌡️集油多段每命中一段的額外油溫（已含倍率，見 btDamage）。 */
- var gain=(isSupportSkill?40:25)*btOilMult(c)+(extra||0);
+    🏺絕版收藏卡出招油溫貢獻 ×2（攻擊 +50、輔助 +80），借用卡無此效果。
+    extra＝🌡️集油多段每命中一段的額外油溫（已含絕版 ×2，見 btDamage）。 */
+ var gain=(isSupportSkill?40:25)*((c&&c.extinct)?2:1)+(extra||0);
  var before=btOil[side];
  btOil[side]=Math.min(100,btOil[side]+gain);
  if(side==='player'&&btOil[side]>before&&!btOilPendingFloat)
@@ -4786,7 +4580,7 @@ function btMoveEffect(c,skill){
  if(!skill)return '傷害 約 '+btEstDamage(c,1)+(finisher?'・🔥必殺×2':'')+(stacks?'・⬆️'+stacks+'層（⚔️'+c.atk+'→'+btBuffAtk(c)+'）':'');
  if(skill.type==='damage'){
   var roleNote=skill.role==='heavy'?'・'+skill.hits+'段重連擊（打護盾/坦克每段+30%）'
-   :(skill.role==='oil'?'・'+skill.hits+'段集油多段（每段🌡️+'+((skill.oilPerHit||8)*btOilMult(c))+'）'
+   :(skill.role==='oil'?'・'+skill.hits+'段集油多段（每段🌡️+'+(skill.oilPerHit||8)+'）'
    :(skill.breakDef?'・🔻破盾降防（全隊增傷30%）':''));
   return '傷害 約 '+btEstDamage(c,skill.mult*(c.skillBonus||1))+'（'+skill.mult+'倍'+(c.skillBonus?'・技能傷害+'+Math.round((c.skillBonus-1)*100)+'%':'')+'）'+roleNote+(skill.key==='tankhit'?'・自身🛡️護盾':'')+(stacks?'・⬆️'+stacks+'層':'')+(finisher?'・🔥必殺×2':'');
  }
@@ -5084,14 +4878,14 @@ var BT_ROLE_INFO=[
 function btSkillEffectText(c,sk){
  if(!sk){
   var base=Math.round(c.atk*2.5*BT_DMG_SCALE*(c.rarity==='UR'?1.4:(c.rarity==='SSR'?1.25:1)));
-  return '約 '+base+' 傷害・油溫 +'+(25*btOilMult(c))+(btOilMult(c)>1?'（含油溫 ×'+btOilMult(c)+'）':'');
+  return '約 '+base+' 傷害・油溫 +25'+(c.extinct?'（絕版 +50）':'');
  }
  var out=sk.desc;
  if(sk.type==='damage'){
   var dmg=Math.round(c.atk*2.5*BT_DMG_SCALE*sk.mult*(c.rarity==='UR'?1.4:(c.rarity==='SSR'?1.25:1)));
   out+='・約 '+dmg+' 傷害';
  }
- out+='・油溫 +'+(40*btOilMult(c))+(btOilMult(c)>1?'（含油溫 ×'+btOilMult(c)+'）':'')+(sk.oilPerHit?'，每段再 +'+(sk.oilPerHit*btOilMult(c)):'');
+ out+='・油溫 +40'+(c.extinct?'（絕版 +80）':'')+(sk.oilPerHit?'，每段再 +'+(sk.oilPerHit*(c.extinct?2:1)):'');
  return out;
 }
 var skillOverlay=document.getElementById('skillOverlay'),skillPanel=document.getElementById('skillPanel');
@@ -5104,7 +4898,6 @@ function openSkillDetail(c,battleSide,battleIdx){
  if(btIsTank(c)){var tt=document.createElement('span');tt.className='bt-tag bt-tag-tank';tt.textContent='🛡️坦克・嘲諷';top.appendChild(document.createTextNode(' '));top.appendChild(tt);}
  if(c.extinct){var et=document.createElement('span');et.className='bt-tag extinct';et.textContent='🏺絕版';top.appendChild(document.createTextNode(' '));top.appendChild(et);}
  if(c.borrowed){var bt2=document.createElement('span');bt2.className='bt-tag';bt2.textContent='借用';top.appendChild(document.createTextNode(' '));top.appendChild(bt2);}
- if(c.oilBuff){var ob=document.createElement('span');ob.className='bt-tag';ob.textContent=twOilBuffTag(c);top.appendChild(document.createTextNode(' '));top.appendChild(ob);}
  if(battleSide==='player'&&battleIdx!=null){var pc=document.createElement('span');pc.className='bt-pos-chip';pc.style.setProperty('--pos',btPosMeta(battleIdx).color);pc.innerHTML=btMiniCornerHtml(battleIdx)+(battleIdx+1)+'號'+btPosMeta(battleIdx).name+'角';top.appendChild(document.createTextNode(' '));top.appendChild(pc);}
  box.appendChild(top);
  var title=document.createElement('p');title.className='skill-title';title.textContent=c.name;
@@ -5141,11 +4934,6 @@ function openSkillDetail(c,battleSide,battleIdx){
  });
  if(c.extinct){
   row('🏺','絕版效果','', '✨不滅：1 血存活（每場一次）・🌡️油溫 ×2','skill-extinct');
- }
- if(c.oilBuff){
-  var oi=twOilBuffInfo(c);
-  var teamBonus=(typeof tw!=='undefined'&&tw&&tw.active&&tw.atkBonus>1)?'・再吃全隊攻擊 +'+Math.round((tw.atkBonus-1)*100)+'%':'';
-  row(oi.icon,'油鍋本局增益・'+oi.name,'',oi.desc+'。只限這一局爬塔，倒下復活後保留'+teamBonus,'skill-extinct');
  }
  skillOverlay.classList.add('open');
  skillPanel.focus();
@@ -5266,11 +5054,8 @@ function btSaveTeam(){
   return {code:String(c.code),borrowed:c.borrowed?1:0,name:c.name,price:c.price||0};
  });
  btTeamSlots[btTeamSlot]=entries;
- /* 主鍵（欄位版）先寫、舊鍵鏡像後寫；任一失敗集中提示（同標籤節流，選卡連點不洗版）。
-    主鍵成功鏡像失敗時重載仍以主鍵為準；主鍵失敗時記憶體隊伍保留，本次操作照常。 */
- var teamsSaved=storeSet(BT_TEAMS_KEY,JSON.stringify({active:btTeamSlot,slots:btTeamSlots}));
- var mirrorSaved=storeSet(BT_TEAM_KEY,JSON.stringify(entries));
- return teamsSaved&&mirrorSaved;
+ storeSet(BT_TEAMS_KEY,JSON.stringify({active:btTeamSlot,slots:btTeamSlots}));
+ storeSet(BT_TEAM_KEY,JSON.stringify(entries));
 }
 function btSwitchTeamSlot(i){
  if(i===btTeamSlot)return;
@@ -5739,7 +5524,7 @@ function btCardEl(c,side,idx){
  if(choosingAlly&&c.hp>0)el.classList.add(isCandidate?'support-candidate':'support-ineligible');
  if(choosingAlly)el.setAttribute('aria-disabled',isCandidate?'false':'true');
  var canFin=btCanFinisher(c,btTeamOf(side));
- el.setAttribute('aria-label',(side==='player'?((idx+1)+'號'+btPosMeta(idx).name+'角・代碼 '+c.code+'・'):'')+c.rarity+(isTaunting?' 坦克，嘲諷中（持續到自己下次行動），攻擊必須先選嘲諷坦克（多隻時任選一隻）':(isTank?' 坦克，嘲諷未啟動':''))+(c.extinct?' 絕版卡，出招油溫兩倍，'+((c.undying&&c.hp>0)?'不滅可用，被打倒以 1 血存活':'不滅已用'):'')+(c.oilBuff?' 油鍋本局增益：'+twOilBuffInfo(c).name+'，'+twOilBuffInfo(c).desc:'')+' 血量 '+c.hp+'/'+c.maxHp+' 攻擊 '+btBuffAtk(c)+(btBuffStacks(c)?'（增益 '+btBuffStacks(c)+' 層）':'')+(canFin?'，油溫滿時可放必殺':'')+' 品項 '+c.items+' 技能 '+c.skills.length+' 速度'+btSpeedLabel(c)+' ATB '+Math.round(c.atb)+'%'+(ready?'，可行動':'')+(isPreviewTarget?'，已選為技能目標':(isCandidate?'，點選改為技能目標':(choosingAlly&&c.hp>0?(btPreviewKind==='heal'?'，已滿血不可選':'，增益已滿層不可選'):'')))+' '+c.name);
+ el.setAttribute('aria-label',(side==='player'?((idx+1)+'號'+btPosMeta(idx).name+'角・代碼 '+c.code+'・'):'')+c.rarity+(isTaunting?' 坦克，嘲諷中（持續到自己下次行動），攻擊必須先選嘲諷坦克（多隻時任選一隻）':(isTank?' 坦克，嘲諷未啟動':''))+(c.extinct?' 絕版卡，出招油溫兩倍，'+((c.undying&&c.hp>0)?'不滅可用，被打倒以 1 血存活':'不滅已用'):'')+' 血量 '+c.hp+'/'+c.maxHp+' 攻擊 '+btBuffAtk(c)+(btBuffStacks(c)?'（增益 '+btBuffStacks(c)+' 層）':'')+(canFin?'，油溫滿時可放必殺':'')+' 品項 '+c.items+' 技能 '+c.skills.length+' 速度'+btSpeedLabel(c)+' ATB '+Math.round(c.atb)+'%'+(ready?'，可行動':'')+(isPreviewTarget?'，已選為技能目標':(isCandidate?'，點選改為技能目標':(choosingAlly&&c.hp>0?(btPreviewKind==='heal'?'，已滿血不可選':'，增益已滿層不可選'):'')))+' '+c.name);
  if(side==='player')el.appendChild(btCornerEl(idx));
  /* 卡面只留必要資訊：名稱／狀態／血量／ATB。稀有度、攻擊、代碼、品項、
     技能在點卡詳情覆層（openSkillDetail 戰鬥版）。 */
@@ -5753,7 +5538,6 @@ function btCardEl(c,side,idx){
  if(btBuffStacks(c))statusHtml+='<span class="st-buff" title="增益 '+btBuffStacks(c)+' 層：攻擊 +'+Math.round(btBuffStacks(c)*BT_BUFF_PER*100)+'%，下次攻擊消耗">⬆️×'+btBuffStacks(c)+'</span>';
  if(c.shield)statusHtml+='<span class="st-shield" title="🛡️護盾：擋一次，下次受傷減半後消失">🛡️護盾</span>';
  if(c.defDown)statusHtml+='<span class="st-defdown" title="🔻降防：受傷 +30%，持續到自己行動 '+c.defDownActions+' 次">🔻降防'+c.defDownActions+'次</span>';
- if(c.oilBuff){var oi2=twOilBuffInfo(c);statusHtml+='<span class="st-buff" title="🍗油鍋本局增益・'+oi2.name+'：'+oi2.desc+'，只限這一局爬塔，復活保留">'+oi2.chip+'</span>';}
  if(finisherReady)statusHtml+='<span class="st-finisher">🔥必殺×2</span>';
  status.innerHTML=statusHtml;
  var bar=document.createElement('span');bar.className='bt-hpbar'+(c.hp/c.maxHp<=0.3?' low':'');
@@ -6066,7 +5850,7 @@ function btDamage(attacker,target,mult,side,skill){
   buzz(crit?[30,40,50]:25);
  }
  return {dmg:dmg,crit:crit,finisher:finisher,buffStacks:usedStacks,undying:undyingSaved,hits:landed,
-  oilBonus:(skill&&skill.oilPerHit)?landed*skill.oilPerHit*btOilMult(attacker):0};
+  oilBonus:(skill&&skill.oilPerHit)?landed*skill.oilPerHit*(attacker.extinct?2:1):0};
 }
 function btHeal(target,amount){
  target._fromPct=Math.max(0,target.hp/target.maxHp*100);
@@ -6133,16 +5917,15 @@ function btEndBattle(won){
  if(btAsync){
   var asyncInfo=btAsync;
   achState.stats[won?'asyncWin':'asyncLose']=(achState.stats[won?'asyncWin':'asyncLose']||0)+1;
-  var asyncSaved=achSave();
+  achSave();
   document.getElementById('btAgain').textContent='🔁 同代碼重打';
   var aresult=document.getElementById('btResult');
   aresult.hidden=false;
   aresult.className='bt-result'+(won?'':' lose');
   document.getElementById('btResultTitle').textContent=won?'🏆 異步勝利！':'💀 異步敗北…';
-  document.getElementById('btResultText').textContent=(won
+  document.getElementById('btResultText').textContent=won
    ?'你打贏了「'+asyncInfo.title+'」的隊伍，我方剩 '+btAlive(btPlayer).length+' 張。把結果代碼傳回去吧。'
-   :'「'+asyncInfo.title+'」的隊伍守住了，敵方剩 '+btAlive(btNpc).length+' 張。把結果代碼傳回去吧。')
-   +(asyncSaved?'':'⚠️ 成就進度無法保存，重新整理後可能消失。');
+   :'「'+asyncInfo.title+'」的隊伍守住了，敵方剩 '+btAlive(btNpc).length+' 張。把結果代碼傳回去吧。';
   btLog(won?'🏆 異步對戰勝利！':'💀 異步對戰敗北。');
   btEncodeCode('KFCR1',{
    v:1,seed:asyncInfo.seed,win:!!won,
@@ -6161,11 +5944,10 @@ function btEndBattle(won){
  if(btMode==='boss'){
   var bspec2=bossToday();
   var firstClear=won&&!bossClearedToday();
-  var bossSaved=true;
   if(won){
    bossRec.totalWins++;
    if(firstClear){bossRec.cleared[todayStr()]=1;bossRec.tickets++;}
-   bossSaved=bossSave();
+   bossSave();
   }
   document.getElementById('btAgain').textContent=won?'🔁 再打一次魔王':'🔁 同隊伍再挑戰';
   var bresult=document.getElementById('btResult');
@@ -6174,8 +5956,7 @@ function btEndBattle(won){
   document.getElementById('btResultTitle').textContent=won?'👹 魔王擊敗！':'💀 魔王守住了…';
   document.getElementById('btResultText').textContent=won
    ?('我方剩 '+btAlive(btPlayer).length+' 張，'+bspec2.name+' 倒下。累計擊敗 '+bossDays()+' 天（共 '+bossRec.totalWins+' 勝）。'
-     +(firstClear?'獲得 🎟️ 爬塔開局增益券 ×1（目前共 '+bossRec.tickets+' 張，爬塔選隊時選增益）。':'今日已領過增益券，明天魔王換隊再來。')
-     +(bossSaved?'':'⚠️ 每日魔王紀錄無法保存，重新整理後增益券可能消失。'))
+     +(firstClear?'獲得 🎟️ 爬塔開局增益券 ×1（目前共 '+bossRec.tickets+' 張，爬塔選隊時選增益）。':'今日已領過增益券，明天魔王換隊再來。'))
    :('敵方剩 '+btAlive(btNpc).length+' 張。魔王詞綴 '+btAffixText(bspec2.affixes)+'，換個陣容再挑戰。');
   btLog(won?'👹 每日魔王擊敗！':'💀 敗給每日魔王。');
   if(won){fallingFeathers(btPanel,'UR',26);sfxReveal('UR');sfxCluck(0.7);buzz([40,60,40,60,90]);}
@@ -6189,7 +5970,7 @@ function btEndBattle(won){
  streak.cur=won?streak.cur+1:0;
  streak.best=Math.max(streak.best,streak.cur);
  btBadges._streak=streak;
- var badgeSaved=storeSet(BT_BADGE_KEY,JSON.stringify(btBadges));
+ storeSet(BT_BADGE_KEY,JSON.stringify(btBadges));
  document.getElementById('btAgain').textContent=won?'再戰一場':'🔁 同隊伍重賽';
  var result=document.getElementById('btResult');
  result.hidden=false;
@@ -6199,7 +5980,7 @@ function btEndBattle(won){
   var b=btBadges[btDiff]||{wins:0};
   b.wins=(b.wins||0)+1;b.title=BT_DIFFS[btDiff].title;
   btBadges[btDiff]=b;
-  badgeSaved=storeSet(BT_BADGE_KEY,JSON.stringify(btBadges))&&badgeSaved;
+  storeSet(BT_BADGE_KEY,JSON.stringify(btBadges));
   btRenderBadges();
   document.getElementById('btResultText').textContent='我方剩 '+btAlive(btPlayer).length+' 張，敵方全滅。獲得徽章「'+BT_DIFFS[btDiff].title+'」（累計 '+b.wins+' 勝）'+(streak.cur>1?'・🔥 '+streak.cur+' 連勝':'')+'。';
   btLog('🏆 勝利！獲得徽章「'+BT_DIFFS[btDiff].title+'」。');
@@ -6211,7 +5992,6 @@ function btEndBattle(won){
   btLog('💀 我方全滅，敗北。');
   sfxReveal('N');
  }
- if(!badgeSaved)document.getElementById('btResultText').textContent+='⚠️ 對戰徽章無法保存，重新整理後可能消失。';
  btHint(won?'🏆 你是'+BT_DIFFS[btDiff].title+'！':'再戰一場，或回去換隊。');
  btAffixes=btRollAffixes(); /* 下一場詞綴先抽好顯示，再戰直接套用 */
  document.getElementById('btResultText').textContent+=' 下一場詞綴：'+btAffixText(btAffixes)+'。';
@@ -6679,7 +6459,7 @@ function achLoad(){
  }catch(e){return {unlocked:{},stats:{},title:'',recordedResults:[],visitDays:[]};}
 }
 var achState=achLoad();
-function achSave(){return storeSet(ACH_KEY,JSON.stringify(achState));}
+function achSave(){storeSet(ACH_KEY,JSON.stringify(achState));}
 function achStats(){
  var entries=dexEntries();
  var extinct=entries.filter(isExtinctEntry).length;
@@ -6814,23 +6594,20 @@ function achCheck(silent){
    fresh.push(def);
   }
  });
- var achSaved=true;
  if(fresh.length){
-  achSaved=achSave(); /* 失敗時集中提示；成就先留在記憶體 */
+  achSave();
   if(!silent){
    var newTitle=achTitleForAch(fresh[0].id);
    showAchToast('🏅 成就達成：'+fresh[0].icon+' '+fresh[0].name+(fresh.length>1?' 等 '+fresh.length+' 枚':'')+(newTitle?'・稱號「'+newTitle.name+'」解鎖':'')+'！');
    sfxReveal('SSR');
   }
  }
- fresh.saved=achSaved;
  return fresh;
 }
 function achStat(key){
  achState.stats[key]=(achState.stats[key]||0)+1;
- var ok=achSave();
- var fresh=achCheck(false);
- return ok&&fresh.saved!==false;
+ achSave();
+ achCheck(false);
 }
 /* 連續開頁天數：載入時記今天，已達成的成就首次靜默入帳不跳提示 */
 (function achInitVisit(){
@@ -6875,9 +6652,8 @@ function renderAchievements(){
   else if(def)cond.textContent='解鎖：'+def.icon+' '+def.name+' — '+def.desc+'（'+Math.min(def.get(s),def.goal)+' / '+def.goal+(def.unit||'')+'）';
   b.appendChild(nm);b.appendChild(cond);
   b.addEventListener('click',function(){
-   achState.title=t.name;var titleSaved=achSave();renderAchievements();
-   if(titleSaved)showToast('稱號「'+t.name+'」');
-   else showToast('稱號「'+t.name+'」本次先套用，但成就進度無法保存',4200);
+   achState.title=t.name;achSave();renderAchievements();
+   showToast('稱號「'+t.name+'」');
   });
   groupEl.appendChild(b);
  });
@@ -6987,15 +6763,18 @@ function btCodeMsg(text,kind){
  el.textContent=text||'';
  el.className='bt-async-msg'+(kind?' '+kind:'');
 }
-/* 對戰／結果代碼複製走同一套 copyTextToClipboard：真的成功才顯示成功，
-   失敗顯示手動複製提示並回傳 false，呼叫端據此更新訊息、選取欄位文字。 */
-function btCopyText(text,okMsg,failMsg){
- if(!text){showToast('⚠️ 沒有可複製的代碼',3200);return Promise.resolve(false);}
- return copyTextToClipboard(text).then(function(ok){
-  if(ok)showToast(okMsg||'已複製');
-  else showToast(failMsg||'⚠️ 複製失敗，請手動複製欄位裡的代碼',5200);
-  return ok;
- });
+function btCopyText(text,okMsg){
+ function done(){showToast(okMsg||'已複製');}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done,function(){fallback();});
+ }else fallback();
+ function fallback(){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){showToast('複製失敗，請手動複製');}
+  document.body.removeChild(ta);
+ }
 }
 document.getElementById('btCodeExport').addEventListener('click',function(){
  var team=btTeamCards();
@@ -7008,16 +6787,9 @@ document.getElementById('btCodeExport').addEventListener('click',function(){
   })
  };
  btEncodeCode('KFCB1',payload).then(function(code){
-  var codeEl=document.getElementById('btCodeText');
-  codeEl.value=code;
-  btCodeMsg('對戰代碼已產生，複製中…','');
-  return btCopyText(code,'📨 對戰代碼已複製','⚠️ 對戰代碼自動複製失敗，請手動複製欄位裡的代碼').then(function(ok){
-   if(ok)btCodeMsg('✅ 對戰代碼已複製。','ok');
-   else{
-    btCodeMsg('⚠️ 自動複製失敗，代碼已填在上方欄位並全選，請手動複製。','err');
-    codeEl.focus();codeEl.select();
-   }
-  });
+  document.getElementById('btCodeText').value=code;
+  btCopyText(code,'📨 對戰代碼已複製');
+  btCodeMsg('✅ 對戰代碼已複製。','ok');
  }).catch(function(){btCodeMsg('⚠️ 產生代碼失敗，請再試一次。','err');});
 });
 document.getElementById('btCodeImport').addEventListener('click',function(){
@@ -7034,12 +6806,10 @@ document.getElementById('btCodeImport').addEventListener('click',function(){
    achState.recordedResults=achState.recordedResults.slice(-50);
    if(payload.win){achState.stats.defLose=(achState.stats.defLose||0)+1;}
    else{achState.stats.defWin=(achState.stats.defWin||0)+1;}
-   var recordedSaved=achSave();achCheck(false);
-   btCodeMsg((payload.win
+   achSave();achCheck(false);
+   btCodeMsg(payload.win
     ?'📨 已記錄：對手「'+cleanStr(payload.t,20)+'」挑戰成功，你的隊伍守擂失敗（我方剩 '+cleanNum(payload.foe,0,5)+' 張）。'
-    :'📨 已記錄：你的隊伍守擂成功！對手「'+cleanStr(payload.t,20)+'」挑戰失敗。')
-    +(recordedSaved?'':'⚠️ 成就進度無法保存，重新整理後這筆記錄可能消失、也可能被重複記錄。'),
-    recordedSaved?'ok':'err');
+    :'📨 已記錄：你的隊伍守擂成功！對手「'+cleanStr(payload.t,20)+'」挑戰失敗。','ok');
   });
   return;
  }
@@ -7059,10 +6829,7 @@ document.getElementById('btCodeImport').addEventListener('click',function(){
  });
 });
 document.getElementById('btResultCodeCopy').addEventListener('click',function(){
- var codeEl=document.getElementById('btResultCode');
- btCopyText(codeEl.value,'📨 結果代碼已複製','⚠️ 結果代碼自動複製失敗，請手動複製欄位裡的代碼').then(function(ok){
-  if(!ok&&codeEl.value){codeEl.focus();codeEl.select();}
- });
+ btCopyText(document.getElementById('btResultCode').value,'📨 結果代碼已複製');
 });
 
 function btStartBattle(){
@@ -7103,7 +6870,7 @@ function btStartBattle(){
  }
  btRestoreRandom();
  if(btMode==='tower'){
-  tw={floor:1,atkBonus:1,atkStacks:0,merchantStacks:0,spdStacks:0,hpStacks:0,oilDrawn:[],active:true};
+  tw={floor:1,atkBonus:1,atkStacks:0,merchantStacks:0,spdStacks:0,hpStacks:0,active:true};
   if(btTicketChoice&&bossRec.tickets>0){ /* 開局增益券：選一消耗 1 張 */
    bossRec.tickets--;bossSave();
    if(btTicketChoice==='atk')tw.atkBonus=1.10;
@@ -7163,8 +6930,6 @@ function twStartFloor(){
  if(tw.oilCarry){btOil.player=100;btOilShown=0;btOilPendingFloat='🔥 油溫滿槽';tw.oilCarry=0;}
  if(tw.oilStart){btOil.player=tw.oilStart;btOilShown=0;btOilPendingFloat='🌡️ 油溫半滿';tw.oilStart=0;}
  if(tw.shieldCarry){btAlive(btPlayer).forEach(function(c){btApplyShield(c);});tw.shieldCarry=false;}
- /* 🍗油鍋護盾增益：每層開場重新上盾，整局有效（倒下那層不上，復活時補上） */
- btAlive(btPlayer).forEach(function(c){if(c.oilBuff==='shield')btApplyShield(c);});
  if(tw.atbCarry){btAlive(btPlayer).forEach(function(c){c.atb=Math.min(100,c.atb+tw.atbCarry);});tw.atbCarry=0;}
  btSelIdx=-1;btPending=null;btBusy=false;btOver=false;
  btInBattle=true;btPausedEnemy=null;btEnemyActing=null;
@@ -7186,7 +6951,6 @@ function twStartFloor(){
 }
 function twShowChoices(title,sub,options){
  var box=document.getElementById('btReward'),btns=document.getElementById('btRewardBtns');
- var stale=box.querySelector('.bt-oil-newcard');if(stale)stale.remove(); /* 油鍋新卡面板不留在其他獎勵畫面 */
  document.getElementById('btRewardTitle').textContent=title;
  document.getElementById('btRewardSub').textContent=sub;
  btns.innerHTML='';
@@ -7242,10 +7006,9 @@ function twReviveChoice(next){
   fn:function(){
    target.hp=Math.round(target.maxHp/2);target.atb=0;
    btClearBuff(target);btClearShield(target);
-   if(target.oilBuff==='shield')btApplyShield(target); /* 油鍋護盾增益復活重新上盾，其餘增益本來就掛在卡上不清除 */
    (target.skills||[]).forEach(function(sk){sk.cool=0;});
    btRenderArena();
-   btLog('💖 '+btPosText(target)+' '+btShortName(target.name)+' 復活，半血回到隊伍！'+(target.oilBuff?'（'+twOilBuffTag(target)+' 保留）':''));
+   btLog('💖 '+btPosText(target)+' '+btShortName(target.name)+' 復活，半血回到隊伍！');
    next();
   }};
 }
@@ -7313,13 +7076,13 @@ function twEndFloor(won){
  btInBattle=false;
  var reached=tw.floor;
  tw.active=false;
- var twSaved=twRecordFloor(reached);
+ twRecordFloor(reached);
  btRenderBadges();renderTowerEntry();
  var result=document.getElementById('btResult');
  result.hidden=false;
  result.className='bt-result lose';
  document.getElementById('btResultTitle').textContent='🗼 爬到第 '+reached+' 層';
- document.getElementById('btResultText').textContent='最高紀錄 '+twRec.best+' 層・共 '+(Number(twRec.runs)||0)+' 局'+(reached>=20?'・👑 20層徽章到手！':(reached>=10?'・🏅 10層徽章到手！':''))+'。'+(twSaved?'':'⚠️ 爬塔紀錄無法保存，重新整理後可能消失。');
+ document.getElementById('btResultText').textContent='最高紀錄 '+twRec.best+' 層・共 '+(Number(twRec.runs)||0)+' 局'+(reached>=20?'・👑 20層徽章到手！':(reached>=10?'・🏅 10層徽章到手！':''))+'。';
  document.getElementById('btAgain').textContent='🗼 同隊伍再爬一次';
  btLog('💀 全滅，結算第 '+reached+' 層。');
  sfxReveal('N');
@@ -7347,12 +7110,11 @@ function twEvent(){
     twApplyMerchantAtk();btRenderArena();
     btLog('🥧 蛋撻商人成交 ×'+tw.merchantStacks+'/'+TW_MERCHANT_STACK_MAX+'：攻擊 +20%。');
     tw.floor++;twStartFloor();}};
- syncDexFromStore(); /* 事件說明與實際抽卡共用同一份即時圖鑑判定 */
- var oilNew=twOilHasNewSrUp();
+ var oilNew=twOilPool().some(function(it){return !dex[it.code];});
  /* 事件層一樣：有卡倒下就多一個復活選項排第一個，沒人倒下就不出現 */
  var revive=twReviveChoice(function(){tw.floor++;twStartFloor();});
  var choices=[
-  {scopeText:'抽卡・再選換掉哪一角',label:'🍗 油鍋事件：免費抽一張卡',desc:oilNew?'保底未擁有 SR 以上・抽到即入圖鑑・換入滿血，或不換':'SR 以上已全齊・保底 SSR／UR 強卡＋本局隨機增益（攻血／速度／護盾／集油／補血招／續航招）・抽到即入圖鑑，換入滿血或不換',fn:twOilEvent},
+  {scopeText:'抽卡・再選換掉哪一角',label:'🍗 油鍋事件：免費抽一張卡',desc:oilNew?'保底圖鑑未擁有・換入滿血，或不換':'圖鑑已全收集・保底高稀有度強卡，換入滿血或不換',fn:twOilEvent},
   merchant,
   {cls:'bt-reward-skip',confirm:true,scopeText:'不拿獎勵・隊伍不變',label:'⏭ 跳過事件',fn:function(){tw.floor++;twStartFloor();}}
  ];
@@ -7361,84 +7123,19 @@ function twEvent(){
   revive?'💖 有隊員倒下・選一個':'選一個',
   choices);
 }
-/* 油鍋保底（v2026.12.13-13，選項 3）：未擁有保底只到 SR 為止——
-   還有未擁有的 UR／SSR／SR 時，抽其中最高稀有度那一階；
-   SR 以上全齊後不再往 R／N 掉，改抽 SSR／UR 強卡池，
-   換入附本局隨機增益（六選一，只限這一局爬塔，見 TW_OIL_BUFFS），
-   圖鑑越滿油鍋獎勵不縮水。兩種都是絕版前夕卡同階優先，
-   再從該階戰力前三名隨機抽一張，不抽隊上已有的代碼。
-   同局防重複（v2026.12.13-12）：全清單只有 5 張 UR，隊上 4 張時
-   池裡只剩 1 張 UR，不換入就會每層油鍋都抽同一張。本局油鍋抽過的
-   代碼整局排除（池子抽空才放行），下一抽自動往下一張未擁有／強卡走。 */
-var TW_OIL_BUFF=1.3; /* 強卡池本局增益・攻血型：攻血 +30% */
-/* 油鍋本局隨機增益（v2026.12.13-15，-16 加第六種續航招）：強卡池抽到的卡隨機帶一種，換入才生效，
-   強度以「形同越一階」為準（SSR 帶增益能跟 UR 拚）。全部只限這一局爬塔：
-   增益掛在卡物件上，跨層不重置、倒下不清除、復活保留；新一局重新組卡自然消失。
-   1. power 攻血 +30%（數值直接算進 atk／maxHp，跨層再乘全隊 atkBonus）
-   2. speed 速度 +5（ATB 跑條約快三到五成，行動次數越階）
-   3. shield 每層開場護盾（twStartFloor 重上、復活重上，不是只有換入那層）
-   4. oil 油溫貢獻 ×2（btOilMult，含集油多段每段）
-   5. heal 額外補血招（只給技能不到 3 招且原本沒補血招的卡，不破 3 招上限、
-      不重複定位；走既有補血選目標／AI／冷卻流程，補自己或隊友都可以）
-   6. sustain 額外續航招（自補 30%＋護盾，只給技能不到 3 招且原本沒續航招的卡，
-      不破 3 招上限、不重複定位；走既有續航預覽／AI／冷卻流程，只能補自己站場）
-   補血救隊友、續航救自己，兩招並存不互斥。滿 3 招的卡兩招都不進隨機池；
-   已有其中一招只排除那一招，另一招照樣可抽。符合資格的種類等機率。 */
-var TW_OIL_BUFFS={
- power:{icon:'🔥',tag:'🔥 本局攻血 +30%',chip:'🍗攻血+30%',name:'攻血強化',desc:'攻擊與最大血量 +30%（已算進卡面數值）'},
- speed:{icon:'🐇',tag:'🐇 本局速度 +5',chip:'🍗速度+5',name:'速度強化',desc:'速度 +5，ATB 跑條大幅加快'},
- shield:{icon:'🛡️',tag:'🛡️ 本局每層開場護盾',chip:'🍗開場護盾',name:'護盾強化',desc:'每層開場自帶護盾（下次受傷減半），復活後也重新上盾'},
- oil:{icon:'🌡️',tag:'🌡️ 本局油溫貢獻 ×2',chip:'🍗油溫×2',name:'集油強化',desc:'出招油溫貢獻 ×2（攻擊 +50、輔助 +80，集油多段每段也 ×2）'},
- heal:{icon:'🥧',tag:'🥧 本局額外補血招',chip:'🍗補血招',name:'補給強化',desc:'多一招「油鍋補給」：回復指定隊友 35% 血量（自己也可以）'},
- sustain:{icon:'🍚',tag:'🍚 本局額外續航招',chip:'🍗續航招',name:'續航強化',desc:'多一招「油鍋續航」：回復自身 30% 血量＋護盾'}
-};
-function twOilBuffInfo(c){return (c&&c.oilBuff&&TW_OIL_BUFFS[c.oilBuff])||null;}
-function twOilBuffTag(c){var i=twOilBuffInfo(c);return i?i.tag:'';}
-function twRollOilBuff(card){
- var keys=['power','speed','shield','oil'];
- if((card.skills||[]).length<3){
-  if(!(card.skills||[]).some(function(sk){return sk.type==='heal';}))keys.push('heal');
-  if(!(card.skills||[]).some(function(sk){return sk.type==='sustain';}))keys.push('sustain');
- }
- return keys[Math.floor(Math.random()*keys.length)]; /* 符合資格的種類等機率 */
-}
-function twApplyOilBuff(card,key){
- card.oilBuff=key;
- if(key==='power'){
-  card.atk=Math.round(card.atk*TW_OIL_BUFF);
-  card.maxHp=Math.round(card.maxHp*TW_OIL_BUFF);
- }else if(key==='speed'){
-  card.spd+=5;
- }else if(key==='heal'){
-  card.skills.push({key:'oilheal',role:'heal',icon:'🥧',label:'補血',name:'油鍋補給',type:'heal',
-   mult:1,hits:1,breakDef:false,oilPerHit:0,source:'油鍋本局增益',desc:'回復目標 35% 血量',cool:0});
- }else if(key==='sustain'){
-  card.skills.push({key:'oilsustain',role:'sustain',icon:'🍚',label:'續航',name:'油鍋續航',type:'sustain',
-   mult:1,hits:1,breakDef:false,oilPerHit:0,source:'油鍋本局增益',desc:'回復自身 30% 血量＋護盾',cool:0});
- }
- /* shield／oil 只掛旗標：護盾在 twStartFloor 與復活時上，油溫在 btOilMult 結算 */
-}
+/* 油鍋保底：優先抽圖鑑沒有的卡；圖鑑全收集（沒有未擁有）時，
+   改保底高稀有度強卡。兩種都是先取該池最高稀有度那一階，
+   絕版前夕卡在同階優先，再從該階戰力前三名隨機抽一張，
+   不會抽到隊上已有的代碼。 */
 function twOilPool(){
  var used={};
  btPlayer.forEach(function(c){used[c.code]=true;});
- var drawn=(tw&&tw.oilDrawn)||[];
- var pool=activeItems.filter(function(it){return !used[it.code]&&drawn.indexOf(it.code)<0;});
- return pool.length?pool:activeItems.filter(function(it){return !used[it.code];});
-}
-function twOilHasNewSrUp(){
- return twOilPool().some(function(it){
-  return !dex[it.code]&&['UR','SSR','SR'].indexOf(it.rarity)>=0;
- });
+ return items.filter(function(it){return !used[it.code];});
 }
 function twOilPick(){
- syncDexFromStore(); /* 未擁有判定即時讀圖鑑，與圖鑑本體同步 */
  var pool=twOilPool();
- var unownedSrUp=pool.filter(function(it){
-  return !dex[it.code]&&['UR','SSR','SR'].indexOf(it.rarity)>=0;
- });
- var strong=pool.filter(function(it){return it.rarity==='UR'||it.rarity==='SSR';});
- var buff=!unownedSrUp.length; /* SR 以上全齊才進強卡池＋本局增益 */
- var src=unownedSrUp.length?unownedSrUp:(strong.length?strong:pool);
+ var unowned=pool.filter(function(it){return !dex[it.code];});
+ var src=unowned.length?unowned:pool;
  var tier=[];
  for(var i=0;i<RARITY_ORDER.length;i++){
   tier=src.filter(function(it){return it.rarity===RARITY_ORDER[i];});
@@ -7448,74 +7145,28 @@ function twOilPick(){
  if(eve.length)tier=eve;
  var top=tier.map(function(it){return {it:it,power:btPower(btMakeCard(it,true))};})
   .sort(function(a,b){return b.power-a.power;}).slice(0,3);
- var item=top[Math.floor(Math.random()*top.length)].it;
- return {item:item,isNew:!dex[item.code],buff:buff};
-}
-/* 技能定位標籤文字：同卡定位不重複（技能生成已去重），圖示＋定位名 */
-function twRoleTagsText(c){
- return (c.skills||[]).map(function(sk){return sk.icon+sk.label;}).join('／');
+ return {item:top[Math.floor(Math.random()*top.length)].it,isNew:unowned.length>0};
 }
 function twOilEvent(){
  var pick=twOilPick();
  var it=pick.item;
- /* 抽到當下就入圖鑑（v2026.12.13-11）：未擁有新增、已擁有計數 +1，
-    換不換人都算；recordDraw 一併更新圖鑑按鈕數字與成就。 */
- var rec=recordDraw(it);
- if(tw){tw.oilDrawn=tw.oilDrawn||[];if(tw.oilDrawn.indexOf(it.code)<0)tw.oilDrawn.push(it.code);}
- var card=btMakeCard(it,false,true); /* 已入圖鑑＝自有卡，不掛借用標籤 */
- card.owned=rec.count;card.count=rec.count;
- if(pick.buff){
-  /* 本局隨機增益抽到當下就定案並算進預覽卡面，玩家看著增益決定換不換；
-     不換就跟著卡一起丟掉。換入後增益掛在卡上整局有效（見 TW_OIL_BUFFS）。 */
-  twApplyOilBuff(card,twRollOilBuff(card));
- }
+ var card=btMakeCard(it,true);
  card.hp=card.maxHp;
  sfxReveal(it.rarity);
- btLog('📖 '+btShortName(it.name)+'（代碼 '+it.code+'）'+(rec.isNew?' 首次入手，已入圖鑑！':' 已入圖鑑（第 '+rec.count+' 次）。')+(rec.saved?'':'⚠️ 收藏無法保存，重新整理後可能消失。')+(pick.buff?' '+twOilBuffTag(card)+'。':''));
- /* 面板顯示換入後實際上場攻擊（含全隊攻擊加成），跟隊上卡的攻同基準比較 */
- var effAtk=Math.round(card.atk*((tw&&tw.atkBonus)||1));
- var effPower=effAtk*3+card.maxHp;
  var opts=btPlayer.map(function(c,i){
   return {target:c,label:'換掉：'+btShortName(c.name)+'（'+c.rarity+'・血 '+Math.max(0,c.hp)+'/'+c.maxHp+'）',
-   desc:'攻 '+c.atk+'・戰力 '+(c.atk*3+c.maxHp)+'・'+twRoleTagsText(c),
+   desc:'攻 '+c.atk,
    fn:function(){
     card.baseAtk=card.atk;
     card.spd+=(tw.spdStacks||0)*2; /* 速度獎勵是全隊的，新卡也吃得到 */
     btPlayer[i]=card;
     btRenderArena();
-    btLog('🍗 換入新卡 '+btPosText(card)+' '+btShortName(it.name)+(card.oilBuff?'（'+twOilBuffTag(card)+'）':'')+'。');
+    btLog('🍗 換入新卡 '+btPosText(card)+' '+btShortName(it.name)+'。');
     tw.floor++;twStartFloor();
    }};
  });
  opts.push({scopeText:'隊伍不變',label:'不換，繼續爬',fn:function(){tw.floor++;twStartFloor();}});
- twShowChoices('🍗 油鍋抽到 '+it.rarity+'！',
-  (rec.isNew?'圖鑑未擁有・已入圖鑑！':(pick.buff?'強卡保底・已入圖鑑（第 '+rec.count+' 次）':'已入圖鑑（第 '+rec.count+' 次）'))+(rec.saved?'':'・⚠️ 收藏無法保存')+'・要換掉誰？',
-  opts);
- /* 新卡面板：只在上方出現一次，點開看技能詳情（openSkillDetail） */
- var box=document.getElementById('btReward'),btns=document.getElementById('btRewardBtns');
- var panel=document.createElement('button');
- panel.type='button';panel.className='bt-oil-newcard';
- panel.setAttribute('aria-label','看新卡詳情：'+it.rarity+' '+it.name+'，攻 '+effAtk+'，血 '+card.maxHp+'，戰力 '+effPower+'，技能定位 '+twRoleTagsText(card)+(pick.buff?'，油鍋本局增益：'+twOilBuffInfo(card).name+'，'+twOilBuffInfo(card).desc:''));
- var top=document.createElement('span');top.className='bt-oil-newcard-top';
- var badge=document.createElement('span');badge.className='rarity-badge rar-'+it.rarity.toLowerCase();badge.textContent=it.rarity;
- var nm=document.createElement('span');nm.className='bt-oil-newcard-name';nm.textContent=btShortName(it.name);
- var hint=document.createElement('span');hint.className='bt-oil-newcard-hint';hint.textContent='ℹ️ 點卡看詳情';
- top.appendChild(badge);top.appendChild(nm);top.appendChild(hint);
- var stats=document.createElement('span');stats.className='bt-oil-newcard-stats';
- stats.textContent='⚔️攻 '+effAtk+((tw&&tw.atkBonus>1)?'（含全隊+'+Math.round((tw.atkBonus-1)*100)+'%）':'')+'　❤️血 '+card.maxHp+'　💪戰力 '+effPower+'　'+btSpeedLabel(card)+'　🧺'+card.items+'品項　代碼 '+it.code;
- var tags=document.createElement('span');tags.className='bt-role-tags';
- if(rec.isNew){
-  var nt=document.createElement('span');nt.className='bt-role-tag bt-oil-new';nt.textContent='✨ 圖鑑未擁有';tags.appendChild(nt);
- }
- if(pick.buff){
-  var bt3=document.createElement('span');bt3.className='bt-role-tag bt-oil-buff';bt3.textContent=twOilBuffTag(card);tags.appendChild(bt3);
- }
- (card.skills||[]).forEach(function(sk){
-  var tg=document.createElement('span');tg.className='bt-role-tag';tg.textContent=sk.icon+' '+sk.label;tags.appendChild(tg);
- });
- panel.appendChild(top);panel.appendChild(stats);panel.appendChild(tags);
- panel.addEventListener('click',function(){openSkillDetail(card);});
- box.insertBefore(panel,btns);
+ twShowChoices('🍗 油鍋抽到 '+it.rarity+'！','新卡：'+(pick.isNew?'圖鑑未擁有・':'高稀有度保底・')+btShortName(it.name)+'（'+it.rarity+'・攻 '+card.atk+'・血 '+card.maxHp+'）要換掉誰？',opts);
 }
 function btBackToSelect(){
  btAsync=null;btRestoreRandom();
