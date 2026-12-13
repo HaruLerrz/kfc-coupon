@@ -9,14 +9,31 @@
 
 由優惠券的**餐點名稱**與**價格**計算：
 
-```text
-餐點名稱 ─→ 含雞單位 ─┬─→ CP（每 100 元的雞單位）─→ 稀有度
-                      │                         ├─→ 基礎攻擊
-                      └─→ 血量                  └─→ 稀有度倍率
-餐點分隔條目數 ──────┬─→ 攻擊與血量品項加成
-                    ├─→ 技能格數
-                    └─→ 速度（加計大份量負擔）
+```mermaid
+flowchart TB
+    name["餐點名稱"] --> units["雞單位"]
+    name --> items["分隔條目數"]
+    name --> bulk["數量達三份以上的條目數"]
+    price["價格"] --> cp["Chicken Power（CP）"]
+    units --> cp
+    units --> hpbase["血量基底"]
+    cp --> rarity["稀有度"]
+    cp --> atkbase["基礎攻擊"]
+    rarity --> mult["稀有度倍率"]
+    items --> bonus["品項加成"]
+    items --> skill["技能數"]
+    items --> effective["有效品項數"]
+    bulk --> effective
+    effective --> speed["ATB 速度"]
+    atkbase --> attack["最終攻擊"]
+    bonus --> attack
+    mult --> attack
+    hpbase --> health["最終血量"]
+    bonus --> health
+    mult --> health
 ```
+
+*流程圖重點：CP 由雞單位與價格決定；品項條目數及大份量資訊則影響卡片能力、技能與 ATB 速度。*
 
 ### 雞單位換算
 
