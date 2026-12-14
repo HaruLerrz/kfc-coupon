@@ -1590,6 +1590,15 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 .ten-panel>.close-x:hover,.dex-panel>.close-x:hover,.bt-panel>.close-x:hover,.ach-panel>.close-x:hover,.skill-panel>.close-x:hover{background:rgba(179,0,33,.92)}
 @media(max-width:640px){.ten-panel>.close-x,.dex-panel>.close-x,.bt-panel>.close-x,.ach-panel>.close-x,.skill-panel>.close-x{margin-top:-8px}}
 
+/* ===== 戰鬥 meters 列避開右上 ×（v2026.12.13-27）：× 以 sticky＋負 margin
+   浮在面板右上，戰鬥中油溫槽＋手動/自動鈕＋倍速鈕那列延伸到最右，
+   倍速鈕正好落在 × 底下被蓋住一半。meters 列右側預留 × 的空間
+   （44px＋間距），油溫槽 flex 自動縮短，手動/自動與倍速鈕完整露出；
+   nowrap＋油溫槽可縮到 min-width:0，避免窄螢幕把倍速鈕擠到下一列。 ===== */
+.bt-panel.bt-in-battle .bt-meters{padding-right:56px;box-sizing:border-box;flex-wrap:nowrap}
+.bt-panel.bt-in-battle #btArena .bt-oil{min-width:0;white-space:nowrap}
+.bt-panel.bt-in-battle #btArena .bt-oil-bar{min-width:24px}
+
 /* ===== 翻卡後卡背殘留修正（v2026.12.13-17）：Firefox 下卡背的
    backface-visibility 只藏住卡背底，中央雞腿徽章（z-index 圖層）
    會穿透到正面遮住文字。翻轉過半（卡片側對畫面）就把整面卡背
@@ -2333,7 +2342,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-26</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-27</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
