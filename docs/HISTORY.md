@@ -4,7 +4,7 @@
 
 ## 目前封存
 
-**發布版號：`v2026.12.13-26`** · [完整離線 HTML](../肯德基優惠代碼.html) · [Git commit](https://github.com/HaruLerrz/kfc-coupon/commit/36f9e0b4d2c2dce91497d46c3a0037391459ce4a)
+**發布版號：`v2026.12.13-28`** · [完整離線 HTML](../肯德基優惠代碼.html) · [Git commit](https://github.com/HaruLerrz/kfc-coupon/commit/ccebc956c8bdd0aea2de4b2657f92360471425ee)
 
 > **正式識別以 Git commit SHA 為準。** HTML 頁尾發布版號是給讀者的名稱；Muse Artifact 編號僅表示來源。這兩種人類可讀編號均不保證能唯一識別內容。實際上，Artifact v57 和 v58 的頁尾都寫著 `v2026.12.13-16`，兩份 HTML 內容不同。
 
@@ -29,9 +29,11 @@
 | `v2026.12.13-23` | v65 | 異步對戰代碼區只在一般對戰模式顯示 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/62ad5b3884f99b79f39475f51f78c9b8cb2e4858/肯德基優惠代碼.html) · [62ad5b3](https://github.com/HaruLerrz/kfc-coupon/commit/62ad5b3884f99b79f39475f51f78c9b8cb2e4858) |
 | `v2026.12.13-24` | v66（**未發布**） | 備份匯入曾放寬為任意 3～8 位英數代碼；**有接納假代碼風險，僅供歷史查核** | [歷史 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/4f24dd611c2c431db31cc5de1fd9c69abaec8747/肯德基優惠代碼.html) · [4f24dd6](https://github.com/HaruLerrz/kfc-coupon/commit/4f24dd611c2c431db31cc5de1fd9c69abaec8747) |
 | `v2026.12.13-25` | v67（**已發布**） | 備份匯入僅允許純數字代碼或 `NEW50` 白名單；保留合法舊收藏隊伍 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/5e8509b62c4c9193f35c9c32d94c29b558487728/肯德基優惠代碼.html) · [5e8509b](https://github.com/HaruLerrz/kfc-coupon/commit/5e8509b62c4c9193f35c9c32d94c29b558487728) |
-| `v2026.12.13-26` | **未確認** | 圖鑑絕版卡狀態文字簡化（「已失效・絕版」→「絕版」），同步調整已到期代碼提示；未修改其他邏輯 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/36f9e0b4d2c2dce91497d46c3a0037391459ce4a/肯德基優惠代碼.html) · [36f9e0b](https://github.com/HaruLerrz/kfc-coupon/commit/36f9e0b4d2c2dce91497d46c3a0037391459ce4a) |
+| `v2026.12.13-26` | v68 | 圖鑑絕版卡狀態文字簡化（「已失效・絕版」→「絕版」），同步調整已到期代碼提示；未修改其他邏輯 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/36f9e0b4d2c2dce91497d46c3a0037391459ce4a/肯德基優惠代碼.html) · [36f9e0b](https://github.com/HaruLerrz/kfc-coupon/commit/36f9e0b4d2c2dce91497d46c3a0037391459ce4a) |
+| `v2026.12.13-27` | v69 | 戰鬥模式油溫／自動／倍速控制列右側留出關閉 X 空間，避免倍速鈕被遮擋 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/7e31c88b0db30395840c7fdfa0457b3196711850/肯德基優惠代碼.html) · [7e31c88](https://github.com/HaruLerrz/kfc-coupon/commit/7e31c88b0db30395840c7fdfa0457b3196711850) |
+| `v2026.12.13-28` | v70 | 油鍋新卡繼承已累積的全隊最大血量 +20% 層數，預覽與實際換入一致 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/ccebc956c8bdd0aea2de4b2657f92360471425ee/肯德基優惠代碼.html) · [ccebc95](https://github.com/HaruLerrz/kfc-coupon/commit/ccebc956c8bdd0aea2de4b2657f92360471425ee) |
 
-*上表皆有實體 HTML 與對應 Git commit。v51～v60 的 Git 提交是取得原始快照後補建；v61／v62 由 Muse 交付的實體 HTML 接續；`v2026.12.13-21` 最初由單獨上傳 HTML 保存，後以 Muse v65 返修包確認對應 Artifact v63；v64、v65 分別使用該包實體快照建立獨立提交。v66、v67 亦由 Muse 另交付的 HTML 快照建立獨立提交，未改寫舊提交。*
+*上表皆有實體 HTML 與對應 Git commit。v51～v60 的 Git 提交是取得原始快照後補建；v61／v62 由 Muse 交付的實體 HTML 接續；`v2026.12.13-21` 最初由單獨上傳 HTML 保存，後以 Muse v65 返修包確認對應 Artifact v63；v64、v65 分別使用該包實體快照建立獨立提交。v66、v67 亦由 Muse 另交付的 HTML 快照建立獨立提交。v68 先由單獨上傳 HTML 入庫、後由 Muse v70 備份確認其 Artifact 編號；v69、v70 由 v70 完整備份接續建立提交。未改寫舊提交。*
 
 ## 更早的歷史
 
@@ -53,6 +55,8 @@ Muse 於 2026-12-13 交付包含 v51～v62 的 Git 備份，原始歷史延續�
 2026-12-13 另收到 **Muse v65 返修包**（來源 Git HEAD `57c476a68e176408967509fb9ead35b3ec2b402b`）。`git fsck --strict --full` 與乾淨工作樹檢查通過，v63～v65 的快照均已追蹤且為一般實體檔案；其中 v64 是 Muse 回報從 Artifact 歷史找回，並在 v65 返修提交中入庫，**來源並無獨立 v64 commit**。本庫依所交付 v64 HTML 的真實內容建立上表獨立 Git commit；v65 亦同。v65 的原始 HTML Git blob 為 `a416fa20469dfb9a921b33618b11c65ef98481ec`。兩版與來源壓縮包的實體檔案一致。此接收過程並未合併或改寫 Muse 另一條 Git 歷史。
 
 **2026-12-13 補充交付：Muse v62～v67 快照包**：內含 `版本索引.txt` 與六份實體 HTML（沒有 `.git` 目錄，因此不可稱為完整 Git Repository 備份）。其中 v62～v65 的 Git blob 與本庫已保存內容 **4/4 一致**；v66（頁尾 -24）是未發布的驗證放寬版，v67（頁尾 -25）才是正式修復版。兩個新增版本皆以原始 HTML 建立 Git commit，原始碼 Git blob 分別為 `ad4bfca45affbe8bb29816125aa7804fc754d02e` 與 `e3fe2971ae730682872fbb72136fc2597025b93c`。v67 的備份白名單定向測試及 Chromium 基本載入測試通過；尚未完成全面對戰與正式存檔遷移測試。
+
+**2026-12-14 例行交付：Muse v70 完整 Git 備份**（來源 Git HEAD `471d3ef787e45f53b2102d94beff8f9766269b5e`）：壓縮檔含 `.git/`、v61～v70 十份近期快照，並保留 v51～v60 的較舊快照；工作樹乾淨、`git fsck --strict --full` 通過，無符號連結。v61～v68 與 GitHub 既存內容 Git blob **8/8 相同**，確認 v68 對應頁尾 `-26`。新增 v69、v70 Git blob 分別為 `168ec61648061574392f52163a5db4fc4f16ef81`、`5d8d8ec482b0fa72217ca780000a3dd0e49715ab`。兩版 JavaScript 語法檢查、Chromium 頁面載入／遊戲選單冒煙檢查通過；v70 血量疊層函式以 688 組參數進行定向驗證。尚未完整實測跨層長期爬塔、手機實機點擊與真實存檔遷移。Muse 原始 Git 歷史保留於交付壓縮包；本站依實體 HTML 接續，不合併或改寫原歷史。
 
 詳細交接規則及版號辨識見 [MAINTENANCE.md](MAINTENANCE.md)。
 
