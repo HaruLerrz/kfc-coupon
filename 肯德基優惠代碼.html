@@ -2342,7 +2342,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.13-27</p>
+<p class="version" aria-label="頁面版本">v2026.12.13-28</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -4655,6 +4655,23 @@ function twApplyAtk(mult){
 function twApplyMerchantAtk(){
  tw.atkBonus*=1.2;
  tw.merchantStacks=(tw.merchantStacks||0)+1;
+}
+/* 全隊血量 +20%（v2026.12.13-28）：三選一當下直接加到隊上每張卡的 maxHp，
+   tw.hpStacks 只記層數。油鍋新卡不在當時的隊伍裡，建卡時要把既有層數
+   逐層重播一次（每層 diff=Math.round(maxHp*0.2)，與三選一同算法、同 rounding），
+   預覽與換入才是跟隊上卡同基準的實際血量；只在建卡時套一次，
+   之後再選血量三選一，新卡已在 btPlayer 裡自然跟著加一層，不重複套舊層。
+   攻擊靠 baseAtk×tw.atkBonus 每層重算、速度在換入時補 spdStacks，
+   單卡技能傷害 skillStacks 綁原卡，新卡不繼承。 */
+function twApplyHpLayer(c){
+ var diff=Math.round(c.maxHp*0.2);c.maxHp+=diff;
+ if(c.hp>0)c.hp=Math.min(c.maxHp,c.hp+diff);
+ return diff;
+}
+function twApplyHpStacks(c){
+ var stacks=(tw&&tw.hpStacks)||0;
+ for(var i=0;i<stacks;i++)twApplyHpLayer(c);
+ c.hp=c.maxHp; /* 油鍋換入滿血：hp 同步補滿到套完層數的新 maxHp */
 }
 var btMode='battle'; /* 'battle' | 'tower' */
 var tw=null; /* 爬塔本局 {floor,atkBonus} */
@@ -7332,10 +7349,8 @@ function twEndFloor(won){
     desc:stackDesc(tw.hpStacks||0,TW_HP_STACK_MAX,'差額直接回滿'),
     fn:function(){
      tw.hpStacks=(tw.hpStacks||0)+1;
-     btPlayer.forEach(function(c){
-      var diff=Math.round(c.maxHp*0.2);c.maxHp+=diff;
-      if(c.hp>0)c.hp=Math.min(c.maxHp,c.hp+diff);
-     });btRenderArena();twNextFloor();}});
+     btPlayer.forEach(function(c){twApplyHpLayer(c);});
+     btRenderArena();twNextFloor();}});
   if(skillCard)
    pool.push({icon:'✨',target:skillCard,label:btShortName(skillCard.name)+' 技能傷害 +30%',
     desc:stackDesc(skillCard.skillStacks||0,TW_SKILL_STACK_MAX),
@@ -7519,10 +7534,13 @@ function twOilEvent(){
  card.owned=rec.count;card.count=rec.count;
  if(pick.buff){
   /* 本局隨機增益抽到當下就定案並算進預覽卡面，玩家看著增益決定換不換；
-     不換就跟著卡一起丟掉。換入後增益掛在卡上整局有效（見 TW_OIL_BUFFS）。 */
+     不換就跟著卡一起丟掉。換入後增益掛在卡上整局有效（見 TW_OIL_BUFFS）。
+     power 攻血 +30% 先算進 maxHp，再套既有血量層數，兩者疊加都保留。 */
   twApplyOilBuff(card,twRollOilBuff(card));
  }
- card.hp=card.maxHp;
+ /* 既有全隊血量層數在建卡時套一次（預覽 effPower／血量即實際上場數值），
+    hp 同步補滿；換入後不再重套，之後的新血量三選一自然跟著加。 */
+ twApplyHpStacks(card);
  sfxReveal(it.rarity);
  btLog('📖 '+btShortName(it.name)+'（代碼 '+it.code+'）'+(rec.isNew?' 首次入手，已入圖鑑！':' 已入圖鑑（第 '+rec.count+' 次）。')+(rec.saved?'':'⚠️ 收藏無法保存，重新整理後可能消失。')+(pick.buff?' '+twOilBuffTag(card)+'。':''));
  /* 面板顯示換入後實際上場攻擊（含全隊攻擊加成），跟隊上卡的攻同基準比較 */
@@ -7555,7 +7573,7 @@ function twOilEvent(){
  var hint=document.createElement('span');hint.className='bt-oil-newcard-hint';hint.textContent='ℹ️ 點卡看詳情';
  top.appendChild(badge);top.appendChild(nm);top.appendChild(hint);
  var stats=document.createElement('span');stats.className='bt-oil-newcard-stats';
- stats.textContent='⚔️攻 '+effAtk+((tw&&tw.atkBonus>1)?'（含全隊+'+Math.round((tw.atkBonus-1)*100)+'%）':'')+'　❤️血 '+card.maxHp+'　💪戰力 '+effPower+'　'+btSpeedLabel(card)+'　🧺'+card.items+'品項　代碼 '+it.code;
+ stats.textContent='⚔️攻 '+effAtk+((tw&&tw.atkBonus>1)?'（含全隊+'+Math.round((tw.atkBonus-1)*100)+'%）':'')+'　❤️血 '+card.maxHp+((tw&&tw.hpStacks>0)?'（含全隊血量×'+tw.hpStacks+'）':'')+'　💪戰力 '+effPower+'　'+btSpeedLabel(card)+'　🧺'+card.items+'品項　代碼 '+it.code;
  var tags=document.createElement('span');tags.className='bt-role-tags';
  if(rec.isNew){
   var nt=document.createElement('span');nt.className='bt-role-tag bt-oil-new';nt.textContent='✨ 圖鑑未擁有';tags.appendChild(nt);
