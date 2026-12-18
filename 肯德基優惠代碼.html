@@ -1095,7 +1095,7 @@ body:has(.overlay.open:not(.bt-overlay)) .play-fab,body:has(.summon-overlay.open
 .dex-backup-msg:empty{display:none}
 .dex-backup-msg.ok{color:#15803d}
 .dex-backup-msg.err{color:var(--red)}
-/* ===== 多設備同步（v2026.12.15-3，-4 改連結式 QR）：同步碼合併進度，不覆蓋；備份匯出/匯入保留災難復原。
+/* ===== 多設備同步（v2026.12.15-3，-4 改連結式 QR，-5 貼碼防呆）：同步碼合併進度，不覆蓋；備份匯出/匯入保留災難復原。
    面板跟日夜場景走（--arena-*），QR 本體維持白底黑碼確保掃得動。 ===== */
 .sync-overlay{z-index:44;background:var(--arena-overlay)}
 .sync-panel{background:var(--arena-bg);color:var(--arena-ink);border:2px solid var(--arena-panel-border);border-radius:20px;box-shadow:var(--arena-panel-shadow);max-width:560px;width:100%;padding:20px;position:relative;max-height:calc(100dvh - 32px);overflow:auto;outline:0}
@@ -1114,6 +1114,13 @@ html[data-theme="light"] .sync-panel>.close-x:hover{background:var(--red);color:
 .sync-btns button{flex:1 1 140px;border:2px solid var(--arena-panel-border);background:var(--arena-surface2);color:var(--arena-ink);border-radius:12px;padding:11px 12px;min-height:48px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .sync-btns button.primary{background:var(--red);border-color:var(--red);color:#fff}
 .sync-btns button:disabled{opacity:.5;cursor:wait}
+#syncMergeBtn:disabled{opacity:.45;cursor:not-allowed}
+.sync-code-hint{margin:8px 0 0;font-size:13.5px;font-weight:800;line-height:1.6;color:var(--arena-muted);overflow-wrap:anywhere}
+.sync-code-hint:empty{display:none}
+.sync-code-hint.ok{color:#15803d}
+html[data-theme="dark"] .sync-code-hint.ok{color:#7ee2a0}
+.sync-code-hint.err{color:var(--red)}
+html[data-theme="dark"] .sync-code-hint.err{color:#ff8fa3}
 .sync-panel button:focus-visible,.sync-panel textarea:focus-visible,.sync-panel input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .sync-code{width:100%;box-sizing:border-box;margin-top:10px;background:var(--arena-log-bg);color:var(--arena-log-ink);border:1.5px solid var(--arena-line);border-radius:11px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;resize:vertical;word-break:break-all}
 .sync-qr-wrap{text-align:center;margin-top:12px}
@@ -2606,7 +2613,7 @@ html[data-theme="light"] .bt-oil-newcard{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.15-4</p>
+<p class="version" aria-label="頁面版本">v2026.12.15-5</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -2742,10 +2749,11 @@ html[data-theme="light"] .bt-oil-newcard{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
 </div>
 <div class="sync-sec">
 <p class="sync-sec-title">合併另一台的進度</p>
-<p class="sync-sec-note">貼上另一台的同步碼合併。另一台螢幕上的 QR 用相機掃，點開連結會直接合併。</p>
-<textarea class="sync-code" id="syncCodeIn" rows="4" aria-label="貼上另一台的同步碼" placeholder="貼上同步碼（KFC1. 開頭）"></textarea>
+<p class="sync-sec-note">貼上另一台的同步碼合併，整條連結或夾在文字裡也行，程式會自己抓。另一台螢幕上的 QR 用相機掃，點開連結會直接合併。</p>
+<textarea class="sync-code" id="syncCodeIn" rows="4" aria-label="貼上另一台的同步碼" aria-describedby="syncCodeHint" placeholder="貼上同步碼（KFC1. 開頭）或整條同步連結"></textarea>
+<p class="sync-code-hint" id="syncCodeHint" aria-live="polite"></p>
 <div class="sync-btns" style="margin-top:10px">
-<button id="syncMergeBtn" type="button" class="primary">🤝 合併同步碼</button>
+<button id="syncMergeBtn" type="button" class="primary" disabled>🤝 合併同步碼</button>
 </div>
 </div>
 <p class="sync-msg" id="syncMsg" aria-live="polite"></p>
@@ -8085,7 +8093,9 @@ document.getElementById('btSkip').addEventListener('click',function(){
    recordedResults 也不進（裝置本機帳本，跨台重貼同一張結果代碼可能重複計一次）。
    -4：網頁內掃 QR 在嵌框頁面呼叫不出相機，拿掉；QR 改編連結
    （頁面網址 + #sync=同步碼），手機原生相機掃了點開直接合併，
-   也可切純同步碼 QR。QR 內容選擇存本機，不進同步碼。 */
+   也可切純同步碼 QR。QR 內容選擇存本機，不進同步碼。
+   -5：貼碼防呆三層——清前後空白換行、整段文字/連結自動擷取 KFC1. 段落、
+   即時格式與校驗檢查，通過合併鈕才亮起，欄位旁給簡短提示。 */
 /* SYNC-CORE-START */
 var SYNC_POLICY_KEY='kfc-sync-policy-v1';
 var SYNC_QR_MODE_KEY='kfc-sync-qr-mode-v1';
@@ -8614,6 +8624,7 @@ var syncPanelEl=document.getElementById('syncPanel');
 var syncMsgEl=document.getElementById('syncMsg');
 var syncCodeOutEl=document.getElementById('syncCodeOut');
 var syncCodeInEl=document.getElementById('syncCodeIn');
+var syncCodeHintEl=document.getElementById('syncCodeHint');
 var syncQrWrapEl=document.getElementById('syncQrWrap');
 var syncQrNoteEl=document.getElementById('syncQrNote');
 var syncGenBtn=document.getElementById('syncGenBtn');
@@ -8623,6 +8634,8 @@ var syncConflictOverlayEl=document.getElementById('syncConflictOverlay');
 var syncRememberEl=document.getElementById('syncRemember');
 var syncPendingMerge=null; /* {local,remote} 等使用者選隊伍衝突 */
 var syncBusy=false;
+var syncInputSeq=0; /* 貼碼即時檢查序號，只讓最後一次輸入的檢查結果生效 */
+var syncInputValidCode=null; /* 已通過格式與校驗的乾淨同步碼，合併鈕亮起的依據 */
 function syncMsg(text,kind){
  syncMsgEl.textContent=text||'';
  syncMsgEl.className='sync-msg'+(kind?' '+kind:'');
@@ -8913,6 +8926,7 @@ function syncDoMerge(local,remote,choice,generatedDays){
  if(typeof btRenderBadges==='function')btRenderBadges();
  if(typeof renderAchievements==='function')renderAchievements();
  syncCodeInEl.value='';
+ syncValidateInput(); /* 清空後提示收起、合併鈕回到停用 */
  syncMsg(syncSummaryText(result.summary,result.merged,generatedDays),'ok');
  achCheck(false); /* 合併後可能剛好達成新成就（收集率等） */
  syncRefreshCode(true); /* 產生碼更新成合併後進度，方便立刻傳回去；不蓋掉合併摘要 */
@@ -8941,6 +8955,93 @@ function syncFillChoiceBody(el,state){
   el.appendChild(div);
  });
 }
+/* 貼碼防呆（v2026.12.15-5）：候選擷取——先嚴格抓 KFC1. 後連續字元
+   （整段文字、整條 #sync= 連結都適用，尾隨標點自然切掉），
+   再試去空白版（複製時碼中間被換行折斷的情況）；逐一校驗，先通過者勝，
+   欄位顯示乾淨的碼。嚴格版先試，夾雜英文單字時不會被去空白版黏進碼裡。 */
+function syncExtractCandidates(text){
+ var raw=String(text||'');
+ var sources=[raw];
+ var mSync=/#sync=([^&\s]+)/.exec(raw);
+ if(mSync){
+  var param=mSync[1];
+  try{param=decodeURIComponent(param);}catch(e){}
+  sources.unshift(param);
+ }
+ var candidates=[];
+ function addFrom(source){
+  var m=/KFC1\.([A-Za-z0-9_-]+)/i.exec(source);
+  if(!m)return;
+  var code='KFC1.'+m[1];
+  if(candidates.indexOf(code)<0)candidates.push(code);
+ }
+ sources.forEach(addFrom);
+ sources.forEach(function(source){addFrom(source.replace(/\s+/g,''));});
+ return candidates;
+}
+function syncSetHint(text,kind){
+ syncCodeHintEl.textContent=text||'';
+ syncCodeHintEl.className='sync-code-hint'+(kind?' '+kind:'');
+ syncCodeInEl.setAttribute('aria-invalid',kind==='err'?'true':'false');
+}
+function syncInputErrorHint(e){
+ var code=e&&e.syncCode;
+ if(code==='version')return '這是新版同步碼，重新整理頁面後再試。';
+ if(code==='browser')return '這個瀏覽器不支援解壓同步碼，換 Chrome 或更新瀏覽器再試。';
+ return '還沒貼完整，或中間有字貼錯。重新複製整段再貼一次。';
+}
+/* 即時檢查：空欄位不報錯、合併鈕停用；格式與校驗（解壓＋CRC＋解碼清洗，
+   與真正合併同一套 syncParseCode）通過才亮起。檢查中先停用，避免按到舊碼。 */
+function syncValidateInput(){
+ var seq=++syncInputSeq;
+ syncInputValidCode=null;
+ var raw=syncCodeInEl.value;
+ if(!raw.trim()){
+  syncSetHint('','');
+  syncMergeBtn.disabled=true;
+  return;
+ }
+ var candidates=syncExtractCandidates(raw);
+ if(!candidates.length){
+  syncSetHint('這不是同步碼，要 KFC1. 開頭那段。','err');
+  syncMergeBtn.disabled=true;
+  return;
+ }
+ syncMergeBtn.disabled=true;
+ syncSetHint('檢查同步碼中…','');
+ var lastErr=null;
+ function attempt(idx){
+  if(seq!==syncInputSeq)return;
+  if(idx>=candidates.length){
+   if(syncCodeInEl.value!==candidates[0])syncCodeInEl.value=candidates[0];
+   syncSetHint(syncInputErrorHint(lastErr),'err');
+   syncMergeBtn.disabled=true;
+   return;
+  }
+  var code=candidates[idx];
+  if(code.length>10000){ /* 真同步碼最長約 2,500 字元，過長直接判格式錯 */
+   lastErr=syncErr('format');
+   attempt(idx+1);
+   return;
+  }
+  syncParseCode(code).then(function(){
+   if(seq!==syncInputSeq)return;
+   if(syncCodeInEl.value!==code)syncCodeInEl.value=code;
+   syncInputValidCode=code;
+   syncSetHint('✓ 同步碼完整，可以合併。','ok');
+   if(!syncBusy)syncMergeBtn.disabled=false;
+  }).catch(function(e){
+   lastErr=e;
+   attempt(idx+1);
+  });
+ }
+ attempt(0);
+}
+syncCodeInEl.addEventListener('input',function(){
+ var trimmed=syncCodeInEl.value.trim();
+ if(trimmed!==syncCodeInEl.value)syncCodeInEl.value=trimmed; /* 前後空白換行先清掉 */
+ syncValidateInput();
+});
 function syncStartMerge(text){
  if(syncBusy)return;
  if(!String(text||'').trim()){
@@ -8968,10 +9069,13 @@ function syncStartMerge(text){
  }).catch(function(e){
   syncMsg(syncErrorText(e),'err');
  }).then(function(){
-  syncBusy=false;syncMergeBtn.disabled=false;
+  syncBusy=false;
+  syncMergeBtn.disabled=!syncInputValidCode; /* 回到即時檢查的結論，不無條件亮起 */
  });
 }
-syncMergeBtn.addEventListener('click',function(){syncStartMerge(syncCodeInEl.value);});
+syncMergeBtn.addEventListener('click',function(){
+ syncStartMerge(syncInputValidCode||syncCodeInEl.value);
+});
 function syncResolveConflict(choice){
  if(!syncPendingMerge)return;
  var pending=syncPendingMerge;
@@ -9005,6 +9109,7 @@ function syncHandleHashLink(){
  catch(e){location.hash='';}
  openSync();
  syncCodeInEl.value=code;
+ syncValidateInput();
  syncStartMerge(code);
 }
 window.addEventListener('hashchange',syncHandleHashLink);
@@ -9012,6 +9117,7 @@ function openSync(){
  syncRenderPolicy();
  syncRenderQrMode();
  syncMsg('','');
+ syncValidateInput(); /* 欄位留著上次的碼時，提示與合併鈕狀態跟著現況 */
  syncOverlayEl.classList.add('open');
  syncPanelEl.scrollTop=0;
  syncPanelEl.focus();
