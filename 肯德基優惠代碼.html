@@ -1095,7 +1095,7 @@ body:has(.overlay.open:not(.bt-overlay)) .play-fab,body:has(.summon-overlay.open
 .dex-backup-msg:empty{display:none}
 .dex-backup-msg.ok{color:#15803d}
 .dex-backup-msg.err{color:var(--red)}
-/* ===== 多設備同步（v2026.12.15-3）：同步碼合併進度，不覆蓋；備份匯出/匯入保留災難復原。
+/* ===== 多設備同步（v2026.12.15-3，-4 改連結式 QR）：同步碼合併進度，不覆蓋；備份匯出/匯入保留災難復原。
    面板跟日夜場景走（--arena-*），QR 本體維持白底黑碼確保掃得動。 ===== */
 .sync-overlay{z-index:44;background:var(--arena-overlay)}
 .sync-panel{background:var(--arena-bg);color:var(--arena-ink);border:2px solid var(--arena-panel-border);border-radius:20px;box-shadow:var(--arena-panel-shadow);max-width:560px;width:100%;padding:20px;position:relative;max-height:calc(100dvh - 32px);overflow:auto;outline:0}
@@ -1120,9 +1120,6 @@ html[data-theme="light"] .sync-panel>.close-x:hover{background:var(--red);color:
 .sync-qr-wrap[hidden]{display:none}
 .sync-qr{display:block;margin:0 auto;width:min(420px,100%);height:auto;background:#fff;border-radius:12px;image-rendering:pixelated}
 .sync-qr-note{color:var(--arena-muted);font-size:13px;font-weight:700;line-height:1.6;margin:8px 0 0}
-.sync-scan-wrap{margin-top:10px}
-.sync-scan-wrap[hidden]{display:none}
-.sync-video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000;border-radius:12px;border:1.5px solid var(--arena-line)}
 .sync-msg{margin:4px 0 0;font-size:14px;font-weight:800;line-height:1.65;overflow-wrap:anywhere}
 .sync-msg:empty{display:none}
 .sync-msg.ok{color:#15803d}
@@ -2609,7 +2606,7 @@ html[data-theme="light"] .bt-oil-newcard{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.15-3</p>
+<p class="version" aria-label="頁面版本">v2026.12.15-4</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -2723,8 +2720,16 @@ html[data-theme="light"] .bt-oil-newcard{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
 </div>
 </div>
 <div class="sync-sec">
+<p class="sync-sec-title">QR 內容</p>
+<p class="sync-sec-note">連結：用相機掃 QR，點開就直接合併。純同步碼：掃了複製文字，再貼到另一台的同步面板。這個選擇只存這台裝置，不進同步碼。</p>
+<div class="sync-policy" id="syncQrMode" role="group" aria-label="QR 內容">
+<button type="button" data-qr-mode="link" aria-pressed="true">連結</button>
+<button type="button" data-qr-mode="code" aria-pressed="false">純同步碼</button>
+</div>
+</div>
+<div class="sync-sec">
 <p class="sync-sec-title">把這台的進度傳過去</p>
-<p class="sync-sec-note">在另一台開同步面板，掃這個 QR，或貼上同步碼合併。</p>
+<p class="sync-sec-note">用另一台的相機掃這個 QR，或複製同步碼過去貼上合併。</p>
 <div class="sync-btns">
 <button id="syncGenBtn" type="button">🔄 重新產生同步碼</button>
 <button id="syncCopyBtn" type="button" class="primary">📋 複製同步碼</button>
@@ -2737,15 +2742,10 @@ html[data-theme="light"] .bt-oil-newcard{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
 </div>
 <div class="sync-sec">
 <p class="sync-sec-title">合併另一台的進度</p>
-<p class="sync-sec-note">貼上另一台的同步碼，或掃它螢幕上的 QR。</p>
+<p class="sync-sec-note">貼上另一台的同步碼合併。另一台螢幕上的 QR 用相機掃，點開連結會直接合併。</p>
 <textarea class="sync-code" id="syncCodeIn" rows="4" aria-label="貼上另一台的同步碼" placeholder="貼上同步碼（KFC1. 開頭）"></textarea>
 <div class="sync-btns" style="margin-top:10px">
 <button id="syncMergeBtn" type="button" class="primary">🤝 合併同步碼</button>
-<button id="syncScanBtn" type="button" hidden>📷 掃 QR</button>
-</div>
-<div class="sync-scan-wrap" id="syncScanWrap" hidden>
-<video class="sync-video" id="syncVideo" playsinline muted aria-label="相機預覽，對準另一台螢幕上的 QR"></video>
-<p class="sync-qr-note">把鏡頭對準另一台螢幕上的 QR，掃到會自動合併。</p>
 </div>
 </div>
 <p class="sync-msg" id="syncMsg" aria-live="polite"></p>
@@ -8072,7 +8072,7 @@ document.getElementById('btSkip').addEventListener('click',function(){
  btRenderArena();
  btCheckEnd();
 });
-/* ===== 多設備同步（v2026.12.15-3）：無伺服器同步碼，合併不覆蓋。
+/* ===== 多設備同步（v2026.12.15-3，-4 改連結式 QR）：無伺服器同步碼，合併不覆蓋。
    進度（圖鑑/成就/爬塔/徽章/魔王/隊伍/稱號）進同步碼；裝置偏好
    （主題/排序/靜音/篩選/教學/同步衝突政策）不進，各台保持自己的。
    匯出/匯入備份保留原樣（整包覆蓋、災難復原），同步是日常兩台換著玩。
@@ -8082,9 +8082,13 @@ document.getElementById('btSkip').addEventListener('click',function(){
    圖鑑編碼：數字代碼排序差分 varint + 張數 + 首次入手日；還在清單裡的卡
    名稱/金額/期限由清單重建，只有已不在清單的絕版卡才帶名稱 extras。
    lastAt 不進同步碼（畫面沒顯示，合併時保留本機值）；異步結果去重紀錄
-   recordedResults 也不進（裝置本機帳本，跨台重貼同一張結果代碼可能重複計一次）。 */
+   recordedResults 也不進（裝置本機帳本，跨台重貼同一張結果代碼可能重複計一次）。
+   -4：網頁內掃 QR 在嵌框頁面呼叫不出相機，拿掉；QR 改編連結
+   （頁面網址 + #sync=同步碼），手機原生相機掃了點開直接合併，
+   也可切純同步碼 QR。QR 內容選擇存本機，不進同步碼。 */
 /* SYNC-CORE-START */
 var SYNC_POLICY_KEY='kfc-sync-policy-v1';
+var SYNC_QR_MODE_KEY='kfc-sync-qr-mode-v1';
 var SYNC_EPOCH_DAYS=Math.floor(Date.UTC(2024,0,1)/86400000);
 function syncErr(code){var e=new Error(code);e.syncCode=code;return e;}
 function syncDateToDays(s){
@@ -8602,7 +8606,7 @@ function syncUnpackCode(text){
 }
 /* SYNC-CORE-END */
 
-/* 同步面板 UI：產生同步碼/QR、貼上或掃 QR 合併、隊伍衝突政策與跳窗 */
+/* 同步面板 UI：產生同步碼/QR、貼上合併、連結 QR 載入合併、隊伍衝突政策與跳窗 */
 var SYNC_KEYS=[DEX_KEY,'kfc-tower-v1','kfc-battle-badges-v1','kfc-achievements-v1',
  'kfc-daily-boss-v1','kfc-bt-teams-v1',BT_TEAM_KEY];
 var syncOverlayEl=document.getElementById('syncOverlay');
@@ -8615,13 +8619,10 @@ var syncQrNoteEl=document.getElementById('syncQrNote');
 var syncGenBtn=document.getElementById('syncGenBtn');
 var syncCopyBtn=document.getElementById('syncCopyBtn');
 var syncMergeBtn=document.getElementById('syncMergeBtn');
-var syncScanBtn=document.getElementById('syncScanBtn');
-var syncScanWrapEl=document.getElementById('syncScanWrap');
-var syncVideoEl=document.getElementById('syncVideo');
 var syncConflictOverlayEl=document.getElementById('syncConflictOverlay');
 var syncRememberEl=document.getElementById('syncRemember');
 var syncPendingMerge=null; /* {local,remote} 等使用者選隊伍衝突 */
-var syncScanStream=null,syncScanTimer=null,syncBusy=false;
+var syncBusy=false;
 function syncMsg(text,kind){
  syncMsgEl.textContent=text||'';
  syncMsgEl.className='sync-msg'+(kind?' '+kind:'');
@@ -8644,6 +8645,32 @@ document.getElementById('syncPolicy').addEventListener('click',function(e){
   syncMsg('⚠️ 決定無法保存（空間不足或瀏覽器拒絕寫入），這次先照「'+btn.textContent+'」處理，重新整理後會回到每次詢問。','err');
  }
  syncRenderPolicy();
+});
+/* QR 內容：連結（預設，掃了開頁合併）或純同步碼；選擇只存這台裝置。
+   保存失敗時以暫存變數保留本次選擇，提示與實際產生的 QR 才一致 */
+var syncQrModeSession=null;
+function syncQrMode(){
+ if(syncQrModeSession)return syncQrModeSession;
+ return storeGet(SYNC_QR_MODE_KEY)==='code'?'code':'link';
+}
+function syncRenderQrMode(){
+ var mode=syncQrMode();
+ Array.prototype.forEach.call(document.querySelectorAll('#syncQrMode button'),function(btn){
+  btn.setAttribute('aria-pressed',btn.getAttribute('data-qr-mode')===mode?'true':'false');
+ });
+}
+document.getElementById('syncQrMode').addEventListener('click',function(e){
+ var btn=e.target.closest?e.target.closest('button[data-qr-mode]'):null;
+ if(!btn)return;
+ var mode=btn.getAttribute('data-qr-mode');
+ if(storeSet(SYNC_QR_MODE_KEY,mode)){
+  syncQrModeSession=null;
+ }else{
+  syncQrModeSession=mode;
+  syncMsg('⚠️ 選擇無法保存（空間不足或瀏覽器拒絕寫入），這次先照「'+btn.textContent+'」產生 QR，重新整理後會回到先前的選擇。','err');
+ }
+ syncRenderQrMode();
+ if(syncCodeOutEl.value)syncShowQr(syncCodeOutEl.value,false);
 });
 /* 本機狀態：存檔與記憶體先聯集（存檔寫入失敗時記憶體裡的進度也算數），
    隊伍/稱號以這台目前用的為準 */
@@ -8722,7 +8749,12 @@ function syncErrorText(e){
  if(code==='checksum')return '⚠️ 同步碼校驗不過，可能貼錯或被截斷了。重新複製完整同步碼再試，目前存檔未變動。';
  return '⚠️ 這不是有效的同步碼（要 KFC1. 開頭）。檢查有沒有貼錯，目前存檔未變動。';
 }
-/* QR：一張塞得下才顯示（先試 M 糾錯、再 L），塞不下只給文字碼，不跳錯誤 */
+/* QR：一張塞得下才顯示（先試 M 糾錯、再 L），塞不下只給文字碼，不跳錯誤。
+   連結模式編頁面網址（去掉既有 hash）+ #sync=同步碼，手機相機掃了點開合併；
+   純同步碼模式只編同步碼本身。 */
+function syncQrPayload(code){
+ return syncQrMode()==='code'?code:location.href.split('#')[0]+'#sync='+code;
+}
 function syncRenderQr(code){
  syncQrWrapEl.hidden=true;
  if(typeof qrcode==='undefined')return false;
@@ -8730,7 +8762,7 @@ function syncRenderQr(code){
  ['M','L'].some(function(ec){
   try{
    var candidate=qrcode(0,ec);
-   candidate.addData(code,'Byte');
+   candidate.addData(syncQrPayload(code),'Byte');
    candidate.make();
    qr=candidate;
    return true;
@@ -8752,23 +8784,34 @@ function syncRenderQr(code){
  syncQrWrapEl.hidden=false;
  return true;
 }
+function syncShowQr(code,keepMsg){
+ var qrOk=syncRenderQr(code);
+ syncQrNoteEl.textContent=qrOk
+  ?'同步碼 '+code.length.toLocaleString()+' 字元。'+(syncQrMode()==='code'
+   ?'另一台掃這個 QR 複製同步碼，再貼到同步面板合併。'
+   :'用手機相機掃這個 QR，點開連結就會合併。')
+  :'';
+ if(!qrOk&&!keepMsg&&(!syncMsgEl.textContent||syncMsgEl.textContent.indexOf('一張 QR 放不下')>=0)){
+  syncMsg('這份進度太長，一張 QR 放不下。用「複製同步碼」傳到另一台貼上合併就好。','ok');
+ }else if(qrOk&&syncMsgEl.textContent.indexOf('一張 QR 放不下')>=0){
+  syncMsg('','');
+ }
+}
+var syncGenSeq=0; /* 只讓最後一次產生結果生效，避免合併前後的碼互相蓋掉 */
 function syncRefreshCode(keepMsg){
+ var seq=++syncGenSeq;
  syncGenBtn.disabled=true;syncCopyBtn.disabled=true;
  syncCodeOutEl.value='';
  syncCodeOutEl.placeholder='產生中…';
  syncGenerateCode().then(function(code){
+  if(seq!==syncGenSeq)return;
   syncCodeOutEl.value=code;
-  var qrOk=syncRenderQr(code);
-  syncQrNoteEl.textContent=qrOk
-   ?'同步碼 '+code.length.toLocaleString()+' 字元。另一台掃這個 QR 就能合併。'
-   :'';
-  if(!qrOk&&!keepMsg){
-   syncMsg('這份進度太長，一張 QR 放不下。用「複製同步碼」傳到另一台貼上合併就好。','ok');
-  }
+  syncShowQr(code,keepMsg);
  }).catch(function(){
+  if(seq!==syncGenSeq)return;
   if(!keepMsg)syncMsg('⚠️ 同步碼產生失敗，請再試一次。','err');
  }).then(function(){
-  syncGenBtn.disabled=false;syncCopyBtn.disabled=false;
+  if(seq===syncGenSeq){syncGenBtn.disabled=false;syncCopyBtn.disabled=false;}
  });
 }
 syncGenBtn.addEventListener('click',syncRefreshCode);
@@ -8901,7 +8944,7 @@ function syncFillChoiceBody(el,state){
 function syncStartMerge(text){
  if(syncBusy)return;
  if(!String(text||'').trim()){
-  syncMsg('⚠️ 先貼上另一台的同步碼，或掃 QR。','err');
+  syncMsg('⚠️ 先貼上另一台的同步碼。','err');
   return;
  }
  syncBusy=true;syncMergeBtn.disabled=true;
@@ -8951,71 +8994,23 @@ document.getElementById('syncConflictCancel').addEventListener('click',function(
  syncMsg('已取消合併，目前存檔未變動。','');
  syncPanelEl.focus();
 });
-/* 掃 QR：原生 BarcodeDetector，有支援才顯示按鈕；權限被拒明確提示改貼碼 */
-function syncStopScan(){
- if(syncScanTimer){clearInterval(syncScanTimer);syncScanTimer=null;}
- if(syncScanStream){
-  syncScanStream.getTracks().forEach(function(track){track.stop();});
-  syncScanStream=null;
- }
- syncVideoEl.srcObject=null;
- syncScanWrapEl.hidden=true;
- syncScanBtn.textContent='📷 掃 QR';
+/* 連結 QR：載入時網址帶 #sync=同步碼就自動開面板走合併流程（含衝突政策），
+   hash 先清掉，重新整理或取消都不會重複合併；壞碼由合併流程報錯、不動存檔 */
+function syncHandleHashLink(){
+ var m=/(?:^#|&)sync=([^&]+)/.exec(location.hash||'');
+ if(!m)return;
+ var code=m[1];
+ try{code=decodeURIComponent(code);}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search);}
+ catch(e){location.hash='';}
+ openSync();
+ syncCodeInEl.value=code;
+ syncStartMerge(code);
 }
-function syncStartScan(){
- if(syncScanStream){syncStopScan();return;}
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  syncMsg('⚠️ 這個瀏覽器不能開相機，請改用貼上同步碼。','err');
-  return;
- }
- navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})
- .then(function(stream){
-  syncScanStream=stream;
-  syncVideoEl.srcObject=stream;
-  syncScanWrapEl.hidden=false;
-  syncScanBtn.textContent='⏹️ 停止掃描';
-  return syncVideoEl.play();
- }).then(function(){
-  var detector;
-  try{detector=new BarcodeDetector({formats:['qr_code']});}
-  catch(e){
-   syncStopScan();
-   syncMsg('⚠️ 這個瀏覽器不支援掃 QR，請改用貼上同步碼。','err');
-   return;
-  }
-  syncScanTimer=setInterval(function(){
-   if(!syncScanStream||syncVideoEl.readyState<2)return;
-   detector.detect(syncVideoEl).then(function(codes){
-    if(!codes||!codes.length)return;
-    var text=codes[0].rawValue||'';
-    syncStopScan();
-    syncCodeInEl.value=text;
-    syncStartMerge(text);
-   }).catch(function(){});
-  },250);
- }).catch(function(e){
-  syncStopScan();
-  if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')){
-   syncMsg('⚠️ 相機權限被拒，無法掃 QR。請改用貼上同步碼，或到瀏覽器設定允許相機後再試。','err');
-  }else{
-   syncMsg('⚠️ 相機開不起來，請改用貼上同步碼。','err');
-  }
- });
-}
-syncScanBtn.addEventListener('click',syncStartScan);
-(function syncInitScanButton(){
- if(typeof BarcodeDetector==='undefined'||!navigator.mediaDevices||
-    !navigator.mediaDevices.getUserMedia)return;
- if(typeof BarcodeDetector.getSupportedFormats==='function'){
-  BarcodeDetector.getSupportedFormats().then(function(formats){
-   if(formats.indexOf('qr_code')>=0)syncScanBtn.hidden=false;
-  }).catch(function(){});
- }else{
-  syncScanBtn.hidden=false;
- }
-})();
+window.addEventListener('hashchange',syncHandleHashLink);
 function openSync(){
  syncRenderPolicy();
+ syncRenderQrMode();
  syncMsg('','');
  syncOverlayEl.classList.add('open');
  syncPanelEl.scrollTop=0;
@@ -9023,7 +9018,6 @@ function openSync(){
  syncRefreshCode(); /* 開面板就產生最新同步碼/QR，另一台直接掃 */
 }
 function closeSync(){
- syncStopScan();
  syncPendingMerge=null;
  syncConflictOverlayEl.classList.remove('open');
  syncOverlayEl.classList.remove('open');
@@ -9043,6 +9037,7 @@ document.addEventListener('keydown',function(e){
   closeSync();
  }
 });
+syncHandleHashLink();
 filter();
 })();
 </script>
