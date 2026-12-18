@@ -4,7 +4,7 @@
 
 ## 目前封存
 
-**發布版號：`v2026.12.15-5`** · [完整離線 HTML](../肯德基優惠代碼.html) · [Git commit](https://github.com/HaruLerrz/kfc-coupon/commit/654ef969a71adcdc5a897fa9b2425238c8bf9639)
+**發布版號：`v2026.12.15-6`** · [完整離線 HTML](../肯德基優惠代碼.html) · [Git commit](https://github.com/HaruLerrz/kfc-coupon/commit/79fb8e1896bd4758ab9d4b58e99fcb62b2440404) · Muse Artifact 編號：**未核實（單檔交付）**
 
 > **正式識別以 Git commit SHA 為準。** HTML 頁尾發布版號是給讀者的名稱；Muse Artifact 編號僅表示來源。這兩種人類可讀編號均不保證能唯一識別內容。實際上，Artifact v57 和 v58 的頁尾都寫著 `v2026.12.13-16`，兩份 HTML 內容不同。
 
@@ -37,8 +37,11 @@
 | `v2026.12.15-3` | v73 | 新增 KFC1 同步碼、進度合併、隊伍及稱號衝突政策與 QR | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/2ceff4198a76a626b677680c2c76ec8f644e62a3/肯德基優惠代碼.html) · [2ceff41](https://github.com/HaruLerrz/kfc-coupon/commit/2ceff4198a76a626b677680c2c76ec8f644e62a3) |
 | `v2026.12.15-4` | v74 | 改為連結式 QR、可選純同步碼並保存選擇，支援 #sync= 自動合併 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/28df64d7e3ac092c7f6a15cf509f311ae6590868/肯德基優惠代碼.html) · [28df64d](https://github.com/HaruLerrz/kfc-coupon/commit/28df64d7e3ac092c7f6a15cf509f311ae6590868) |
 | `v2026.12.15-5` | v75 | 同步碼貼上自動擷取、清除多餘空白、完整性即時驗證 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/654ef969a71adcdc5a897fa9b2425238c8bf9639/肯德基優惠代碼.html) · [654ef96](https://github.com/HaruLerrz/kfc-coupon/commit/654ef969a71adcdc5a897fa9b2425238c8bf9639) |
+| `v2026.12.15-6` | 未核實（單檔 HTML） | 日夜視覺語言統一：成就、抽卡、圖鑑、提示與召喚介面改用共用場景色票；僅 CSS 與頁尾更新 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/79fb8e1896bd4758ab9d4b58e99fcb62b2440404/肯德基優惠代碼.html) · [79fb8e1](https://github.com/HaruLerrz/kfc-coupon/commit/79fb8e1896bd4758ab9d4b58e99fcb62b2440404) |
 
 *上表皆有實體 HTML 與對應 Git commit。v51～v60 的 Git 提交是取得原始快照後補建；v61／v62 由 Muse 交付的實體 HTML 接續；`v2026.12.13-21` 最初由單獨上傳 HTML 保存，後以 Muse v65 返修包確認對應 Artifact v63；v64、v65 分別使用該包實體快照建立獨立提交。v66、v67 亦由 Muse 另交付的 HTML 快照建立獨立提交。v68 先由單獨上傳 HTML 入庫、後由 Muse v70 備份確認其 Artifact 編號；v69、v70 由 v70 完整備份接續建立提交；v71～v75 也由 v75 完整備份各自接續。未改寫舊提交。*
+
+**2026-12-18 單檔補收（頁尾 `v2026.12.15-6`）**：使用者另外交付一份完整 `肯德基優惠代碼.html`，原始 Git blob 為 `ba78cd52cf9a502b64cb4ce4a5439583c221f80d`，SHA-256 為 `3fda1ca2ab38bfb6e07a66a71f044448e0bc636ba7b66819db32da2d0a84ade3`。與 v75 的 HTML 比對，**只新增 114 行 CSS 並更新頁尾 `v2026.12.15-5` → `v2026.12.15-6`**；三段 JavaScript 原文一致，未變更優惠資料。Node.js v22 `--check`、CSS 解析與隔離 Chromium 基本介面／日夜主題切換、圖鑑／成就面板冒煙測試通過。Chromium 使用 `page.set_content` 隔離載入（`file://` 被環境政策封鎖），**未測真實 localStorage 持久化、手機原生瀏覽器及 Muse 平台實際頁面**。由於未附 Muse 原始 Git 歷史／Artifact 識別，**不據頁尾推定 Artifact v76**；下次 v80 完整備份到貨時再核對來源對應。原 v75 提交仍可完整還原。
 
 ## 更早的歷史
 
