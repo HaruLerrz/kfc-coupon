@@ -1608,6 +1608,231 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 .single-back{transition:visibility 0s linear .34s}
 .gacha-card.flipped .gacha-back,.single-card.flipped .single-back{visibility:hidden}
 .gacha-back .emblem,.single-back .emblem,.gacha-back .spark,.single-back .spark{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+
+/* ===== 日夜場景分工（v2026.12.15-2）：白天＝營業中的門市（暖米白菜單板＋紅白遮陽棚，
+   白卡硬陰影，跟清單頁同一語言）；夜晚＝打烊後的油鍋競技場（深紅黑舞台＋油溫光暈，
+   卡面拉亮一階加陰影，像放在舞台上的實體卡，不再跟底融在一起）。
+   戰鬥/爬塔面板原本寫死的深色全抽成 --arena-* 主題變數，light/dark 各一組；
+   稀有度框色、血條、隊伍色角、ATB、油溫槽不隨場景變（卡的身分）。
+   引導：夜晚維持發光/跳動/變暗/紅框；白天發光在白底無效，改紅金粗框＋硬陰影＋跳動＋變暗。 */
+html[data-theme="light"]{
+ --arena-overlay:radial-gradient(ellipse at 50% 30%,rgba(255,214,190,.5),rgba(96,44,32,.52) 78%);
+ --arena-bg:repeating-linear-gradient(90deg,#e4002b 0 26px,#ffffff 26px 40px) top/100% 12px no-repeat,linear-gradient(170deg,#fff6ee,#fff8f5 55%,#ffedd9);
+ --arena-ink:#202124;--arena-muted:#75584c;--arena-faint:#a98a7c;
+ --arena-surface:#ffffff;--arena-surface2:#fff1ec;--arena-line:#d9bda9;
+ --arena-gold:#9a6200;--arena-gold-line:#c9a227;--arena-gold-bg:rgba(245,179,1,.16);
+ --arena-card:#ffffff;--arena-card-ink:#202124;--arena-card-muted:#6b6f76;
+ --arena-card-shadow:3px 3px 0 rgba(32,33,36,.9);
+ --arena-panel-border:#202124;--arena-panel-shadow:8px 8px 0 var(--red);
+ --arena-log-bg:#ffffff;--arena-log-ink:#4a3428;
+ --arena-pressed-bg:linear-gradient(165deg,#fff3cf,#ffe9a8);
+ --arena-banner:#c40026;--arena-banner-shadow:2px 2px 0 #ffd95e;
+ --arena-sheet-bg:linear-gradient(175deg,#fff6ee,#ffffff);
+ --arena-pop-bg:linear-gradient(170deg,#ffffff,#fff3e4);
+}
+html[data-theme="dark"]{
+ --arena-overlay:radial-gradient(ellipse at 50% 30%,rgba(120,20,20,.6),rgba(8,4,4,.92) 75%);
+ --arena-bg:radial-gradient(ellipse 90% 42% at 50% -6%,rgba(245,179,1,.22),transparent 70%),linear-gradient(170deg,#2a1016,#171212 55%,#241a08);
+ --arena-ink:#fff7ed;--arena-muted:#d9c8be;--arena-faint:#a8938a;
+ --arena-surface:#2e2226;--arena-surface2:#3a2c30;--arena-line:#5a3a34;
+ --arena-gold:#ffd95e;--arena-gold-line:#c9a227;--arena-gold-bg:rgba(245,179,1,.14);
+ --arena-card:#3a2c2c;--arena-card-ink:#fff7ed;--arena-card-muted:#d9c8be;
+ --arena-card-shadow:0 10px 22px rgba(0,0,0,.55);
+ --arena-panel-border:#000000;--arena-panel-shadow:8px 8px 0 rgba(0,0,0,.55),0 0 60px rgba(228,0,43,.25);
+ --arena-log-bg:rgba(0,0,0,.4);--arena-log-ink:#f3e2d3;
+ --arena-pressed-bg:linear-gradient(165deg,#4a2c08,#2a1a10);
+ --arena-banner:#ffd95e;--arena-banner-shadow:0 0 22px rgba(245,179,1,.85),0 3px 0 #9a6200;
+ --arena-sheet-bg:linear-gradient(175deg,#33202a,#1e1518);
+ --arena-pop-bg:linear-gradient(170deg,#2a1016,#1c1414);
+}
+/* 面板本體 */
+.bt-overlay{background:var(--arena-overlay)}
+.bt-panel{background:var(--arena-bg);color:var(--arena-ink);border-color:var(--arena-panel-border);box-shadow:var(--arena-panel-shadow)}
+html[data-theme="light"] .bt-panel>.stripes{display:none} /* 遮陽棚條紋取代三條紅槓 */
+html[data-theme="light"] .bt-panel.bt-in-battle{padding-top:18px} /* 讓遮陽棚不壓引導列 */
+.bt-panel .close-x{color:var(--arena-muted)}
+html[data-theme="light"] .ten-panel>.close-x,html[data-theme="light"] .dex-panel>.close-x,html[data-theme="light"] .bt-panel>.close-x,html[data-theme="light"] .ach-panel>.close-x,html[data-theme="light"] .skill-panel>.close-x{background:#ffffff;color:#202124;border-color:#202124;box-shadow:3px 3px 0 var(--red)}
+html[data-theme="light"] .ten-panel>.close-x:hover,html[data-theme="light"] .dex-panel>.close-x:hover,html[data-theme="light"] .bt-panel>.close-x:hover,html[data-theme="light"] .ach-panel>.close-x:hover,html[data-theme="light"] .skill-panel>.close-x:hover{background:var(--red);color:#ffffff}
+/* 成就/技能面板跟場景走；抽卡十連保留深色演出舞台，但卡面層次分明（見下方 gacha-front） */
+.ach-panel,.skill-panel{background:var(--arena-bg);color:var(--arena-ink);border-color:var(--arena-gold-line);box-shadow:var(--arena-panel-shadow)}
+.ach-sub{color:var(--arena-gold)}
+.ach-title-chip{border-color:var(--arena-line);background:var(--arena-surface);color:var(--arena-ink)}
+.ach-card{border-color:var(--arena-line);background:var(--arena-surface)}
+.ach-desc{color:var(--arena-muted)}
+.ach-progress{color:var(--arena-gold)}
+html[data-theme="light"] .ach-bar{background:#f0ddd6}
+html[data-theme="light"] .ach-card.unlocked{box-shadow:3px 3px 0 rgba(201,162,39,.55)}
+.skill-stats{color:var(--arena-gold)}
+.skill-row{background:var(--arena-surface);border-color:var(--arena-line)}
+.skill-name .skill-cd{color:var(--arena-gold)}
+.skill-desc{color:var(--arena-muted)}
+.skill-extinct{background:var(--arena-gold-bg);border-color:var(--arena-gold-line)}
+html[data-theme="dark"] .gacha-front,html[data-theme="dark"] .single-front{background:#3a2c2c;--frame-fill:#3a2c2c;box-shadow:0 10px 22px rgba(0,0,0,.55)}
+html[data-theme="dark"] .dex-card{background:#2e2424;--frame-fill:#2e2424;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+html[data-theme="light"] .dex-card{box-shadow:3px 3px 0 rgba(32,33,36,.16)}
+/* 選隊/爬塔選單元件 */
+.bt-badges span{border-color:var(--arena-gold-line);background:var(--arena-gold-bg);color:var(--arena-gold)}
+.bt-badges span.locked{border-color:var(--arena-line);background:transparent;color:var(--arena-faint)}
+.bt-boss-btn{border-color:#7c3aed;background:var(--arena-surface);color:var(--arena-ink)}
+.bt-boss-btn small{color:var(--arena-muted)}
+html[data-theme="light"] .bt-boss-btn{background:#f3eaff;color:#3b1470}
+html[data-theme="light"] .bt-boss-btn small{color:#6d28d9}
+html[data-theme="light"] .bt-boss-btn[aria-pressed="true"]{box-shadow:0 0 0 3px #7c3aed,4px 4px 0 rgba(32,33,36,.9)}
+.bt-affix-info{border-color:var(--arena-gold-line);background:var(--arena-gold-bg);color:var(--arena-ink)}
+.bt-affix-info .bt-affix-chip{border-color:var(--arena-gold-line);color:var(--arena-gold)}
+.bt-team-slot,.bt-diff,.bt-ticket-btns button,.bt-pick-filter{border-color:var(--arena-line);background:var(--arena-surface);color:var(--arena-ink)}
+.bt-team-slot small,.bt-diff small{color:var(--arena-muted)}
+.bt-team-slot[aria-pressed="true"],.bt-diff[aria-pressed="true"]{border-color:var(--arena-gold-line);background:var(--arena-pressed-bg)}
+html[data-theme="light"] .bt-team-slot[aria-pressed="true"],html[data-theme="light"] .bt-diff[aria-pressed="true"]{box-shadow:0 0 0 2px var(--arena-gold-line),3px 3px 0 rgba(32,33,36,.9)}
+.bt-ticket{border-color:#7c3aed;background:var(--arena-surface);color:var(--arena-ink)}
+html[data-theme="light"] .bt-ticket{background:#f3eaff;color:#3b1470}
+.bt-ticket-btns button[aria-pressed="true"]{border-color:#7c3aed;background:#7c3aed;color:#ffffff}
+html[data-theme="light"] .bt-ticket-btns button[aria-pressed="true"]{box-shadow:3px 3px 0 rgba(32,33,36,.9)}
+.bt-selected-count,.bt-turn,.bt-tower-hud{color:var(--arena-gold)}
+.bt-team-btns button,.bt-mini-btns button,.bt-speed-btn,.bt-auto-btn{border-color:var(--arena-line);background:var(--arena-surface2);color:var(--arena-ink)}
+.bt-slot{border-color:var(--arena-line);color:var(--arena-faint)}
+.bt-slot.filled{background:var(--arena-surface);color:var(--arena-ink);--frame-fill:var(--arena-surface)}
+.bt-slot button{color:var(--arena-gold)}
+html[data-theme="light"] .bt-slot button{color:var(--red-dark)}
+.bt-pick-sort{color:var(--arena-muted)}
+.bt-pick-sort select{border-color:var(--arena-line);background:var(--arena-surface);color:var(--arena-ink)}
+.bt-pick-hint,.bt-empty{color:var(--arena-muted)}
+html[data-theme="light"] .bt-pick-filter[data-filter="SSR"]{color:#c2410c}
+html[data-theme="light"] .bt-pick-filter[data-filter="SR"]{color:#6d28d9}
+html[data-theme="light"] .bt-pick-filter[data-filter="R"]{color:#1d4ed8}
+html[data-theme="light"] .bt-pick-filter[data-extinct-filter="1"]{color:var(--arena-gold)}
+.bt-pick-filter[aria-pressed="true"]{border-color:var(--arena-gold-line);background:#f5b301;color:#202124}
+html[data-theme="light"] .bt-pick-filter[aria-pressed="true"]{box-shadow:2px 2px 0 rgba(32,33,36,.9)}
+.bt-power,.bt-tower-info{background:var(--arena-gold-bg);border-color:var(--arena-gold-line);color:var(--arena-ink)}
+.bt-power .bt-power-bar{background:var(--arena-surface2)}
+.bt-power .bt-power-verdict{color:var(--arena-gold)}
+.bt-async{border-color:var(--arena-gold-line);background:var(--arena-gold-bg)}
+.bt-async-title{color:var(--arena-gold)}
+.bt-async-btns button{border-color:var(--arena-line);background:var(--arena-surface2);color:var(--arena-ink)}
+.bt-async textarea{background:var(--arena-surface);color:var(--arena-ink);border-color:var(--arena-line)}
+html[data-theme="light"] .bt-async-msg.ok{color:#15803d}
+html[data-theme="light"] .bt-async-msg.err{color:var(--red-dark)}
+.bt-start{border-color:var(--arena-panel-border)}
+html[data-theme="light"] .bt-start{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .bt-start.ready{animation-name:btStartPulseDay}
+@keyframes btStartPulseDay{from{box-shadow:4px 4px 0 rgba(32,33,36,.9),0 0 0 0 rgba(228,0,43,.55)}to{box-shadow:4px 4px 0 rgba(32,33,36,.9),0 0 0 6px rgba(228,0,43,.0),0 0 0 3px #f5b301}}
+/* 卡面：兩場景都跟底分明 */
+.bt-card,.bt-pick{background:var(--arena-card);color:var(--arena-card-ink);--frame-fill:var(--arena-card);box-shadow:var(--arena-card-shadow)}
+.bt-pick[aria-pressed="true"]{background:#fff3cf;color:#202124;--frame-fill:#fff3cf}
+html[data-theme="light"] .bt-pick[aria-pressed="true"]{box-shadow:0 0 0 3px #d97706,4px 4px 0 rgba(32,33,36,.9)}
+.bt-stats,.bt-pick .bt-stats,.bt-atb-label{color:var(--arena-card-muted)}
+.bt-card-foot{border-top-color:var(--arena-line)}
+html[data-theme="light"] #btArena .bt-card.rar-ur,html[data-theme="light"] #btArena .bt-card.rar-ssr,html[data-theme="light"] .bt-pick.rar-ur,html[data-theme="light"] .bt-pick.rar-ssr{box-shadow:3px 3px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .bt-pick.rar-ur[aria-pressed="true"],html[data-theme="light"] .bt-pick.rar-ssr[aria-pressed="true"]{box-shadow:0 0 0 3px #d97706,4px 4px 0 rgba(32,33,36,.9)}
+/* 戰鬥引導列與計量 */
+.bt-banner{color:var(--arena-banner);text-shadow:var(--arena-banner-shadow)}
+html[data-theme="light"] .bt-banner.enemy{color:var(--red-dark);text-shadow:2px 2px 0 #ffc9d4}
+.bt-vs{color:var(--arena-gold);text-shadow:none}
+html[data-theme="dark"] .bt-vs{text-shadow:0 0 14px rgba(245,179,1,.7)}
+#btArena .bt-vs{background:var(--arena-gold-bg);border-color:var(--arena-gold-line);color:var(--arena-ink)}
+.bt-vs-divider{color:var(--arena-gold);text-shadow:none}
+html[data-theme="dark"] .bt-vs-divider{text-shadow:0 0 10px rgba(245,179,1,.7)}
+.bt-steps span{border-color:var(--arena-line);color:var(--arena-faint)}
+.bt-steps span.current{border-color:var(--arena-gold-line);color:#202124;background:#f5b301}
+html[data-theme="light"] .bt-steps span.current{box-shadow:2px 2px 0 rgba(32,33,36,.9)}
+.bt-steps span.done{border-color:#22c55e;color:#15803d}
+html[data-theme="dark"] .bt-steps span.done{color:#86efac}
+.bt-ap{color:var(--arena-ink)}
+.bt-ap .pips{color:var(--arena-gold);text-shadow:none}
+html[data-theme="dark"] .bt-ap .pips{text-shadow:0 0 8px rgba(245,179,1,.8)}
+.bt-ap .pips .off{color:var(--arena-faint)}
+.bt-ap .enemy-ap{color:var(--red-dark)}
+html[data-theme="dark"] .bt-ap .enemy-ap{color:#ffb4a2}
+.bt-oil{color:var(--arena-gold)}
+.bt-oil-bar{background:var(--arena-surface2);border-color:var(--arena-gold-line)}
+.bt-oil.full{color:var(--arena-gold)}
+html[data-theme="light"] .bt-oil.full .bt-oil-bar,html[data-theme="light"] .bt-oil.rising .bt-oil-bar{box-shadow:0 0 0 2px #d97706}
+html[data-theme="light"] .bt-oil-float{color:#d97706;text-shadow:0 1px 0 #ffffff}
+.bt-hint{color:var(--arena-gold)}
+.bt-tutorial{background:var(--arena-gold-bg);border-color:var(--arena-gold-line);color:var(--arena-ink)}
+.bt-tutorial b{color:var(--arena-gold)}
+#btArena .bt-tutorial{background:var(--arena-pop-bg)}
+html[data-theme="light"] #btArena .bt-tutorial{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
+.bt-log{background:var(--arena-log-bg);border-color:var(--arena-line);color:var(--arena-log-ink);scrollbar-color:var(--arena-line) transparent}
+.bt-log::-webkit-scrollbar-thumb{background:var(--arena-line)}
+.bt-actions{background:linear-gradient(transparent,var(--arena-surface2) 32%)}
+#btArena .bt-actions{background:none}
+.bt-act-cancel{background:var(--arena-surface2);color:var(--arena-ink)}
+html[data-theme="light"] .bt-actions button{border-color:#202124;box-shadow:3px 3px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .bt-auto-btn[aria-pressed="true"]{box-shadow:0 0 0 2px #d97706,3px 3px 0 rgba(32,33,36,.9)}
+/* 白天引導：紅金粗框＋硬陰影＋跳動，取代發光；變暗照舊 */
+html[data-theme="light"] #btArena .bt-player-card.ready{--ready-ring:#d97706;--ready-glow:rgba(217,119,6,.35)}
+html[data-theme="light"] #btArena .bt-npc-card.ready{--ready-ring:#e4002b;--ready-glow:rgba(228,0,43,.3)}
+html[data-theme="light"] #btArena .bt-card.ready{animation-name:btReadyBounceDay}
+@keyframes btReadyBounceDay{from{transform:translateY(0) scale(1.08);box-shadow:0 0 0 4px var(--ready-ring),4px 6px 0 rgba(32,33,36,.9)}to{transform:translateY(-7px) scale(1.08);box-shadow:0 0 0 6px var(--ready-ring),4px 10px 0 rgba(32,33,36,.9)}}
+html[data-theme="light"] #btArena .bt-card.selected{box-shadow:0 0 0 4px #d97706,5px 8px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] #btArena .bt-card.targetable{box-shadow:0 0 0 4px #e4002b,4px 6px 0 rgba(32,33,36,.9);animation-name:btAimDay}
+@keyframes btAimDay{from{box-shadow:0 0 0 3px #e4002b,4px 6px 0 rgba(32,33,36,.9)}to{box-shadow:0 0 0 6px #e4002b,4px 6px 0 rgba(32,33,36,.9)}}
+html[data-theme="light"] #btArena .bt-player-card.charging{box-shadow:0 0 0 4px #d97706,4px 6px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] #btArena .bt-npc-card.charging{box-shadow:0 0 0 4px #e4002b,4px 6px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] #btArena .bt-card.finisher-ready{box-shadow:0 0 0 4px #d97706,4px 6px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .bt-card.preview-target{box-shadow:0 0 0 4px #16a34a,5px 8px 0 rgba(32,33,36,.9)!important}
+html[data-theme="light"] #btArena[data-preview-kind="heal"] .bt-player-card.support-candidate:not(.preview-target){box-shadow:0 0 0 3px #16a34a,3px 4px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] #btArena[data-preview-kind="buff"] .bt-player-card.support-candidate:not(.preview-target){box-shadow:0 0 0 3px #d97706,3px 4px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] #btArena:has(.bt-player-card.ready) .bt-player-card.alive:not(.ready){filter:saturate(.5) brightness(.94)}
+html[data-theme="light"] #btArena:not([data-step="3"]):has(.bt-npc-card.ready) .bt-npc-card.alive:not(.ready){filter:saturate(.6) brightness(.95)}
+html[data-theme="light"] .bt-tank-badge.is-taunting{box-shadow:0 0 0 3px #e4002b,3px 4px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .bt-card.ready .bt-atb{box-shadow:0 0 0 2px #d97706}
+html[data-theme="light"] .bt-dmg{color:#d97706;text-shadow:0 2px 0 #ffffff,2px 2px 0 rgba(32,33,36,.35)}
+html[data-theme="light"] .bt-dmg.heal{color:#15803d;text-shadow:0 2px 0 #ffffff}
+html[data-theme="light"] .bt-dmg.ko{color:#e4002b;text-shadow:0 2px 0 #ffffff}
+html[data-theme="light"] .bt-flash{outline-color:#d97706}
+@media(prefers-reduced-motion:reduce){html[data-theme="light"] #btArena .bt-card.ready{box-shadow:0 0 0 5px var(--ready-ring),4px 6px 0 rgba(32,33,36,.9)}}
+/* 選招 sheet / 獎勵 / 結果 */
+.bt-sheet{background:var(--arena-sheet-bg);border-color:var(--arena-gold-line);color:var(--arena-ink)}
+html[data-theme="light"] .bt-sheet{box-shadow:0 -6px 0 rgba(32,33,36,.9)}
+.bt-sheet-handle{background:var(--arena-line)}
+.bt-sheet-wait{color:var(--arena-gold);border-color:var(--arena-gold-line)}
+.bt-move{border-color:var(--arena-line);background:var(--arena-surface);color:var(--arena-ink)}
+.bt-move-main small{color:var(--arena-gold)}
+.bt-move-side{color:#15803d;border-color:#22c55e}
+html[data-theme="dark"] .bt-move-side{color:#86efac}
+html[data-theme="light"] .bt-move.bt-heal-priority{box-shadow:0 0 0 2px #16a34a,3px 3px 0 rgba(32,33,36,.9)}
+.bt-move.bt-heal-priority .bt-move-main small{color:#15803d}
+html[data-theme="dark"] .bt-move.bt-heal-priority .bt-move-main small{color:#86efac}
+.bt-move.bt-cooling .bt-move-side{color:var(--arena-muted);border-color:var(--arena-line)}
+.bt-move.bt-blocked .bt-move-side{color:var(--red-dark);border-color:#e4002b}
+html[data-theme="dark"] .bt-move.bt-blocked .bt-move-side{color:#ffb4a2;border-color:#8a4a42}
+.bt-move.bt-blocked .bt-move-main small{color:var(--arena-muted)}
+.bt-preview p{color:var(--arena-ink)}
+.bt-preview p b{color:var(--arena-gold)}
+.bt-scope{color:var(--arena-gold)}
+.bt-scope .bt-pos-chip{color:var(--arena-ink);background:var(--arena-surface)}
+.bt-skill-meaning .bt-meaning-one{border-color:var(--arena-gold-line);background:var(--arena-gold-bg);color:var(--arena-ink)}
+.bt-skill-meaning .bt-meaning-one b{color:var(--arena-gold)}
+.bt-reward,#btArena .bt-result{background:var(--arena-pop-bg);border-color:var(--arena-gold-line);color:var(--arena-ink)}
+html[data-theme="light"] .bt-reward,html[data-theme="light"] #btArena .bt-result{box-shadow:6px 6px 0 rgba(32,33,36,.9)}
+.bt-reward-title{color:var(--arena-banner);text-shadow:var(--arena-banner-shadow)}
+.bt-reward-sub{color:var(--arena-muted)}
+.bt-reward-btns button{border-color:var(--arena-line);background:var(--arena-surface);color:var(--arena-ink)}
+.bt-reward-btns button small{color:var(--arena-muted)}
+.bt-reward-btns button:hover,.bt-reward-btns button:focus-visible{border-color:var(--arena-gold-line)}
+html[data-theme="light"] .bt-reward-btns button:hover,html[data-theme="light"] .bt-reward-btns button:focus-visible{box-shadow:0 0 0 2px #d97706,3px 3px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .bt-reward-btns button.bt-reward-revive{background:#ffe4e9;border-color:#e4002b;box-shadow:3px 3px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .bt-reward-btns button.bt-reward-revive small{color:#9f1239}
+html[data-theme="light"] .bt-reward-btns button.bt-reward-skip{border-color:var(--arena-line);color:var(--arena-muted)}
+html[data-theme="light"] .bt-reward-btns button.bt-reward-skip .bt-scope{color:var(--arena-faint)}
+html[data-theme="light"] .bt-skip-confirm{background:#ffe4e9;border-color:#e4002b}
+html[data-theme="light"] .bt-skip-confirm p{color:#9f1239}
+html[data-theme="light"] .bt-reward-btns .bt-skip-confirm button.bt-skip-no{background:#ffffff;border-color:var(--arena-line);color:#202124}
+html[data-theme="light"] .bt-reward-btns .bt-skip-confirm button.bt-skip-yes{border-color:#e4002b;color:var(--red-dark)}
+.bt-result .bt-result-title{color:var(--arena-banner);text-shadow:var(--arena-banner-shadow)}
+.bt-result.lose .bt-result-title{color:var(--arena-muted);text-shadow:none}
+.bt-result p{color:var(--arena-muted)}
+.bt-result-btns button{border-color:var(--arena-line);background:var(--arena-surface2);color:var(--arena-ink)}
+.bt-result-btns .bt-again{background:#f5b301;color:#202124;border-color:var(--arena-gold-line)}
+.bt-oil-newcard{color:var(--arena-ink);background:var(--arena-pressed-bg);border-color:var(--arena-gold-line)}
+html[data-theme="light"] .bt-oil-newcard{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
+.bt-oil-newcard-hint{color:var(--arena-gold)}
+.bt-oil-newcard-stats{color:var(--arena-ink)}
+.bt-role-tag{background:var(--arena-surface);border-color:var(--arena-gold-line);color:var(--arena-ink)}
+.bt-role-tag.bt-oil-buff{background:linear-gradient(120deg,#ff5a1f,#f5b301);border-color:#ffd95e;color:#2a1200}
+.bt-role-tag.bt-oil-new{background:#22c55e;border-color:#86efac;color:#052e12}
 </style>
 </head>
 <body>
@@ -2338,7 +2563,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.15-1</p>
+<p class="version" aria-label="頁面版本">v2026.12.15-2</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
@@ -6759,8 +6984,10 @@ function achStats(){
   hardWins:(btBadges.hard&&btBadges.hard.wins)||0,
   streakBest:(btBadges._streak&&btBadges._streak.best)||0,
   towerBest:twRec.best||0,
-  dexCount:entries.length,
-  dexTotal:items.length,
+  /* 收集率與圖鑑顯示對齊（v2026.12.15-2）：分子＝現行已收集（絕版不計），
+     分母＝現行總數；已解鎖成就維持解鎖不收回（achState 不動） */
+  dexCount:entries.length-extinct,
+  dexTotal:activeItems.length||1,
   extinct:extinct,
   draws:draws,
   asyncWin:st.asyncWin||0,asyncLose:st.asyncLose||0,defWin:st.defWin||0,defLose:st.defLose||0,
