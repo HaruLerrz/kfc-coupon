@@ -1883,6 +1883,120 @@ html[data-theme="light"] .bt-oil-newcard{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
 .bt-role-tag{background:var(--arena-surface);border-color:var(--arena-gold-line);color:var(--arena-ink)}
 .bt-role-tag.bt-oil-buff{background:linear-gradient(120deg,#ff5a1f,#f5b301);border-color:#ffd95e;color:#2a1200}
 .bt-role-tag.bt-oil-new{background:#22c55e;border-color:#86efac;color:#052e12}
+
+/* ===== 日夜設計語言統一（v2026.12.15-6）：全站只有兩種語言——
+   白天＝營業門市（暖米白＋紅白遮陽棚＋白卡硬陰影）、夜晚＝油鍋競技場（深紅黑＋金光）。
+   成就稱號區、抽卡十連/單抽卡背、絕版前夕、圖鑑、toast、召喚演出原本寫死的深色/奶油字
+   全接 --arena-* token；固定色只留身分色：稀有度、隊伍色角、QR 白底黑碼、品牌紅金。
+   未解鎖/未擁有狀態改用表面色＋邊框＋圖示灰階表達，不再整卡透明度壓低文字對比。 */
+html[data-theme="light"]{
+ --arena-price:#c40026;--arena-faint:#7d5f4d;
+ --arena-cardback:radial-gradient(circle at 50% 42%,rgba(255,255,255,.94),rgba(255,241,236,.28) 58%,rgba(255,241,236,0) 74%),repeating-linear-gradient(90deg,#e4002b 0 26px,#ffffff 26px 40px);
+ --arena-cardback-frame:rgba(154,98,0,.6);
+ --arena-toast-bg:#ffffff;--arena-toast-ink:#202124;--arena-toast-shadow:4px 4px 0 var(--red);
+ --arena-summon:radial-gradient(ellipse at 50% 62%,rgba(255,214,190,.75),rgba(255,248,245,.96) 74%);
+}
+html[data-theme="dark"]{
+ --arena-price:#ff9db0;--arena-faint:#c4b2a6;
+ --arena-cardback:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23f5c451' fill-opacity='0.13'%3E%3Cpath d='M49 5c9 3 13 12 10 21-3 10-13 15-21 12-8-2-12-10-9-18C32 11 41 2 49 5z'/%3E%3Cpath d='M33 35 19 49' stroke='%23f5c451' stroke-opacity='0.13' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='49' r='6.5'/%3E%3Ccircle cx='19' cy='56' r='6.5'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 50% 42%,#4a0d18,#20060b 68%);
+ --arena-cardback-frame:rgba(245,196,81,.55);
+ --arena-toast-bg:rgba(32,18,8,.94);--arena-toast-ink:#ffe9c9;--arena-toast-shadow:0 10px 28px rgba(0,0,0,.45);
+ --arena-summon:radial-gradient(ellipse at 50% 62%,rgba(120,40,10,.55),rgba(5,2,2,.94) 72%);
+}
+/* 所有 overlay 遮罩同一組 token */
+#overlay,.ten-overlay,.dex-overlay,.skill-overlay,#achOverlay,.sync-conflict-overlay{background:var(--arena-overlay)}
+/* 所有面板同一底：遮陽棚條紋取代三條紅槓（白天） */
+.ten-panel,.dex-panel{background:var(--arena-bg);color:var(--arena-ink);border-color:var(--arena-panel-border);box-shadow:var(--arena-panel-shadow)}
+html[data-theme="light"] .ten-panel .stripes,html[data-theme="light"] .dex-panel>.stripes,html[data-theme="light"] .ach-panel>.stripes,html[data-theme="light"] .skill-panel>.stripes,html[data-theme="light"] .sync-panel>.stripes{display:none}
+.ten-panel .close-x,.dex-panel .close-x,.ach-panel .close-x,.skill-panel .close-x{color:var(--arena-muted)}
+/* 成就：稱號區與未解鎖狀態全接 token，文字不靠透明度 */
+.ach-current{border-color:var(--arena-gold-line);background:linear-gradient(120deg,var(--arena-gold-bg),transparent),var(--arena-surface);box-shadow:var(--arena-card-shadow)}
+.ach-current-label{color:var(--arena-gold)}
+.ach-current-name{color:var(--arena-ink);text-shadow:none}
+html[data-theme="dark"] .ach-current-name{text-shadow:0 0 16px rgba(245,179,1,.65)}
+.ach-current-count{color:var(--arena-muted)}
+.ach-section{color:var(--arena-gold)}
+.ach-title-group{color:var(--arena-ink)}
+.ach-title-card{border-color:var(--arena-gold-line);background:linear-gradient(var(--arena-gold-bg),var(--arena-gold-bg)),var(--arena-surface);color:var(--arena-ink)}
+.ach-title-card .ach-title-cond{color:var(--arena-muted)}
+.ach-title-card[aria-pressed="true"]{border-color:#f5b301;background:#f5b301;color:#202124}
+.ach-title-card[aria-pressed="true"] .ach-title-cond{color:#5a3a00}
+.ach-title-card:disabled{border-color:var(--arena-line);border-style:dashed;background:var(--arena-surface2);color:var(--arena-ink);opacity:1}
+.ach-card{opacity:1;filter:none;border-color:var(--arena-line);background:var(--arena-surface2)}
+.ach-card .ach-icon{filter:grayscale(.85);opacity:.55}
+.ach-card.unlocked{border-color:var(--arena-gold-line);background:var(--arena-surface)}
+.ach-card.unlocked .ach-icon{filter:none;opacity:1}
+.ach-name{color:var(--arena-ink)}
+.ach-card-title{color:var(--arena-gold)}
+.ach-card:not(.unlocked) .ach-card-title{color:var(--arena-muted)}
+.ach-bar{background:var(--arena-surface2)}
+.ach-card.unlocked .ach-bar{background:var(--arena-line)}
+/* 抽卡：十連/單抽跟場景走，稀有度發光預告保留 */
+.ten-summary{color:var(--arena-ink)}
+.ten-summary .eve-hit{color:var(--arena-gold)}
+.ten-panel .gacha-actions{background:linear-gradient(transparent,var(--arena-surface2) 32%)}
+.ten-panel .gacha-actions button{border-color:var(--arena-panel-border)}
+.ten-panel .gacha-close{background:var(--arena-surface2);color:var(--arena-ink)}
+.gacha-front,.single-front{background:var(--arena-card);color:var(--arena-card-ink);--frame-fill:var(--arena-card);box-shadow:var(--arena-card-shadow)}
+.gacha-price,.single-front .draw-price{color:var(--arena-price)}
+.gacha-date,.single-front .draw-date{color:var(--arena-card-muted)}
+.dup-badge{color:var(--arena-card-muted)}
+.ten-results{background:linear-gradient(var(--arena-gold-bg),var(--arena-gold-bg)),var(--arena-surface);border-color:var(--arena-gold-line)}
+.ten-results-title{color:var(--arena-gold)}
+.ten-result-name{color:var(--arena-ink)}
+.ten-result-meta{color:var(--arena-muted)}
+.gacha-back,.single-back{background-image:var(--arena-cardback);background-size:52px 52px,cover;border-color:var(--arena-gold-line)}
+html[data-theme="light"] .gacha-back,html[data-theme="light"] .single-back{background-size:cover,auto;box-shadow:3px 3px 0 rgba(32,33,36,.9)}
+.gacha-back::before,.single-back::before{border-color:var(--arena-cardback-frame)}
+html[data-theme="light"] .gacha-card:not(.flipped).rar-r .gacha-back,html[data-theme="light"] .single-card.rar-r .single-back{box-shadow:0 0 0 3px #2563eb,4px 4px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .gacha-card:not(.flipped).rar-sr .gacha-back,html[data-theme="light"] .single-card.rar-sr .single-back{box-shadow:0 0 0 3px #7c3aed,4px 4px 0 rgba(32,33,36,.9);animation:none}
+html[data-theme="light"] .gacha-card:not(.flipped).rar-ssr .gacha-back,html[data-theme="light"] .single-card.rar-ssr .single-back{box-shadow:0 0 0 4px #d97706,5px 5px 0 rgba(32,33,36,.9);animation:none}
+html[data-theme="light"] .gacha-card:not(.flipped).rar-ur .gacha-back,html[data-theme="light"] .single-card.rar-ur .single-back{box-shadow:0 0 0 4px #d946ef,5px 5px 0 rgba(32,33,36,.9);animation:none}
+.single-hint{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;background:var(--arena-surface);color:var(--arena-ink);border:1.5px solid var(--arena-line);border-radius:999px;padding:7px 16px;text-shadow:none}
+.draw-stage .close-x{background:var(--arena-surface);color:var(--arena-ink);border-color:var(--arena-panel-border);box-shadow:var(--arena-card-shadow)}
+.draw-stage .draw-close{border-color:var(--arena-panel-border);background:var(--arena-surface2);color:var(--arena-ink)}
+html[data-theme="light"] .draw-stage .draw-close{box-shadow:3px 3px 0 rgba(32,33,36,.9)}
+/* 絕版前夕橫幅跟場景走 */
+.eve-banner{background:linear-gradient(var(--arena-gold-bg),var(--arena-gold-bg)),var(--arena-surface);border-color:var(--arena-gold-line);color:var(--arena-ink);box-shadow:var(--arena-card-shadow)}
+.eve-head{color:var(--arena-gold)}
+.eve-head small{color:var(--arena-muted)}
+.eve-chip{background:var(--arena-surface);border-color:var(--arena-gold-line);color:var(--arena-ink)}
+.eve-chip .eve-days{color:var(--arena-gold)}
+/* 圖鑑內部跟面板同一語言 */
+.dex-sub,.dex-empty{color:var(--arena-muted)}
+.dex-summary .dex-sub{color:var(--arena-ink)}
+.dex-info-btn{background:var(--arena-surface);border-color:var(--arena-line);color:var(--arena-muted)}
+.dex-info{background:var(--arena-surface);border-color:var(--arena-line)}
+.dex-info p{color:var(--arena-muted)}
+.dex-progress{background:var(--arena-surface2);border-color:var(--arena-line)}
+.dex-filter{border-color:var(--arena-line);background:var(--arena-surface);color:var(--arena-ink)}
+.dex-filter[aria-pressed="true"]{background:#f5b301;color:#202124;border-color:var(--arena-gold-line)}
+.dex-card{background:var(--arena-card);color:var(--arena-card-ink);--frame-fill:var(--arena-card)}
+.dex-meta{color:var(--arena-card-muted)}
+.dex-price{color:var(--arena-price)}
+.dex-actions{background:linear-gradient(transparent,var(--arena-surface2) 32%)}
+.dex-close{border-color:var(--arena-panel-border);background:var(--arena-surface2);color:var(--arena-ink)}
+.dex-backup{border-color:var(--arena-line)}
+.dex-backup-text{color:var(--arena-muted)}
+/* toast 與召喚/揭曉演出跟場景走 */
+.ach-toast{background:var(--arena-toast-bg);color:var(--arena-toast-ink);border-color:var(--arena-gold-line);box-shadow:var(--arena-toast-shadow)}
+.summon-overlay{background:var(--arena-summon)}
+.summon-caption{color:var(--arena-ink);text-shadow:none}
+html[data-theme="dark"] .summon-caption{text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.summon-skip{border-color:var(--arena-gold-line);background:var(--arena-surface);color:var(--arena-gold)}
+html[data-theme="light"] .summon-skip{box-shadow:3px 3px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .reveal-banner{color:#c40026;text-shadow:3px 3px 0 #ffd95e,6px 6px 0 rgba(32,33,36,.25)}
+html[data-theme="light"] .reveal-banner.sr{color:#6d28d9;text-shadow:3px 3px 0 #e9d5ff,6px 6px 0 rgba(32,33,36,.25)}
+html[data-theme="light"] .rise-chicken svg{color:#d97706;filter:drop-shadow(3px 3px 0 rgba(32,33,36,.35))}
+/* 清單頁對戰入口：白天門市語言，夜晚競技場語言 */
+html[data-theme="light"] .battle-btn{background:#ffffff;color:#202124}
+
+/* 停用狀態也保持可讀：不靠大幅透明度壓文字 */
+.bt-team-btns button:disabled,.bt-async-btns button:disabled,.bt-actions button:disabled,.bt-reward-btns .bt-skip-confirm button:disabled{opacity:.78}
+.bt-start:disabled{opacity:.82}
+.gacha-again:disabled,.sync-btns button:disabled{opacity:.8}
+#syncMergeBtn:disabled{opacity:.78}
+.dex-card .code-btn:disabled{background:#6b7280;color:#ffffff}
 </style>
 </head>
 <body>
@@ -2613,7 +2727,7 @@ html[data-theme="light"] .bt-oil-newcard{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.15-5</p>
+<p class="version" aria-label="頁面版本">v2026.12.15-6</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
