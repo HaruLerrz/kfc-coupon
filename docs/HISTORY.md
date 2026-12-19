@@ -4,7 +4,7 @@
 
 ## 目前封存
 
-**發布版號：`v2026.12.15-6`** · [完整離線 HTML](../肯德基優惠代碼.html) · [Git commit](https://github.com/HaruLerrz/kfc-coupon/commit/79fb8e1896bd4758ab9d4b58e99fcb62b2440404) · Muse Artifact 編號：**未核實（單檔交付）**
+**發布版號：`v2026.12.15-9`** · [完整離線 HTML](../肯德基優惠代碼.html) · [Git commit](https://github.com/HaruLerrz/kfc-coupon/commit/314712b3140d950a3318df23298e75e1a3de1614) · Muse Artifact 編號：**v79**
 
 > **正式識別以 Git commit SHA 為準。** HTML 頁尾發布版號是給讀者的名稱；Muse Artifact 編號僅表示來源。這兩種人類可讀編號均不保證能唯一識別內容。實際上，Artifact v57 和 v58 的頁尾都寫著 `v2026.12.13-16`，兩份 HTML 內容不同。
 
@@ -37,11 +37,14 @@
 | `v2026.12.15-3` | v73 | 新增 KFC1 同步碼、進度合併、隊伍及稱號衝突政策與 QR | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/2ceff4198a76a626b677680c2c76ec8f644e62a3/肯德基優惠代碼.html) · [2ceff41](https://github.com/HaruLerrz/kfc-coupon/commit/2ceff4198a76a626b677680c2c76ec8f644e62a3) |
 | `v2026.12.15-4` | v74 | 改為連結式 QR、可選純同步碼並保存選擇，支援 #sync= 自動合併 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/28df64d7e3ac092c7f6a15cf509f311ae6590868/肯德基優惠代碼.html) · [28df64d](https://github.com/HaruLerrz/kfc-coupon/commit/28df64d7e3ac092c7f6a15cf509f311ae6590868) |
 | `v2026.12.15-5` | v75 | 同步碼貼上自動擷取、清除多餘空白、完整性即時驗證 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/654ef969a71adcdc5a897fa9b2425238c8bf9639/肯德基優惠代碼.html) · [654ef96](https://github.com/HaruLerrz/kfc-coupon/commit/654ef969a71adcdc5a897fa9b2425238c8bf9639) |
-| `v2026.12.15-6` | 未核實（單檔 HTML） | 日夜視覺語言統一：成就、抽卡、圖鑑、提示與召喚介面改用共用場景色票；僅 CSS 與頁尾更新 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/79fb8e1896bd4758ab9d4b58e99fcb62b2440404/肯德基優惠代碼.html) · [79fb8e1](https://github.com/HaruLerrz/kfc-coupon/commit/79fb8e1896bd4758ab9d4b58e99fcb62b2440404) |
+| `v2026.12.15-6` | v76 | 日夜視覺語言統一：成就、抽卡、圖鑑、提示與召喚介面改用共用場景色票；僅 CSS 與頁尾更新 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/79fb8e1896bd4758ab9d4b58e99fcb62b2440404/肯德基優惠代碼.html) · [79fb8e1](https://github.com/HaruLerrz/kfc-coupon/commit/79fb8e1896bd4758ab9d4b58e99fcb62b2440404) |
+| `v2026.12.15-7` | v77 | 白天卡背紅白條紋採等分、左右對稱；移除白天卡背頂部橫紋 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/cd801df9288380104514b8e63ea9083d3e5a22d4/肯德基優惠代碼.html) · [cd801df](https://github.com/HaruLerrz/kfc-coupon/commit/cd801df9288380104514b8e63ea9083d3e5a22d4) |
+| `v2026.12.15-8` | v78 | 遮陽棚條紋等分、移除日夜卡背橫紋、內外框同心；絕版卡與戰鬥選招按鈕接日夜色票 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/d1b0199b1c5f0fba771d1b31270eba1e82d202c8/肯德基優惠代碼.html) · [d1b0199](https://github.com/HaruLerrz/kfc-coupon/commit/d1b0199b1c5f0fba771d1b31270eba1e82d202c8) |
+| `v2026.12.15-9` | v79 | UR／SSR 隊伍欄卡面依日夜色票修正、絕版卡表面一致化、窄欄徽章排列與文字修正 | [原始 HTML](https://github.com/HaruLerrz/kfc-coupon/blob/314712b3140d950a3318df23298e75e1a3de1614/肯德基優惠代碼.html) · [314712b](https://github.com/HaruLerrz/kfc-coupon/commit/314712b3140d950a3318df23298e75e1a3de1614) |
 
-*上表皆有實體 HTML 與對應 Git commit。v51～v60 的 Git 提交是取得原始快照後補建；v61／v62 由 Muse 交付的實體 HTML 接續；`v2026.12.13-21` 最初由單獨上傳 HTML 保存，後以 Muse v65 返修包確認對應 Artifact v63；v64、v65 分別使用該包實體快照建立獨立提交。v66、v67 亦由 Muse 另交付的 HTML 快照建立獨立提交。v68 先由單獨上傳 HTML 入庫、後由 Muse v70 備份確認其 Artifact 編號；v69、v70 由 v70 完整備份接續建立提交；v71～v75 也由 v75 完整備份各自接續。未改寫舊提交。*
+*上表皆有實體 HTML 與對應 Git commit。v51～v60 的 Git 提交是取得原始快照後補建；v61／v62 由 Muse 交付的實體 HTML 接續；`v2026.12.13-21` 最初由單獨上傳 HTML 保存，後以 Muse v65 返修包確認對應 Artifact v63；v64、v65 分別使用該包實體快照建立獨立提交。v66、v67 亦由 Muse 另交付的 HTML 快照建立獨立提交。v68 先由單獨上傳 HTML 入庫、後由 Muse v70 備份確認其 Artifact 編號；v69、v70 由 v70 完整備份接續建立提交；v71～v75 由 v75 完整備份各自接續；v76 先由單檔補收入庫，後於 v79 完整備份核實來源；v77～v79 由 v79 原始快照獨立接續。未改寫舊提交。*
 
-**2026-12-18 單檔補收（頁尾 `v2026.12.15-6`）**：使用者另外交付一份完整 `肯德基優惠代碼.html`，原始 Git blob 為 `ba78cd52cf9a502b64cb4ce4a5439583c221f80d`，SHA-256 為 `3fda1ca2ab38bfb6e07a66a71f044448e0bc636ba7b66819db32da2d0a84ade3`。與 v75 的 HTML 比對，**只新增 114 行 CSS 並更新頁尾 `v2026.12.15-5` → `v2026.12.15-6`**；三段 JavaScript 原文一致，未變更優惠資料。Node.js v22 `--check`、CSS 解析與隔離 Chromium 基本介面／日夜主題切換、圖鑑／成就面板冒煙測試通過。Chromium 使用 `page.set_content` 隔離載入（`file://` 被環境政策封鎖），**未測真實 localStorage 持久化、手機原生瀏覽器及 Muse 平台實際頁面**。由於未附 Muse 原始 Git 歷史／Artifact 識別，**不據頁尾推定 Artifact v76**；下次 v80 完整備份到貨時再核對來源對應。原 v75 提交仍可完整還原。
+**2026-12-18 單檔補收（頁尾 `v2026.12.15-6`）**：使用者另外交付一份完整 `肯德基優惠代碼.html`，原始 Git blob 為 `ba78cd52cf9a502b64cb4ce4a5439583c221f80d`，SHA-256 為 `3fda1ca2ab38bfb6e07a66a71f044448e0bc636ba7b66819db32da2d0a84ade3`。與 v75 的 HTML 比對，**只新增 114 行 CSS 並更新頁尾 `v2026.12.15-5` → `v2026.12.15-6`**；三段 JavaScript 原文一致，未變更優惠資料。Node.js v22 `--check`、CSS 解析與隔離 Chromium 基本介面／日夜主題切換、圖鑑／成就面板冒煙測試通過。Chromium 使用 `page.set_content` 隔離載入（`file://` 被環境政策封鎖），**未測真實 localStorage 持久化、手機原生瀏覽器及 Muse 平台實際頁面**。當時未附 Muse 原始 Git 歷史／Artifact 識別，故暫列來源待核實。2026-12-19 收到 v79 完整備份後，已按 Git blob 確認該單檔就是 Artifact v76；沿用既有提交。原 v75 提交仍可完整還原。
 
 ## 更早的歷史
 
@@ -67,6 +70,17 @@ Muse 於 2026-12-13 交付包含 v51～v62 的 Git 備份，原始歷史延續�
 **2026-12-14 例行交付：Muse v70 完整 Git 備份**（來源 Git HEAD `471d3ef787e45f53b2102d94beff8f9766269b5e`）：壓縮檔含 `.git/`、v61～v70 十份近期快照，並保留 v51～v60 的較舊快照；工作樹乾淨、`git fsck --strict --full` 通過，無符號連結。v61～v68 與 GitHub 既存內容 Git blob **8/8 相同**，確認 v68 對應頁尾 `-26`。新增 v69、v70 Git blob 分別為 `168ec61648061574392f52163a5db4fc4f16ef81`、`5d8d8ec482b0fa72217ca780000a3dd0e49715ab`。兩版 JavaScript 語法檢查、Chromium 頁面載入／遊戲選單冒煙檢查通過；v70 血量疊層函式以 688 組參數進行定向驗證。尚未完整實測跨層長期爬塔、手機實機點擊與真實存檔遷移。Muse 原始 Git 歷史保留於交付壓縮包；本站依實體 HTML 接續，不合併或改寫原歷史。
 
 **2026-12-18 例行交付：Muse v75 完整 Git 備份**（來源 Git HEAD `f11a9ae5e06d62136c010ad2a80898caf66db92e`）：壓縮包包含完整 `.git/` 與 v51～v75 的二十五份 HTML 實體快照，當中 v66～v75 十份對應本次近期版本；`git fsck --full --strict` 通過，解包後初始工作樹乾淨，無符號連結。v66～v70 和 GitHub 的原始 HTML Git blob **5/5 一致**；v71～v75 的新增 Git blob 分別是 `2d05e3699eee423152ad77482b3a1463c7d38dfc`、`582b91fb98f43ec37b77bf49021d73012bedfe43`、`0a3053b2dc797dd67d8f98f7c9266515dd4b394c`、`98b5cce1de6096d4caa6862302bbe5c68a9b1a12`、`0fc9eb26376497f0ed25730b09bf1f529e6e31cc`。五版 JavaScript 語法檢查通過，並以隔離 Chromium 測試頁檢查基本載入、同步碼／連結合併及損壞碼阻擋；相關環境限制與尚未驗證項目見 [同步說明](SYNC.md)。Muse 的原始 Git 歷史保留於來源壓縮包，本庫依實體 HTML 接續 GitHub 現有歷史；保留先前 GitHub PR #1 新增的授權文件，不覆蓋。
+
+**2026-12-19 提前交付：Muse v79 完整 Git 備份**（`kfc-coupon-repo-v79.tar.gz`，來源 Git HEAD `7c3264d27a6291834b9edf23d5cb3207361bb64b`，封存檔 SHA-256 `39764f254c20cfbe2c3a4960567854e5cd7b683ee348540301ab6a826e8db3e6`）：來源工作樹乾淨、`git fsck --full --strict` 通過；350 個 tar 項目無重複路徑、符號連結或不安全路徑。v75 來源 HEAD `f11a9ae5e06d62136c010ad2a80898caf66db92e` 為同一條線性歷史的祖先，後續恰有 v76～v79 四個提交。v51～v79 全部 29 份實體快照與來源 HEAD Git blob 相同；其中 v51～v75 與本庫逐版讀回 **25/25 一致**，v76 與 2026-12-18 單檔提交 blob **一致**，因此核實其 Artifact 編號並保留既有提交。v77～v79 逐版接續保存。v79 根目錄 HTML 與 v79 快照逐位元組一致。來源的版本索引及交付說明仍停在 v75，以下對照取自實體快照、Git 提交與 HTML 頁尾，而非推測。
+
+| Artifact | Muse 來源 commit | 原始 HTML Git blob |
+| :--- | :--- | :--- |
+| v76 | `a619d0bdffa72b054e821ead769a765ab0836edc` | `ba78cd52cf9a502b64cb4ce4a5439583c221f80d` |
+| v77 | `ae74bc337c76ea80f682b25ab713cbad6cb4d476` | `9af0218751d75c6e7bf2c2ca92bd95c3e91004f1` |
+| v78 | `fb2157bcb96b555302bb3c4a643cde0c0c96cdb9` | `fecd73a264c7db2d90bb260372b2e3ef530862de` |
+| v79 | `7c3264d27a6291834b9edf23d5cb3207361bb64b` | `69b48fe12dc875cfed512e279d67bc0365b13e51` |
+
+此次 v76～v79 對 v75 的實際內容差異僅位於 CSS 與頁尾版號；移除 style 區塊並將頁尾版號正規化後，其餘 HTML 原文相同，三段 JavaScript 與優惠資料未變。2026-12-19 於 Linux 本機以 Node.js v24.24.0 `--check` 檢查 v75～v79 每版三段 JavaScript（15/15 通過）。此次 Chromium 啟動未成功：`/usr/bin/chromium` 存在，但其執行檔 `/usr/lib/chromium/chromium` 不存在；本次未重新驗證日夜渲染、卡背、圖鑑、隊伍欄、實機操作、持久化及完整功能回歸。僅接受原始版本歸檔，不將此結果表述為視覺或產品驗收。沒有執行 GitHub Actions。
 
 詳細交接規則及版號辨識見 [MAINTENANCE.md](MAINTENANCE.md)。
 
