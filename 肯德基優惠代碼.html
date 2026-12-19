@@ -1891,7 +1891,7 @@ html[data-theme="light"] .bt-oil-newcard{box-shadow:4px 4px 0 rgba(32,33,36,.9)}
    未解鎖/未擁有狀態改用表面色＋邊框＋圖示灰階表達，不再整卡透明度壓低文字對比。 */
 html[data-theme="light"]{
  --arena-price:#c40026;--arena-faint:#7d5f4d;
- --arena-cardback:radial-gradient(circle at 50% 42%,rgba(255,255,255,.94),rgba(255,241,236,.28) 58%,rgba(255,241,236,0) 74%),repeating-linear-gradient(90deg,#e4002b 0 26px,#ffffff 26px 40px);
+ --arena-cardback:radial-gradient(circle at 50% 42%,rgba(255,255,255,.94),rgba(255,241,236,.28) 58%,rgba(255,241,236,0) 74%),linear-gradient(90deg,#e4002b 0 13.5%,#ffffff 13.5% 21.625%,#e4002b 21.625% 35.125%,#ffffff 35.125% 43.25%,#e4002b 43.25% 56.75%,#ffffff 56.75% 64.875%,#e4002b 64.875% 78.375%,#ffffff 78.375% 86.5%,#e4002b 86.5% 100%); /* v2026.12.15-7 卡背條紋依卡寬等分：5紅4白左右對稱、邊緣完整，任意卡寬不切半條 */
  --arena-cardback-frame:rgba(154,98,0,.6);
  --arena-toast-bg:#ffffff;--arena-toast-ink:#202124;--arena-toast-shadow:4px 4px 0 var(--red);
  --arena-summon:radial-gradient(ellipse at 50% 62%,rgba(255,214,190,.75),rgba(255,248,245,.96) 74%);
@@ -1947,6 +1947,7 @@ html[data-theme="dark"] .ach-current-name{text-shadow:0 0 16px rgba(245,179,1,.6
 .ten-result-meta{color:var(--arena-muted)}
 .gacha-back,.single-back{background-image:var(--arena-cardback);background-size:52px 52px,cover;border-color:var(--arena-gold-line)}
 html[data-theme="light"] .gacha-back,html[data-theme="light"] .single-back{background-size:cover,auto;box-shadow:3px 3px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] .gacha-back::after,html[data-theme="light"] .single-back::after{display:none} /* 白天卡背不再疊頂部橫紋（面板已有遮陽棚），避免與直條紋接縫對不齊像破圖；夜晚維持原樣 */
 .gacha-back::before,.single-back::before{border-color:var(--arena-cardback-frame)}
 html[data-theme="light"] .gacha-card:not(.flipped).rar-r .gacha-back,html[data-theme="light"] .single-card.rar-r .single-back{box-shadow:0 0 0 3px #2563eb,4px 4px 0 rgba(32,33,36,.9)}
 html[data-theme="light"] .gacha-card:not(.flipped).rar-sr .gacha-back,html[data-theme="light"] .single-card.rar-sr .single-back{box-shadow:0 0 0 3px #7c3aed,4px 4px 0 rgba(32,33,36,.9);animation:none}
@@ -2727,7 +2728,7 @@ html[data-theme="light"] .battle-btn{background:#ffffff;color:#202124}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.15-6</p>
+<p class="version" aria-label="頁面版本">v2026.12.15-7</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
