@@ -1667,7 +1667,7 @@ html[data-theme="light"] .rar-n{--rar-bg:#eceef1;--rar-ink:#4b5563}
    引導：夜晚維持發光/跳動/變暗/紅框；白天發光在白底無效，改紅金粗框＋硬陰影＋跳動＋變暗。 */
 html[data-theme="light"]{
  --arena-overlay:radial-gradient(ellipse at 50% 30%,rgba(255,214,190,.5),rgba(96,44,32,.52) 78%);
- --arena-bg:repeating-linear-gradient(90deg,#e4002b 0 26px,#ffffff 26px 40px) top/100% 12px no-repeat,linear-gradient(170deg,#fff6ee,#fff8f5 55%,#ffedd9);
+ --arena-bg:linear-gradient(90deg,#e4002b 0% 6.736%,#ffffff 6.736% 10.363%,#e4002b 10.363% 17.098%,#ffffff 17.098% 20.725%,#e4002b 20.725% 27.461%,#ffffff 27.461% 31.088%,#e4002b 31.088% 37.824%,#ffffff 37.824% 41.451%,#e4002b 41.451% 48.187%,#ffffff 48.187% 51.813%,#e4002b 51.813% 58.549%,#ffffff 58.549% 62.176%,#e4002b 62.176% 68.912%,#ffffff 68.912% 72.539%,#e4002b 72.539% 79.275%,#ffffff 79.275% 82.902%,#e4002b 82.902% 89.637%,#ffffff 89.637% 93.264%,#e4002b 93.264% 100%) top/100% 12px no-repeat,linear-gradient(170deg,#fff6ee,#fff8f5 55%,#ffedd9); /* v2026.12.15-8 遮陽棚依面板寬等分（10紅9白、紅白比26:14），左右對稱兩端完整，不再切半條；寬螢幕改23紅22白見檔尾 */
  --arena-ink:#202124;--arena-muted:#75584c;--arena-faint:#a98a7c;
  --arena-surface:#ffffff;--arena-surface2:#fff1ec;--arena-line:#d9bda9;
  --arena-gold:#9a6200;--arena-gold-line:#c9a227;--arena-gold-bg:rgba(245,179,1,.16);
@@ -1947,7 +1947,7 @@ html[data-theme="dark"] .ach-current-name{text-shadow:0 0 16px rgba(245,179,1,.6
 .ten-result-meta{color:var(--arena-muted)}
 .gacha-back,.single-back{background-image:var(--arena-cardback);background-size:52px 52px,cover;border-color:var(--arena-gold-line)}
 html[data-theme="light"] .gacha-back,html[data-theme="light"] .single-back{background-size:cover,auto;box-shadow:3px 3px 0 rgba(32,33,36,.9)}
-html[data-theme="light"] .gacha-back::after,html[data-theme="light"] .single-back::after{display:none} /* 白天卡背不再疊頂部橫紋（面板已有遮陽棚），避免與直條紋接縫對不齊像破圖；夜晚維持原樣 */
+.gacha-back::after,.single-back::after{display:none} /* v2026.12.15-8 卡背頂部橫紋日夜都拿掉（面板已有遮陽棚），避免接縫對不齊像破圖、日夜不一致 */
 .gacha-back::before,.single-back::before{border-color:var(--arena-cardback-frame)}
 html[data-theme="light"] .gacha-card:not(.flipped).rar-r .gacha-back,html[data-theme="light"] .single-card.rar-r .single-back{box-shadow:0 0 0 3px #2563eb,4px 4px 0 rgba(32,33,36,.9)}
 html[data-theme="light"] .gacha-card:not(.flipped).rar-sr .gacha-back,html[data-theme="light"] .single-card.rar-sr .single-back{box-shadow:0 0 0 3px #7c3aed,4px 4px 0 rgba(32,33,36,.9);animation:none}
@@ -1998,6 +1998,28 @@ html[data-theme="light"] .battle-btn{background:#ffffff;color:#202124}
 .gacha-again:disabled,.sync-btns button:disabled{opacity:.8}
 #syncMergeBtn:disabled{opacity:.78}
 .dex-card .code-btn:disabled{background:#6b7280;color:#ffffff}
+
+/* ===== 稽核清單 1–5 修正（v2026.12.15-8）：條紋接縫、內框同心、絕版卡對比、選招圓鈕接 token。
+   第 6 項戰鬥非焦點卡變淡是刻意聚焦，保留不動。 */
+/* 1 續：寬螢幕面板較寬，遮陽棚改 23紅22白等分，條寬維持約 26/14px，兩端一樣完整對稱 */
+@media(min-width:641px){
+ html[data-theme="light"]{--arena-bg:linear-gradient(90deg,#e4002b 0% 2.870%,#ffffff 2.870% 4.415%,#e4002b 4.415% 7.285%,#ffffff 7.285% 8.830%,#e4002b 8.830% 11.700%,#ffffff 11.700% 13.245%,#e4002b 13.245% 16.115%,#ffffff 16.115% 17.660%,#e4002b 17.660% 20.530%,#ffffff 20.530% 22.075%,#e4002b 22.075% 24.945%,#ffffff 24.945% 26.490%,#e4002b 26.490% 29.360%,#ffffff 29.360% 30.905%,#e4002b 30.905% 33.775%,#ffffff 33.775% 35.320%,#e4002b 35.320% 38.190%,#ffffff 38.190% 39.735%,#e4002b 39.735% 42.605%,#ffffff 42.605% 44.150%,#e4002b 44.150% 47.020%,#ffffff 47.020% 48.565%,#e4002b 48.565% 51.435%,#ffffff 51.435% 52.980%,#e4002b 52.980% 55.850%,#ffffff 55.850% 57.395%,#e4002b 57.395% 60.265%,#ffffff 60.265% 61.810%,#e4002b 61.810% 64.680%,#ffffff 64.680% 66.225%,#e4002b 66.225% 69.095%,#ffffff 69.095% 70.640%,#e4002b 70.640% 73.510%,#ffffff 73.510% 75.055%,#e4002b 75.055% 77.925%,#ffffff 77.925% 79.470%,#e4002b 79.470% 82.340%,#ffffff 82.340% 83.885%,#e4002b 83.885% 86.755%,#ffffff 86.755% 88.300%,#e4002b 88.300% 91.170%,#ffffff 91.170% 92.715%,#e4002b 92.715% 95.585%,#ffffff 95.585% 97.130%,#e4002b 97.130% 100%) top/100% 12px no-repeat,linear-gradient(170deg,#fff6ee,#fff8f5 55%,#ffedd9)}
+}
+/* 3. 卡背內金框與外框同心：inset 9px 不變，十連外框14→內框5、單抽外框20→內框11 */
+.gacha-back::before{border-radius:5px}
+.single-back::before{border-radius:11px}
+/* 4. 圖鑑絕版卡不用整卡透明度/灰階：金色表面＋既有金邊/金環＋絕版章表達，文字對比全 ≥4.5:1
+   （白天 meta 4.68、價格 5.77、章 6.22；夜晚 meta 7.57、價格 6.25、章 7.79）。
+   只換表面色與 --frame-fill，UR/SSR 彩框不被蓋掉。 */
+html[data-theme="light"]{--arena-expired-surface:#fff6dd;--arena-stamp-ink:#c40026}
+html[data-theme="dark"]{--arena-expired-surface:#40331f;--arena-stamp-ink:#ff9db0}
+.dex-card.expired{filter:none;opacity:1;background-color:var(--arena-expired-surface);--frame-fill:var(--arena-expired-surface)}
+.dex-stamp{border-color:var(--arena-stamp-ink);color:var(--arena-stamp-ink);background:var(--arena-surface)}
+/* 5. 戰鬥選招 ℹ️／✕ 圓鈕接 --arena-* token：白天白底硬陰影，夜晚維持深色金字 */
+#btSheetInfo,#btSheetClose{background:var(--arena-surface2);color:var(--arena-ink);border:1.5px solid var(--arena-line)}
+#btSheetInfo{color:var(--arena-gold)}
+html[data-theme="light"] #btSheetInfo,html[data-theme="light"] #btSheetClose{box-shadow:2px 2px 0 rgba(32,33,36,.9)}
+html[data-theme="light"] #btSheetInfo:hover,html[data-theme="light"] #btSheetClose:hover{background:var(--red);color:#ffffff}
 </style>
 </head>
 <body>
@@ -2728,7 +2750,7 @@ html[data-theme="light"] .battle-btn{background:#ffffff;color:#202124}
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.15-7</p>
+<p class="version" aria-label="頁面版本">v2026.12.15-8</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
