@@ -2020,6 +2020,22 @@ html[data-theme="dark"]{--arena-expired-surface:#40331f;--arena-stamp-ink:#ff9db
 #btSheetInfo{color:var(--arena-gold)}
 html[data-theme="light"] #btSheetInfo,html[data-theme="light"] #btSheetClose{box-shadow:2px 2px 0 rgba(32,33,36,.9)}
 html[data-theme="light"] #btSheetInfo:hover,html[data-theme="light"] #btSheetClose:hover{background:var(--red);color:#ffffff}
+
+/* ===== 隊伍欄 UR/SSR 白天看不到修正（v2026.12.15-9）：
+   根因：.bt-slot.filled.rar-ur/.rar-ssr 的 --frame-fill 寫死 #241a1c（特異性 0,3,0），
+   壓過後段 token 覆寫 .bt-slot.filled 的 --frame-fill:var(--arena-surface)（0,2,0），
+   白天卡面仍深棕、文字卻已是白天深色，對比 1.05:1，餐名等於消失。
+   修法：--frame-fill 跟日夜 token 走（白天白面、夜晚深面）；絕版身分在隊伍欄/選隊列表/
+   戰鬥卡統一用圖鑑同一組金色表面 --arena-expired-surface，只換表面與 frame-fill，
+   UR/SSR 彩框與絕版金環不動。對比：白天餐名 14.93、數值 4.68；夜晚餐名 11.56、數值 7.57。
+   選隊列表已選（pressed）維持奶油底深字，不被絕版表面蓋掉。 */
+.bt-slot.filled.rar-ur,.bt-slot.filled.rar-ssr{--frame-fill:var(--arena-surface)}
+.bt-slot.filled.extinct-card,.bt-pick.extinct-card:not([aria-pressed="true"]),#btArena .bt-card.extinct-card{background-color:var(--arena-expired-surface);--frame-fill:var(--arena-expired-surface)}
+/* 窄欄徽章不截字：SSR/UR 徽章縮到跟戰鬥卡同級，絕版章整顆換到下一行不直排；
+   徽章列移到色角下方，左上色角與號碼不被蓋 */
+.bt-slot .bt-slot-top{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-left:0;padding-top:12px}
+.bt-slot .rarity-badge{font-size:10px;padding:0 5px;border-width:1.5px;letter-spacing:0;white-space:nowrap}
+.bt-slot .bt-tag{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2750,7 +2766,7 @@ html[data-theme="light"] #btSheetInfo:hover,html[data-theme="light"] #btSheetClo
 <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button">顯示更多</button></div>
 </div>
 <p class="foot">2026-12-11 快照，2026-12-13 移除 NEW50。「兌完為止」＝期限未公告，依門市為準，隨時可能絕版；【12/15起】＝12/15 開始。以官方為準。</p>
-<p class="version" aria-label="頁面版本">v2026.12.15-8</p>
+<p class="version" aria-label="頁面版本">v2026.12.15-9</p>
 </main>
 <button class="play-fab" id="playFab" type="button" aria-expanded="false" aria-controls="playPanel" aria-label="展開遊戲區：抽卡、圖鑑、對戰、爬塔">🎲 玩一下</button>
 <div class="overlay" id="overlay">
